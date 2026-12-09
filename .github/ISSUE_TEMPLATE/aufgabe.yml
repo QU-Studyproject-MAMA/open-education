@@ -1,0 +1,43 @@
+name: Aufgabe
+description: Der Teil eines Inkrements in einem Bereich. Genau ein PR.
+title: "Aufgabe: "
+type: Aufgabe
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.
+        Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+        Die Aufgabe ist ein Auftrag an den Agenten: Sie beschreibt Verhalten, nicht Vorgehen, und nennt keine Dateipfade.
+        Als Sub-Issue an das Inkrement hängen und Abhängigkeiten als „blocked by“ setzen.
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options:
+        - Frontend
+        - Backend
+        - Gemeinsam (Vertrag, Guidelines, Glossar, Skills, Werkzeuge)
+    validations:
+      required: true
+  - type: textarea
+    id: auftrag
+    attributes:
+      label: Auftrag
+      description: Was nach dieser Aufgabe in diesem Bereich gilt.
+    validations:
+      required: true
+  - type: textarea
+    id: akzeptanzkriterien
+    attributes:
+      label: Akzeptanzkriterien
+      description: Prüfbar, als Liste zum Abhaken.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: nicht-enthalten
+    attributes:
+      label: Nicht enthalten
+      description: Was nicht zu dieser Aufgabe gehört.

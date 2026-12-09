@@ -1,0 +1,195 @@
+# Arbeitsablauf
+
+Gilt für jede Änderung an Spec, Code oder Tests. Fragen und Erklärungen ohne Änderungswunsch
+laufen ohne diesen Ablauf.
+
+## Überblick
+
+```
+Inkrement   1 Entwerfen → 2 Klären → 3 Aufteilen
+                                         ↓   je Aufgabe ein PR, eine frische Sitzung
+Aufgabe     4 Lesen → 5 Spec ändern → 6 Planen → 7 Freigeben
+                                                      ↓
+            10 Selbstreview ← 9 Verifizieren ← 8 Implementieren
+                  ↓
+PR          11 Peer-Review → 12 Merge
+Inkrement   13 Abnahme auf dem Server
+```
+
+- **Inkrement:** eine Fähigkeit, die man in etwa einer Woche bauen und vorführen kann, durch
+  Vertrag, Backend und Frontend. Ein Issue.
+- **Aufgabe:** der Teil eines Inkrements in einem Bereich: Frontend, Backend oder Gemeinsam
+  (Vertrag, Guidelines, Glossar, Skills, Werkzeuge). Ein Sub-Issue des Inkrements.
+- **Eine Aufgabe ist genau ein PR.**
+- **Menschen entscheiden, Agenten fragen.** Fehlt eine Entscheidung, hält der Agent an und
+  fragt. Er trifft sie nicht selbst, auch keine kleine.
+- **Agenten führen aus, die Autor:in verantwortet.** Agenten dürfen Code, Spec, Git, PRs und
+  Tickets bedienen. Was ein Agent tut, gilt als Handlung der Autor:in: Sie liest, was in ihrem
+  Namen rausgeht, und steht dafür ein.
+
+Die Skills in `.agents/skills/` führen durch die Schritte: `increment` (1, 3), `clarify` (2),
+`implement` (4 bis 10), `review` (10, 11).
+
+## Inkrement
+
+### 1. Entwerfen
+
+Die verantwortliche Person schreibt mit dem Agenten das Inkrement-Ticket aus den Anforderungen
+und dem Quellmaterial:
+
+- **Ziel:** was danach möglich ist, in ein bis zwei Sätzen.
+- **Verhalten** aus Sicht derer, die es nutzen.
+- **Akzeptanzkriterien,** die sich bei der Abnahme vorführen lassen.
+- **Nicht enthalten:** was naheliegt, aber nicht dazugehört.
+- **Quellen:** Nutzungsanforderungen aus dem Anforderungsdokument, Entwürfe in Figma. Keine
+  Studiendaten.
+
+### 2. Klären
+
+Der Agent interviewt das Team, bei Produktfragen auch den Product Owner:
+
+- Er stellt nummerierte Fragen in Runden, jede mit seiner Empfehlung und ihrer Begründung.
+- Was sich in Code, Spec, Vertrag oder Glossar nachlesen lässt, schlägt er selbst nach. Fragen
+  darf er nur nach Entscheidungen.
+- Jede Entscheidung steht danach im Ticket, mit dem GitHub-Namen der Person, die sie getroffen
+  hat.
+- Neue Begriffe kommen ins Glossar. Ist eine Entscheidung schwer umkehrbar, überraschend und eine
+  echte Abwägung, entsteht ein ADR.
+
+Sind alle Fragen entschieden, steht das Inkrement auf *Bereit*.
+
+### 3. Aufteilen
+
+Der Agent schlägt je Bereich eine Aufgabe vor, die verantwortliche Person bestätigt:
+
+- **Jede Aufgabe ist ein Auftrag an den Agenten:** Sie beschreibt Verhalten, nicht Vorgehen,
+  hat prüfbare Akzeptanzkriterien, sagt, was nicht dazugehört, und nennt keine Dateipfade.
+- **Abhängigkeiten** als GitHub-Verknüpfung „blocked by“: Die Vertragsaufgabe blockiert Backend
+  und Frontend. Das Frontend beginnt nach dem Vertrags-Merge und arbeitet gegen Mockdaten.
+- **Zu groß für einen PR?** Passt eine Aufgabe nicht in eine Agentensitzung oder wäre ihr PR
+  nicht in etwa einer Stunde zu prüfen, wird sie hier in zwei Aufgaben geteilt, nicht später.
+
+## Aufgabe
+
+Die Schritte 4 bis 10 laufen in einer Sitzung je Aufgabe. Wird die Sitzung zu lang, schreibt
+der Agent eine Übergabe-Notiz in die Aufgabe, und es geht in einer neuen Sitzung weiter.
+
+### 4. Lesen
+
+In dieser Reihenfolge:
+
+1. die Aufgabe mit allen Kommentaren. Bei Widersprüchen gilt der jüngste Kommentar.
+2. das Inkrement mit seinen Entscheidungen und verknüpften Issues.
+3. die betroffenen Spec-Kapitel und diese Guidelines.
+4. den Vertrag, wo die Aufgabe ihn berührt, und die verlinkten Entwürfe.
+
+Bleibt danach etwas offen, geht es zurück zu Schritt 2. Die Aufgabe steht dann auf *Klären*.
+
+### 5. Spec ändern
+
+- Erst die Spec, dann der Code. Die Spec hält fest, was nach dieser Aufgabe gilt.
+- Nach [conventions.md](conventions.md): Glossarbegriffe, eine Anforderung je Block, IDs mit
+  `spec-check next`.
+- Neue Anforderungen ohne Test tragen vorerst `planned`. Die Markierung fällt in Schritt 8 weg.
+- Der Agent schlägt vor, die Autor:in formuliert mit. Wortlaut ist eine Entscheidung.
+
+### 6. Planen
+
+Der Plan nennt:
+
+- die Anforderungen, die entstehen oder sich ändern, mit IDs.
+- die Module, die sich ändern.
+- die Testeinstiege: an welchen öffentlichen Schnittstellen getestet wird.
+- neue Abhängigkeiten. Erlaubt sind nur solche aus `toolchain.md`. Jede andere ist eine
+  Entscheidung für Schritt 2.
+- was ausdrücklich nicht geändert wird.
+
+### 7. Freigeben
+
+Die Autor:in liest Spec-Diff und Plan und gibt sie frei. Vorher entsteht kein Code. Passt etwas
+nicht, geht es zurück zu Schritt 5 oder 2.
+
+### 8. Implementieren
+
+- **Testgetrieben:** erst ein Test, der fehlschlägt, dann der Code, der ihn grün macht.
+- Getestet wird an den vereinbarten öffentlichen Schnittstellen. Gemockt werden nur Systeme
+  außerhalb des eigenen Bereichs.
+- Jeder neue Test zitiert seine Anforderung ([conventions.md](conventions.md#5-tests-zitieren-anforderungen)).
+  Die `planned`-Markierung der Anforderung fällt weg.
+- **Bestehende Tests werden nur geändert, wenn ihre Anforderung in dieser Aufgabe geändert
+  wurde.** Sonst wird der Code korrigiert.
+- Keine Abhängigkeit, die nicht in `toolchain.md` steht.
+
+### 9. Verifizieren
+
+- `verify` ist grün, also auch `spec-check`.
+- Jede Warnung von `spec-check` ist behoben oder im PR begründet.
+- Jeder geänderte Test ist gelesen: Er prüft, was seine Anforderung sagt.
+- Jedes Akzeptanzkriterium der Aufgabe ist einmal durchgespielt. Bei der Oberfläche mit
+  Screenshot für den PR.
+
+### 10. Selbstreview
+
+Der Agent prüft die Änderung in frischem Kontext, also in einer neuen Sitzung oder einem
+Sub-Agenten:
+
+- **Zwei Achsen, jede in eigenem Kontext:** Ticket und Spec gegen Code und Tests, als
+  Konsistenztabelle. Standards: Tests, Sicherheit, Datenintegrität, Barrierefreiheit,
+  Wartbarkeit, Architektur, Performance.
+- **Nur belegte Befunde.** Jeder nennt die Eingabe, die das Falsche auslöst. Vermutungen stehen
+  getrennt.
+- **Jeder Befund wird behoben oder geschlossen** mit `Dismissed: <Befund> - <Grund>` im PR. Ein
+  geschlossener Befund bleibt geschlossen.
+- Ist der letzte Lauf ohne offenen Befund, hängt `review` den Bericht an den PR, setzt den
+  Status `selbstreview` am geprüften Commit und stellt den PR auf *bereit*.
+
+Jeder neue Commit braucht einen neuen Lauf. Nach Korrekturen prüft `review` nur, was sich
+seitdem geändert hat.
+
+## PR
+
+### 11. Peer-Review
+
+Ein Teammitglied aus dem zuständigen Team (CODEOWNERS) prüft Spec und Code gemeinsam. Änderungen
+außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. Es darf
+`review` in der Rolle Reviewer nutzen. Kommentare beantwortet die Autor:in mit einer Korrektur
+oder einer Begründung. Nach jeder Korrektur folgt ein neuer Selbstreview-Lauf.
+
+### 12. Merge
+
+Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind. Die
+Aufgabe schließt mit dem Merge.
+
+## 13. Abnahme
+
+Sind alle Aufgaben eines Inkrements gemergt und auf dem Staging-Server, führt das Team es dem
+Product Owner gegen seine Akzeptanzkriterien vor. Was dabei auffällt, wird ein Fehler-Ticket
+oder Teil eines späteren Inkrements. Danach ist das Inkrement *Fertig*.
+
+## Branches, Commits und PRs
+
+- **Branch:** `<issue-nr>-kurzname`, abgezweigt von `main`.
+- **Commits** dürfen Agent und Person machen. Auf `main` landet ein Commit je PR (Squash).
+  Commits eines Agenten tragen einen `Co-Authored-By`-Eintrag mit dem Modell.
+- **Git-Identität** im Repo: der GitHub-Name und die `noreply`-Adresse von GitHub, nicht der
+  eigene Name und keine eigene E-Mail-Adresse ([summary.md](summary.md#öffentliches-repo)).
+- **PR-Titel:** Issue-Nummer und das Thema der Aufgabe in wenigen Wörtern, etwa
+  `#42: Thema der Aufgabe`. Was sich geändert hat, steht in der Beschreibung.
+- **PR-Beschreibung** nach Vorlage: Aufgabe, berührte Spec-Kapitel und IDs, Nachweis
+  (Screenshot oder Ausgabe vorher und nachher), Merge-Risiko (lässt es sich zurücknehmen, was
+  ist betroffen), geprüfte veraltete Tests, `Dismissed:`-Zeilen.
+- **PRs beginnen als Entwurf** und werden erst nach dem Selbstreview *bereit*.
+- **Kennzeichnung:** Issues, Kommentare und PR-Texte, die ein Agent schreibt, beginnen mit einer
+  Zeile wie „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @name.“
+
+## Was nicht tun
+
+- Code schreiben, bevor Spec-Diff und Plan freigegeben sind.
+- Eine offene Frage selbst entscheiden, statt sie zu stellen.
+- Einen veralteten Hash erneuern, ohne den Test gelesen zu haben.
+- Einen bestehenden Test anpassen, damit er grün wird, obwohl seine Anforderung gleich blieb.
+- Eine Abhängigkeit einführen, die nicht in `toolchain.md` steht.
+- Einen PR ohne grünes `selbstreview` auf *bereit* stellen oder den Status von Hand setzen.
+- Mehrere Aufgaben in einem PR oder eine Aufgabe in mehreren PRs.
+- Personenbezogene Daten, Studiendaten oder Zugangsdaten in Repo, Issue oder PR.
+- Etwas im eigenen Namen rausgehen lassen, das man nicht gelesen hat.

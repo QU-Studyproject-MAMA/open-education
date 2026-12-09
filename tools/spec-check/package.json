@@ -1,0 +1,10 @@
+{
+  "name": "spec-check",
+  "private": true,
+  "type": "module",
+  "description": "Keeps spec, tests, contract and glossary from drifting apart",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}

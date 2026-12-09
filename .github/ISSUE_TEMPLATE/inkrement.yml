@@ -1,0 +1,45 @@
+name: Inkrement
+description: Eine Fähigkeit, die in etwa einer Woche durch Vertrag, Backend und Frontend gebaut und vorgeführt wird.
+title: "Inkrement: "
+type: Inkrement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.
+        Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+        Ein Inkrement im Backlog braucht nur das Ziel. Den Rest füllen die Schritte Entwerfen und Klären (guidelines/workflow.md).
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel
+      description: Was danach möglich ist, in ein bis zwei Sätzen.
+    validations:
+      required: true
+  - type: textarea
+    id: verhalten
+    attributes:
+      label: Verhalten
+      description: Was die Nutzenden tun und was sie sehen. Keine Umsetzung.
+  - type: textarea
+    id: akzeptanzkriterien
+    attributes:
+      label: Akzeptanzkriterien
+      description: Was bei der Abnahme vorgeführt wird, als Liste zum Abhaken.
+      value: |
+        - [ ]
+  - type: textarea
+    id: nicht-enthalten
+    attributes:
+      label: Nicht enthalten
+      description: Was naheliegt, aber nicht dazugehört.
+  - type: textarea
+    id: quellen
+    attributes:
+      label: Quellen
+      description: Nutzungsanforderungen, Entwürfe in Figma. Keine Studiendaten.
+  - type: textarea
+    id: entscheidungen
+    attributes:
+      label: Entscheidungen
+      description: Beim Klären getroffen, je Entscheidung mit dem GitHub-Namen der Person, die sie getroffen hat.

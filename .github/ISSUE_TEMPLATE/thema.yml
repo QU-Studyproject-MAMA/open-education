@@ -1,0 +1,23 @@
+name: Thema
+description: Ein Funktionsbereich auf der Roadmap. Seine Inkremente hängen als Sub-Issues darunter.
+title: "Thema: "
+type: Thema
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.
+        Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+        Start und Ziel werden im Projekt als Felder gesetzt.
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel
+      description: Was mit diesem Thema am Ende möglich ist, in ein bis drei Sätzen.
+    validations:
+      required: true
+  - type: textarea
+    id: anforderungen
+    attributes:
+      label: Anforderungen
+      description: Die Nutzungsanforderungen, die dieser Bereich abdeckt.

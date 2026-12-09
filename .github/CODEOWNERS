@@ -1,0 +1,5 @@
+# Ohne eigene Zeile gehört eine Datei beiden Teams. GitHub verlangt eine Freigabe, die zweite aus
+# dem anderen Team ist Absprache (guidelines/ci.md). Die letzte passende Zeile gilt.
+*           @QU-Studyproject-MAMA/frontend @QU-Studyproject-MAMA/backend
+/frontend/  @QU-Studyproject-MAMA/frontend
+/backend/   @QU-Studyproject-MAMA/backend

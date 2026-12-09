@@ -1,0 +1,36 @@
+name: Fehler
+description: Das System verhält sich anders, als die Spec es verlangt.
+title: "Fehler: "
+type: Fehler
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten. Testdaten sind erfunden.
+        Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+  - type: textarea
+    id: beobachtet
+    attributes:
+      label: Beobachtet
+      description: Was passiert.
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Erwartet
+      description: Was passieren müsste, mit der Anforderungs-ID, wenn es eine gibt.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte
+      description: Wie es sich wiederholen lässt.
+      value: |
+        1.
+  - type: input
+    id: umgebung
+    attributes:
+      label: Umgebung
+      description: Staging, Produktion oder lokal, mit Version oder Commit.

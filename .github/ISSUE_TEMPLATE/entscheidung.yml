@@ -1,0 +1,38 @@
+name: Entscheidung
+description: Eine Technikfrage für die Entscheidungskarte. Der Skill decide bereitet sie vor, das Team entscheidet.
+title: "Entscheidung: "
+type: Entscheidung
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.
+        Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+        Als Sub-Issue an die Entscheidungskarte hängen.
+  - type: textarea
+    id: frage
+    attributes:
+      label: Frage
+      description: Was entschieden werden muss, in einem Satz.
+    validations:
+      required: true
+  - type: textarea
+    id: kontext
+    attributes:
+      label: Kontext
+      description: Warum die Frage jetzt ansteht und was davon abhängt.
+  - type: textarea
+    id: kriterien
+    attributes:
+      label: Kriterien
+      description: Woran die Optionen gemessen werden, auch wie gut Agenten die Technik kennen und wie viel sich maschinell prüfen lässt.
+  - type: textarea
+    id: optionen
+    attributes:
+      label: Optionen und Empfehlung
+      description: Optionen mit Quellen, Vor- und Nachteilen, dazu die Empfehlung. Füllt decide.
+  - type: textarea
+    id: entscheidung
+    attributes:
+      label: Entscheidung
+      description: Nach dem Meeting, mit Datum und den GitHub-Namen der Beteiligten, Link zum ADR, falls eines entsteht.

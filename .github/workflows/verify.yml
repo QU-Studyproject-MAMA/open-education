@@ -1,0 +1,32 @@
+# Pflicht-Check "verify", in jedem PR und auf main.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # mit pipefail, damit ein Fehler vor tee den Schritt rot macht
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Tests von spec-check
+        run: node --test tools/spec-check/test/*.test.ts
+      - name: spec-check je Bereich
+        run: |
+          status=0
+          for area in frontend backend; do
+            node tools/spec-check/src/cli.ts check --dir "$area" --format markdown | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status

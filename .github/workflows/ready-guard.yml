@@ -1,0 +1,35 @@
+# Stellt einen PR zurück auf Entwurf, wenn er ohne grünes "selbstreview" auf bereit gestellt wird.
+# pull_request_target, weil der Workflow keinen Code des PRs ausführt und auch bei PRs aus Forks
+# den PR ändern darf.
+name: ready-guard
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: read
+
+jobs:
+  guard:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: selbstreview am letzten Commit prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          state=$(gh api "repos/$REPO/commits/$SHA/status" \
+            --jq '[.statuses[] | select(.context == "selbstreview")][0].state // "fehlt"')
+          if [ "$state" = "success" ]; then
+            echo "selbstreview ist am Commit $SHA grün."
+            exit 0
+          fi
+          gh pr ready "$PR" --repo "$REPO" --undo
+          gh pr comment "$PR" --repo "$REPO" --body "Zurück auf Entwurf: Am letzten Commit ($SHA) fehlt der grüne Status \`selbstreview\` (Stand: $state). Erst das Selbstreview mit dem Skill \`review\` in frischem Kontext, er stellt den PR danach selbst auf bereit. Siehe \`guidelines/workflow.md\`, Schritt 10."
+          echo "::warning::PR #$PR zurück auf Entwurf gestellt, selbstreview: $state"
