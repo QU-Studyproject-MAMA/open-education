@@ -172,7 +172,8 @@ oder einer Begründung. Nach jeder Korrektur folgt ein neuer Selbstreview-Lauf.
 ### 12. Merge
 
 Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind. Die
-Aufgabe schließt mit dem Merge.
+Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
+[ci.md](ci.md#ausnahme-ohne-freigabe-mergen).
 
 ## 13. Abnahme
 

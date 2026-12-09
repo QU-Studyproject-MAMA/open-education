@@ -8,12 +8,28 @@ Werkzeuge in `toolchain.md` stehen.
 
 ## Pflicht für den Merge
 
-- `verify` und `selbstreview` sind grün.
+Immer, ohne Ausnahme (Ruleset `main`):
+
+- Merge nur per PR und per Squash. Kein Force-Push auf `main`, kein Löschen.
+- `verify` ist grün.
+
+Im Regelfall dazu (Ruleset `main-freigabe`):
+
+- `selbstreview` ist grün.
 - Alle Review-Threads sind gelöst.
 - Eine Freigabe über CODEOWNERS: `frontend/` gibt das Frontend-Team frei, `backend/` das
   Backend-Team.
 - Alles außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. GitHub verlangt nur
   eine Freigabe, die zweite ist Absprache.
+
+## Ausnahme: ohne Freigabe mergen
+
+In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beider Teams dürfen
+`main-freigabe` beim Merge eines PRs übergehen. Das entscheidet die Autor:in, nie ein Agent.
+
+- Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`.
+- Das Selbstreview läuft trotzdem, sobald es den Skill `review` gibt.
+- `main` gilt weiter: Auch in der Ausnahme geht nichts ohne PR und ohne grünes `verify`.
 
 ## selbstreview
 
