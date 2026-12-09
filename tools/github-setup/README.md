@@ -47,3 +47,15 @@ und für `main` zwei Rulesets:
   dürfen es beim Merge eines PRs übergehen, für die Ausnahmen in `guidelines/ci.md`.
 
 Die Teams müssen vorher bestehen: Das Skript setzt ihre IDs in `main-freigabe` ein.
+
+## 4. Projekt
+
+Ein GitHub-Projekt der Organisation, mit dem Repo verknüpft. Status, Felder und Ansichten stehen
+in [`guidelines/tickets.md`](../../guidelines/tickets.md).
+
+- **Status** mit den Werten Backlog, Klären, Bereit, In Arbeit, Review, Fertig.
+- **Felder** Team, Ausführung, Iteration (eine Woche), Start und Ziel.
+- **Ansichten** Roadmap, Inkremente, Aufgaben je Team, Diese Woche.
+- **Eingebaute Workflows:** *Item added* setzt *Backlog*, *Item closed* und *Pull request merged*
+  setzen *Fertig*. *Auto-add* nimmt neue Issues des Repos auf.
+- **Meilensteine** im Repo für die Abnahmen, mit Fälligkeitsdatum.

@@ -28,7 +28,7 @@ In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beide
 `main-freigabe` beim Merge eines PRs übergehen. Das entscheidet die Autor:in, nie ein Agent.
 
 - Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`.
-- Das Selbstreview läuft trotzdem, sobald es den Skill `review` gibt.
+- Das Selbstreview läuft trotzdem.
 - `main` gilt weiter: Auch in der Ausnahme geht nichts ohne PR und ohne grünes `verify`.
 
 ## selbstreview

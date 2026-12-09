@@ -28,7 +28,8 @@ gehört einem Team (CODEOWNERS). Alles außerhalb der Bereiche gehört beiden Te
 |---|---|
 | `summary.md` | diese Übersicht, Regeln für das öffentliche Repo |
 | `workflow.md` | Ablauf einer Änderung vom Ticket bis zur Abnahme |
-| `conventions.md` | Aufbau und Sprache der Spec, IDs, Zitate in Tests, `spec-check` |
+| `tickets.md` | Ticketarten, Zuständigkeit, Status und Felder auf GitHub, die `gh`-Befehle |
+| `conventions.md` | Aufbau und Sprache der Spec, IDs, Zitate in Tests, `spec-check`, ADRs |
 | `toolchain.md` | beschlossene Technik |
 | `ci.md` | Pflicht-Checks und Freigaben |
 

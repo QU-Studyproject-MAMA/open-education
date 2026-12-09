@@ -8,6 +8,17 @@ body:
       value: |
         Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten. Testdaten sind erfunden.
         Agenten beginnen mit der Zeile „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.“
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      description: Wo der Fehler behoben wird. Im Zweifel die Stelle, an der er sichtbar wird.
+      options:
+        - Frontend
+        - Backend
+        - Gemeinsam (Vertrag, Guidelines, Glossar, Skills, Werkzeuge)
+    validations:
+      required: true
   - type: textarea
     id: beobachtet
     attributes:

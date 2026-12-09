@@ -20,7 +20,10 @@ are unsure whether something may be written, ask instead of writing it.
 
 ## Rules
 
-- Read `guidelines/` first; it is binding. Every change follows `guidelines/workflow.md`.
+- Read `guidelines/` first; it is binding. Every change follows `guidelines/workflow.md`, every
+  ticket `guidelines/tickets.md`.
+- Start a task or bug with the skill `implement`. Plan an increment with `increment` and
+  `clarify`.
 - Humans make every decision. When one is missing, stop and ask; do not assume.
 - You may run git and work on issues and pull requests. You act for the author, who is
   responsible for everything you do: show them what goes out in their name (commits, PR texts,
