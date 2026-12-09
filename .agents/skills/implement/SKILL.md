@@ -67,6 +67,8 @@ the draft pull request:
 
 - Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
   the label line from `AGENTS.md`, with `Closes #<n>`.
+- Write the body for people: one to three lines per section, no account of how you worked. What
+  the self-review found stays in its report.
 - `gh pr create --draft --title … --body-file …`
 - The project sets the task to *In Arbeit* once the pull request links it
   (`guidelines/tickets.md`).
@@ -86,7 +88,8 @@ needed, its ADR. Commit in small steps; every commit you make carries
 - Read every test you changed: does it prove what its requirement says?
 - Play through every acceptance criterion once. For the user interface, take a screenshot for the
   *Nachweis* section.
-- Fill *Spec*, *Nachweis* and *Merge-Risiko* in the pull request.
+- Fill *Spec*, *Nachweis* and *Merge-Risiko* in the pull request. *Nachweis* has one line per
+  acceptance criterion: the command and its result, or a screenshot.
 
 ## 10. Self-review
 
@@ -94,10 +97,12 @@ Push, then run `review` in role author, in fresh context: sub-agents or new sess
 not seen this implementation. Never review in this context. It returns a report; then follow
 its section *Role author*, which runs here, with the author:
 
-- The author reads the report, and you post it on the pull request, also with open findings.
+- The author reads the report, and you put it on the pull request, also with open findings. The
+  pull request has one report comment: the first run posts it, every later run updates it.
 - Each finding is fixed, or the author dismisses it with a reason. Only the author dismisses;
-  write `Dismissed: <Befund> - <Grund>` into the pull request.
-- After fixes, push and run `review` again. It checks what changed since its last report.
+  write `Dismissed: <Befund> - <Grund>` into the pull request's *Selbstreview* section.
+- After fixes, push and run `review` again. It checks what changed since the commit its report
+  names.
 - After a run without open findings, the *Role author* steps set the `selbstreview` status and
   mark the pull request ready. Remind the author to set the task to *Review*.
 
