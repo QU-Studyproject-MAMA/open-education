@@ -116,7 +116,7 @@ sie eingerückt auf der Folgezeile stehen.
 | Verlauf und Begründung einer Entscheidung | ADR, PR-Beschreibung |
 | Projektstand, Termine, Zuständigkeiten | GitHub-Projekt |
 | Belege aus Quellmaterial: UCD-Ergebnisse, Prototyp, Gespräche | Ticket |
-| personenbezogene Daten jeder Art | nirgends ([summary.md](summary.md#öffentliche-repos)) |
+| personenbezogene Daten jeder Art | nirgends ([summary.md](summary.md#öffentliches-repo)) |
 
 ## 8. spec-check
 
@@ -151,3 +151,15 @@ node tools/spec-check/src/cli.ts cite 31.4 --dir frontend   Zitat für einen Tes
 **Was `spec-check` nicht prüft:** ob ein Test wirklich beweist, was er zitiert, ob die Spec zum
 Ticket und zum Entwurf passt, und ob eine Anforderung verständlich ist. Das ist Aufgabe des
 Selbstreviews und des Peer-Reviews.
+
+## 9. ADRs
+
+Ein ADR hält fest, warum etwas entschieden wurde. Es entsteht nur, wenn eine Entscheidung schwer
+umkehrbar ist, ohne Kontext überraschen würde und eine echte Abwägung war.
+
+- **Ablage:** `adr/NNN-kurzname.md`, dreistellig fortlaufend nummeriert, Kurzname wie
+  Dateinamen der Spec.
+- **Inhalt,** kurz: Kontext, Entscheidung, Folgen. Dazu das Ticket, in dem entschieden wurde,
+  und die GitHub-Namen der Beteiligten.
+- **Ersetzt** ein späteres ADR ein früheres, bekommt das frühere die Zeile „Ersetzt durch NNN“.
+  Sonst ändert sich ein ADR nach dem Merge nicht.

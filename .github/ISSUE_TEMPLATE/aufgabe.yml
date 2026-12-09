@@ -41,3 +41,8 @@ body:
     attributes:
       label: Nicht enthalten
       description: Was nicht zu dieser Aufgabe gehört.
+  - type: textarea
+    id: zu-entscheiden
+    attributes:
+      label: Zu entscheiden
+      description: Technikentscheidungen, die zu dieser Aufgabe gehören. Nach dem Beschluss mit den GitHub-Namen der Beteiligten.

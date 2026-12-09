@@ -1,7 +1,8 @@
 # Arbeitsablauf
 
 Gilt für jede Änderung an Spec, Code oder Tests. Fragen und Erklärungen ohne Änderungswunsch
-laufen ohne diesen Ablauf.
+laufen ohne diesen Ablauf. Ticketarten, Status und die `gh`-Befehle stehen in
+[tickets.md](tickets.md).
 
 ## Überblick
 
@@ -23,12 +24,16 @@ Inkrement   13 Abnahme auf dem Server
 - **Eine Aufgabe ist genau ein PR.**
 - **Menschen entscheiden, Agenten fragen.** Fehlt eine Entscheidung, hält der Agent an und
   fragt. Er trifft sie nicht selbst, auch keine kleine.
+- **Entscheidungen gehören zur Arbeit, die sie braucht.** Was ein Inkrement braucht, entscheidet
+  das Team beim Klären. Braucht eine Technikentscheidung eigene Arbeit, etwa einen Vergleich von
+  Optionen, ist sie Teil einer Aufgabe. Ein eigenes Ticket bekommt sie nicht.
 - **Agenten führen aus, die Autor:in verantwortet.** Agenten dürfen Code, Spec, Git, PRs und
   Tickets bedienen. Was ein Agent tut, gilt als Handlung der Autor:in: Sie liest, was in ihrem
   Namen rausgeht, und steht dafür ein.
 
-Die Skills in `.agents/skills/` führen durch die Schritte: `increment` (1, 3), `clarify` (2),
-`implement` (4 bis 10), `review` (10, 11).
+Die Skills in `.agents/skills/` führen durch die Schritte: `increment` (1, 3, 13), `clarify` (2),
+`implement` (4 bis 10), `review` (10, 11). `decide` bereitet Technikentscheidungen vor (2, 6).
+`implement` ruft `spec-writing`, `contract` und `tdd` in den Schritten 5 und 8.
 
 ## Inkrement
 
@@ -53,10 +58,15 @@ Der Agent interviewt das Team, bei Produktfragen auch den Product Owner:
   darf er nur nach Entscheidungen.
 - Jede Entscheidung steht danach im Ticket, mit dem GitHub-Namen der Person, die sie getroffen
   hat.
-- Neue Begriffe kommen ins Glossar. Ist eine Entscheidung schwer umkehrbar, überraschend und eine
-  echte Abwägung, entsteht ein ADR.
+- Neue Begriffe brauchen einen Glossareintrag. Ist eine Entscheidung schwer umkehrbar,
+  überraschend und eine echte Abwägung, braucht sie ein ADR
+  ([conventions.md](conventions.md#9-adrs)). Eine beschlossene
+  Abhängigkeit braucht einen Eintrag in `toolchain.md`.
+- Glossar, ADRs und `toolchain.md` liegen im Repo und ändern sich nur per PR. Was beim Klären
+  dafür entschieden wird, steht zuerst im Inkrement und kommt mit der ersten Aufgabe, die es
+  braucht, ins Repo.
 
-Sind alle Fragen entschieden, steht das Inkrement auf *Bereit*.
+Sind alle Fragen entschieden, folgt das Aufteilen.
 
 ### 3. Aufteilen
 
@@ -66,8 +76,14 @@ Der Agent schlägt je Bereich eine Aufgabe vor, die verantwortliche Person best�
   hat prüfbare Akzeptanzkriterien, sagt, was nicht dazugehört, und nennt keine Dateipfade.
 - **Abhängigkeiten** als GitHub-Verknüpfung „blocked by“: Die Vertragsaufgabe blockiert Backend
   und Frontend. Das Frontend beginnt nach dem Vertrags-Merge und arbeitet gegen Mockdaten.
+- **Technikfragen,** die nach dem Klären offen sind, gehören zu der Aufgabe, die sie braucht: Sie
+  nennt sie unter *Zu entscheiden*. Eine Aufgabe darf vor allem aus einer Entscheidung bestehen,
+  etwa der Wahl einer Bibliothek zusammen mit ihrem ersten Einsatz.
 - **Zu groß für einen PR?** Passt eine Aufgabe nicht in eine Agentensitzung oder wäre ihr PR
   nicht in etwa einer Stunde zu prüfen, wird sie hier in zwei Aufgaben geteilt, nicht später.
+
+Die Aufgaben werden als Sub-Issues des Inkrements angelegt. Danach steht das Inkrement auf
+*Bereit*.
 
 ## Aufgabe
 
@@ -101,13 +117,17 @@ Der Plan nennt:
 - die Module, die sich ändern.
 - die Testeinstiege: an welchen öffentlichen Schnittstellen getestet wird.
 - neue Abhängigkeiten. Erlaubt sind nur solche aus `toolchain.md`. Jede andere ist eine
-  Entscheidung für Schritt 2.
+  Technikentscheidung: Nennt die Aufgabe sie unter *Zu entscheiden*, bereitet der Agent sie hier
+  vor, mit Kriterien, Optionen mit Quellen und Empfehlung. Sonst geht es zurück zu Schritt 2.
 - was ausdrücklich nicht geändert wird.
 
 ### 7. Freigeben
 
 Die Autor:in liest Spec-Diff und Plan und gibt sie frei. Vorher entsteht kein Code. Passt etwas
 nicht, geht es zurück zu Schritt 5 oder 2.
+
+Enthält der Plan eine Technikentscheidung, trifft das Team sie vor der Freigabe. Sie steht danach
+mit den GitHub-Namen der Beteiligten in der Aufgabe.
 
 ### 8. Implementieren
 
@@ -119,6 +139,8 @@ nicht, geht es zurück zu Schritt 5 oder 2.
 - **Bestehende Tests werden nur geändert, wenn ihre Anforderung in dieser Aufgabe geändert
   wurde.** Sonst wird der Code korrigiert.
 - Keine Abhängigkeit, die nicht in `toolchain.md` steht.
+- Eine Technikentscheidung aus Schritt 7 kommt in denselben PR: der Eintrag in `toolchain.md`, wo
+  nötig ein ADR in `adr/`.
 
 ### 9. Verifizieren
 
@@ -140,8 +162,9 @@ Sub-Agenten:
   getrennt.
 - **Jeder Befund wird behoben oder geschlossen** mit `Dismissed: <Befund> - <Grund>` im PR. Ein
   geschlossener Befund bleibt geschlossen.
-- Ist der letzte Lauf ohne offenen Befund, hängt `review` den Bericht an den PR, setzt den
-  Status `selbstreview` am geprüften Commit und stellt den PR auf *bereit*.
+- Jeder Bericht kommt als Kommentar an den PR, nachdem die Autor:in ihn gelesen hat. Ist der
+  letzte Lauf ohne offenen Befund, setzt `review` den Status `selbstreview` am geprüften Commit
+  und stellt den PR auf *bereit*.
 
 Jeder neue Commit braucht einen neuen Lauf. Nach Korrekturen prüft `review` nur, was sich
 seitdem geändert hat.
@@ -158,13 +181,15 @@ oder einer Begründung. Nach jeder Korrektur folgt ein neuer Selbstreview-Lauf.
 ### 12. Merge
 
 Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind. Die
-Aufgabe schließt mit dem Merge.
+Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
+[ci.md](ci.md#ausnahme-ohne-freigabe-mergen).
 
 ## 13. Abnahme
 
 Sind alle Aufgaben eines Inkrements gemergt und auf dem Staging-Server, führt das Team es dem
-Product Owner gegen seine Akzeptanzkriterien vor. Was dabei auffällt, wird ein Fehler-Ticket
-oder Teil eines späteren Inkrements. Danach ist das Inkrement *Fertig*.
+Product Owner gegen seine Akzeptanzkriterien vor. Was dabei auffällt, wird ein Fehler als
+Sub-Issue des Inkrements oder Teil eines späteren Inkrements. Sind diese Fehler behoben, ist das
+Inkrement *Fertig* und wird geschlossen.
 
 ## Branches, Commits und PRs
 
@@ -189,7 +214,8 @@ oder Teil eines späteren Inkrements. Danach ist das Inkrement *Fertig*.
 - Einen veralteten Hash erneuern, ohne den Test gelesen zu haben.
 - Einen bestehenden Test anpassen, damit er grün wird, obwohl seine Anforderung gleich blieb.
 - Eine Abhängigkeit einführen, die nicht in `toolchain.md` steht.
-- Einen PR ohne grünes `selbstreview` auf *bereit* stellen oder den Status von Hand setzen.
+- Einen PR ohne grünes `selbstreview` auf *bereit* stellen oder den Status `selbstreview` von
+  Hand setzen.
 - Mehrere Aufgaben in einem PR oder eine Aufgabe in mehreren PRs.
 - Personenbezogene Daten, Studiendaten oder Zugangsdaten in Repo, Issue oder PR.
 - Etwas im eigenen Namen rausgehen lassen, das man nicht gelesen hat.

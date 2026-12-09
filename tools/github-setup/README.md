@@ -16,8 +16,8 @@ gh api -X POST orgs/QU-Studyproject-MAMA/teams -f name=backend -f privacy=closed
 gh api -X PUT orgs/QU-Studyproject-MAMA/teams/<team>/memberships/<github-name> -f role=member
 ```
 
-**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema, Inkrement, Aufgabe,
-Entscheidung und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
+**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema, Inkrement, Aufgabe
+und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
 vorgegebenen Typen Task, Bug und Feature werden deaktiviert.
 
 ## 2. Repo
@@ -38,6 +38,28 @@ tools/github-setup/setup.sh
 ```
 
 Das setzt: nur Squash-Merge mit dem PR-Titel als Commit-Titel, Branch nach dem Merge löschen,
-und für `main` einen Ruleset mit Merge nur per PR, einer Freigabe über CODEOWNERS, allen
-Review-Threads gelöst, Pflicht-Checks `verify` und `selbstreview`, kein Force-Push, kein
-Löschen.
+und für `main` zwei Rulesets:
+
+- `main` ([ruleset.json](ruleset.json)): Merge nur per PR, Pflicht-Check `verify`, kein
+  Force-Push, kein Löschen. Niemand darf es übergehen.
+- `main-freigabe` ([ruleset-freigabe.json](ruleset-freigabe.json)): eine Freigabe über
+  CODEOWNERS, alle Review-Threads gelöst, Pflicht-Check `selbstreview`. Mitglieder beider Teams
+  dürfen es beim Merge eines PRs übergehen, für die Ausnahmen in `guidelines/ci.md`.
+
+Die Teams müssen vorher bestehen: Das Skript setzt ihre IDs in `main-freigabe` ein.
+
+## 4. Projekt
+
+Ein GitHub-Projekt der Organisation, mit dem Repo verknüpft. Status, Felder und Ansichten stehen
+in [`guidelines/tickets.md`](../../guidelines/tickets.md).
+
+- **Status** mit den Werten Backlog, Klären, Bereit, In Arbeit, Review, Fertig.
+- **Felder** Team (Frontend, Backend, beide), Ausführung (Agent, Mensch), Iteration (eine
+  Woche), Start und Ziel (Datum).
+- **Ansichten** Roadmap (Themen und Inkremente, Datumsfelder Start und Ziel), Inkremente (Board),
+  Aufgaben je Team (Tabelle nach Team), Diese Woche (Board der laufenden Iteration).
+- **Eingebaute Workflows:** *Auto-add to project* nimmt jedes Issue des Repos auf (`is:issue`),
+  *Item added to project* setzt *Backlog*, *Pull request linked to issue* setzt *In Arbeit*,
+  *Item closed* setzt *Fertig*. *Sync with issue status* bleibt aus.
+- **Zugriff:** Basisrolle *Write* für alle Mitglieder der Organisation.
+- **Meilensteine** im Repo für die Abnahmen, mit Fälligkeitsdatum.
