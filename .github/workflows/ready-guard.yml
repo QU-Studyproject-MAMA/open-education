@@ -1,6 +1,7 @@
 # Stellt einen PR zurück auf Entwurf, wenn er ohne grünes "selbstreview" auf bereit gestellt wird.
 # pull_request statt pull_request_target: GitHub sperrt pull_request_target in öffentlichen Repos.
 # Bei PRs aus Forks hat das Token nur Leserechte; dort schlägt der Workflow fehl.
+# contents: write, weil GitHub dem Token sonst das Zurückstellen auf Entwurf verweigert.
 name: ready-guard
 
 on:
