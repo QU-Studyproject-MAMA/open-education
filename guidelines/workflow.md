@@ -23,12 +23,15 @@ Inkrement   13 Abnahme auf dem Server
 - **Eine Aufgabe ist genau ein PR.**
 - **Menschen entscheiden, Agenten fragen.** Fehlt eine Entscheidung, hält der Agent an und
   fragt. Er trifft sie nicht selbst, auch keine kleine.
+- **Entscheidungen gehören zur Arbeit, die sie braucht.** Was ein Inkrement braucht, entscheidet
+  das Team beim Klären. Braucht eine Technikentscheidung eigene Arbeit, etwa einen Vergleich von
+  Optionen, ist sie Teil einer Aufgabe. Ein eigenes Ticket bekommt sie nicht.
 - **Agenten führen aus, die Autor:in verantwortet.** Agenten dürfen Code, Spec, Git, PRs und
   Tickets bedienen. Was ein Agent tut, gilt als Handlung der Autor:in: Sie liest, was in ihrem
   Namen rausgeht, und steht dafür ein.
 
 Die Skills in `.agents/skills/` führen durch die Schritte: `increment` (1, 3), `clarify` (2),
-`implement` (4 bis 10), `review` (10, 11).
+`implement` (4 bis 10), `review` (10, 11). `decide` bereitet Technikentscheidungen vor (2, 6).
 
 ## Inkrement
 
@@ -54,7 +57,9 @@ Der Agent interviewt das Team, bei Produktfragen auch den Product Owner:
 - Jede Entscheidung steht danach im Ticket, mit dem GitHub-Namen der Person, die sie getroffen
   hat.
 - Neue Begriffe kommen ins Glossar. Ist eine Entscheidung schwer umkehrbar, überraschend und eine
-  echte Abwägung, entsteht ein ADR.
+  echte Abwägung, entsteht ein ADR in `adr/`.
+- Eine Technikentscheidung aus dem Klären kommt mit der ersten Aufgabe, die sie nutzt, in
+  `toolchain.md`.
 
 Sind alle Fragen entschieden, steht das Inkrement auf *Bereit*.
 
@@ -66,6 +71,9 @@ Der Agent schlägt je Bereich eine Aufgabe vor, die verantwortliche Person best�
   hat prüfbare Akzeptanzkriterien, sagt, was nicht dazugehört, und nennt keine Dateipfade.
 - **Abhängigkeiten** als GitHub-Verknüpfung „blocked by“: Die Vertragsaufgabe blockiert Backend
   und Frontend. Das Frontend beginnt nach dem Vertrags-Merge und arbeitet gegen Mockdaten.
+- **Technikfragen,** die nach dem Klären offen sind, gehören zu der Aufgabe, die sie braucht: Sie
+  nennt sie unter *Zu entscheiden*. Eine Aufgabe darf vor allem aus einer Entscheidung bestehen,
+  etwa der Wahl einer Bibliothek zusammen mit ihrem ersten Einsatz.
 - **Zu groß für einen PR?** Passt eine Aufgabe nicht in eine Agentensitzung oder wäre ihr PR
   nicht in etwa einer Stunde zu prüfen, wird sie hier in zwei Aufgaben geteilt, nicht später.
 
@@ -101,13 +109,17 @@ Der Plan nennt:
 - die Module, die sich ändern.
 - die Testeinstiege: an welchen öffentlichen Schnittstellen getestet wird.
 - neue Abhängigkeiten. Erlaubt sind nur solche aus `toolchain.md`. Jede andere ist eine
-  Entscheidung für Schritt 2.
+  Technikentscheidung: Nennt die Aufgabe sie unter *Zu entscheiden*, bereitet der Agent sie hier
+  vor, mit Kriterien, Optionen mit Quellen und Empfehlung. Sonst geht es zurück zu Schritt 2.
 - was ausdrücklich nicht geändert wird.
 
 ### 7. Freigeben
 
 Die Autor:in liest Spec-Diff und Plan und gibt sie frei. Vorher entsteht kein Code. Passt etwas
 nicht, geht es zurück zu Schritt 5 oder 2.
+
+Enthält der Plan eine Technikentscheidung, trifft das Team sie vor der Freigabe. Sie steht danach
+mit den GitHub-Namen der Beteiligten in der Aufgabe.
 
 ### 8. Implementieren
 
@@ -119,6 +131,8 @@ nicht, geht es zurück zu Schritt 5 oder 2.
 - **Bestehende Tests werden nur geändert, wenn ihre Anforderung in dieser Aufgabe geändert
   wurde.** Sonst wird der Code korrigiert.
 - Keine Abhängigkeit, die nicht in `toolchain.md` steht.
+- Eine Technikentscheidung aus Schritt 7 kommt in denselben PR: der Eintrag in `toolchain.md`, wo
+  nötig ein ADR in `adr/`.
 
 ### 9. Verifizieren
 

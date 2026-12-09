@@ -16,8 +16,8 @@ gh api -X POST orgs/QU-Studyproject-MAMA/teams -f name=backend -f privacy=closed
 gh api -X PUT orgs/QU-Studyproject-MAMA/teams/<team>/memberships/<github-name> -f role=member
 ```
 
-**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema, Inkrement, Aufgabe,
-Entscheidung und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
+**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema, Inkrement, Aufgabe
+und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
 vorgegebenen Typen Task, Bug und Feature werden deaktiviert.
 
 ## 2. Repo

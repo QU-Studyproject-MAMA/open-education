@@ -1,7 +1,7 @@
 # open-education
 
 The Open Education platform: frontend, backend and the rules for building them. Themes,
-increments, tasks and decisions are issues here.
+increments, tasks and bugs are issues here.
 
 ## Layout
 
