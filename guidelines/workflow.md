@@ -163,8 +163,8 @@ Sub-Agenten:
 - **Jeder Befund wird behoben oder geschlossen** mit `Dismissed: <Befund> - <Grund>` im PR. Ein
   geschlossener Befund bleibt geschlossen.
 - **Ein Bericht je PR:** ein Kommentar, den jeder Lauf aktualisiert, nachdem die Autor:in ihn
-  gelesen hat. Er nennt nur, was zu beheben oder zu entscheiden ist, und je früherem Lauf eine
-  Zeile. Ist der letzte Lauf ohne offenen Befund, setzt `review` den Status `selbstreview` am
+  gelesen hat. Er nennt nur, was zu beheben oder zu entscheiden ist, und in einer Zeile, was aus
+  früheren Läufen wurde. Ist der letzte Lauf ohne offenen Befund, setzt `review` den Status `selbstreview` am
   geprüften Commit und stellt den PR auf *bereit*.
 
 Jeder neue Commit braucht einen neuen Lauf. Nach Korrekturen prüft `review` nur, was sich
@@ -201,10 +201,11 @@ Inkrement *Fertig* und wird geschlossen.
   eigene Name und keine eigene E-Mail-Adresse ([summary.md](summary.md#öffentliches-repo)).
 - **PR-Titel:** Issue-Nummer und das Thema der Aufgabe in wenigen Wörtern, etwa
   `#42: Thema der Aufgabe`. Was sich geändert hat, steht in der Beschreibung.
-- **PR-Beschreibung** nach Vorlage, je Abschnitt ein bis drei Zeilen: Aufgabe, berührte
-  Spec-Kapitel und IDs, Nachweis (je Akzeptanzkriterium Befehl und Ergebnis oder Screenshot),
+- **PR-Beschreibung** nach Vorlage, kurz und ohne Erzählung: Aufgabe, berührte Spec-Kapitel und
+  IDs, Nachweis (je Akzeptanzkriterium eine Zeile mit Befehl und Ergebnis oder Screenshot),
   Merge-Risiko (lässt es sich zurücknehmen, was ist betroffen), geprüfte veraltete Tests, Link
-  zum Bericht, `Dismissed:`-Zeilen.
+  zum Bericht, je geschlossenem Befund eine `Dismissed:`-Zeile. Sonst ein bis drei Zeilen je
+  Abschnitt.
 - **PRs beginnen als Entwurf** und werden erst nach dem Selbstreview *bereit*.
 - **Kennzeichnung:** Issues, Kommentare und PR-Texte, die ein Agent schreibt, beginnen mit einer
   Zeile wie „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @name.“

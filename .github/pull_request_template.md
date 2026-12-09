@@ -3,7 +3,9 @@ PR-Titel: Issue-Nummer und Thema der Aufgabe, etwa "#42: Thema der Aufgabe".
 Agenten beginnen die Beschreibung mit der Zeile:
 Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.
 Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.
-Kurz: je Abschnitt ein bis drei Zeilen. Was das Selbstreview fand, steht in seinem Bericht.
+Kurz, ohne Erzählung: je Abschnitt ein bis drei Zeilen, nur Nachweis hat eine Zeile je
+Akzeptanzkriterium und Selbstreview eine je geschlossenem Befund. Was das Selbstreview fand,
+steht in seinem Bericht.
 -->
 
 ## Aufgabe

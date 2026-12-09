@@ -36,10 +36,10 @@ report is German.
 - The task from `Closes #…` and its increment, with all comments
   (`gh issue view … --json title,body,comments`).
 - The spec chapters, contract and designs the change touches.
-- The report on this pull request: the comment that contains a line starting with
-  `## Selbstreview` (if there are several, the newest). Its heading names the last reviewed
-  commit. If there is one, review only the commits after it and check whether its findings were
-  fixed.
+- The author's report on this pull request: their comment with a heading
+  `## Selbstreview <commit>` (if there are several, the newest). In role author, if there is
+  one, review only the commits after the commit it names, and check whether its findings were
+  fixed or dismissed. In role reviewer, review the whole pull request.
 
 ## Axis 1: ticket and spec against code and tests
 
@@ -93,13 +93,15 @@ Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.
 Vermutungen:
 - `<Datei:Zeile>`: <was sich nicht belegen ließ>.
 
-Frühere Läufe: <SHA> <n> Befunde (<behoben | entschieden in #n | Dismissed>) · <SHA> …
+Frühere Läufe: <SHA> <n> Befunde (<n> behoben, <n> Dismissed) · <SHA> …
 ```
 
 - One finding, one item of one to three lines. Name the triggering input only where the sentence
   does not already show it.
 - Leave out what is empty: no *Vermutungen* without one, no *Frühere Läufe* on the first run,
   zero counts dropped.
+- A finding of the last report ends as fixed or with a `Dismissed:` line, also when a decision
+  settled it. One that is neither is reported again.
 - No table, no list of lenses or checks that passed, no copy of the `Dismissed:` lines: they
   stay in the pull request.
 - A new rule file this change introduces gets one sentence.
@@ -111,14 +113,20 @@ called `review`, with the author:
 
 1. The author reads the report.
 2. Put it on the pull request, also when findings are open: the next run reviews only what
-   changed after the commit it names. The first run posts it with
-   `gh pr comment <n> --body-file …` and links it in the pull request's *Selbstreview* section.
-   Every later run replaces the text of that same comment:
+   changed after the commit it names. There is one report comment: your own comment with a
+   heading `## Selbstreview <commit>`. Every run replaces its text; nobody else's comment is ever
+   changed. The first run posts it and links it in the pull request's *Selbstreview* section:
 
    ```
-   id=$(gh api repos/{owner}/{repo}/issues/<n>/comments \
-     --jq '[.[] | select(.body | test("(?m)^## Selbstreview"))] | last | .id')
-   gh api -X PATCH repos/{owner}/{repo}/issues/comments/$id -F body=@<file>
+   me=$(gh api user --jq .login)
+   id=$(ME="$me" gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments?per_page=100" \
+     --jq '.[] | select(.user.login == env.ME and (.body | test("(?m)^## Selbstreview [0-9a-f]{7}"))) | .id' \
+     | tail -n 1)
+   if [ -n "$id" ]; then
+     gh api -X PATCH "repos/{owner}/{repo}/issues/comments/$id" -F body=@<file>
+   else
+     gh pr comment <n> --body-file <file>
+   fi
    ```
 
 3. With open findings, stop here. The author fixes them, or dismisses them with a

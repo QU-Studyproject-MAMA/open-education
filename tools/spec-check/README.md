@@ -21,7 +21,7 @@ ohne Angabe gilt der aktuelle Ordner.
 
 ```
 node tools/spec-check/src/cli.ts check --dir frontend                    alle Prüfungen, Exit-Code 1 bei Fehlern
-node tools/spec-check/src/cli.ts check --dir frontend --format markdown  Bericht als Tabelle, etwa für den PR
+node tools/spec-check/src/cli.ts check --dir frontend --format markdown  Bericht als Tabelle, etwa für die CI-Zusammenfassung
 node tools/spec-check/src/cli.ts next 31 --dir frontend                  nächste freie ID in Datei 31
 node tools/spec-check/src/cli.ts cite 31.4 --dir frontend                Zitat für einen Test
 ```
