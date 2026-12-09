@@ -58,11 +58,12 @@ je Art etwas anderes.
 | Review | alle Aufgaben gemergt, Abnahme steht aus | PR steht auf *bereit* |
 | Fertig | abgenommen, eigene Fehler behoben | gemergt |
 
+- **Neu:** Jedes Issue des Repos kommt von selbst ins Projekt und steht dort auf *Backlog*.
 - **Von Hand** setzt den Status die zuständige Person im Projekt. Agenten bedienen das Projekt
   nicht, sie erinnern an den Wechsel.
-- **Am PR:** Bei Aufgaben und Fehlern setzen der Entwurfs-PR *In Arbeit* und der bereit gestellte
-  PR *Review*. Solange dafür keine Automatik eingerichtet ist, setzt die Autor:in beides von
-  Hand. *Fertig* setzt das Projekt beim Schließen des Issues.
+- **Am PR:** Verknüpft ein PR eine Aufgabe oder einen Fehler mit `Closes #n`, setzt das Projekt
+  sie auf *In Arbeit*. *Review* setzt die Autor:in von Hand, wenn der PR auf *bereit* steht.
+  *Fertig* setzt das Projekt beim Schließen des Issues.
 - **Fertig ist ein Inkrement,** wenn die Abnahme bestanden ist und die Fehler, die dabei als
   Sub-Issue angelegt wurden, behoben sind. Was das Team auf später verschiebt, ist kein Fehler
   des Inkrements, sondern Teil eines späteren.

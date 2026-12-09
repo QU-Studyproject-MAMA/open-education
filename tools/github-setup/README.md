@@ -54,8 +54,12 @@ Ein GitHub-Projekt der Organisation, mit dem Repo verknüpft. Status, Felder und
 in [`guidelines/tickets.md`](../../guidelines/tickets.md).
 
 - **Status** mit den Werten Backlog, Klären, Bereit, In Arbeit, Review, Fertig.
-- **Felder** Team, Ausführung, Iteration (eine Woche), Start und Ziel.
-- **Ansichten** Roadmap, Inkremente, Aufgaben je Team, Diese Woche.
-- **Eingebaute Workflows:** *Item added* setzt *Backlog*, *Item closed* und *Pull request merged*
-  setzen *Fertig*. *Auto-add* nimmt neue Issues des Repos auf.
+- **Felder** Team (Frontend, Backend, beide), Ausführung (Agent, Mensch), Iteration (eine
+  Woche), Start und Ziel (Datum).
+- **Ansichten** Roadmap (Themen und Inkremente, Datumsfelder Start und Ziel), Inkremente (Board),
+  Aufgaben je Team (Tabelle nach Team), Diese Woche (Board der laufenden Iteration).
+- **Eingebaute Workflows:** *Auto-add to project* nimmt jedes Issue des Repos auf (`is:issue`),
+  *Item added to project* setzt *Backlog*, *Pull request linked to issue* setzt *In Arbeit*,
+  *Item closed* setzt *Fertig*. *Sync with issue status* bleibt aus.
+- **Zugriff:** Basisrolle *Write* für alle Mitglieder der Organisation.
 - **Meilensteine** im Repo für die Abnahmen, mit Fälligkeitsdatum.

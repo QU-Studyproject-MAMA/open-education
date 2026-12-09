@@ -68,7 +68,7 @@ the draft pull request:
 - Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
   the label line from `AGENTS.md`, with `Closes #<n>`.
 - `gh pr create --draft --title … --body-file …`
-- Remind the author to set the task to *In Arbeit* while no automation does it
+- The project sets the task to *In Arbeit* once the pull request links it
   (`guidelines/tickets.md`).
 
 ## 8. Implement

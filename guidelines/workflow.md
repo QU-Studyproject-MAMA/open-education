@@ -214,7 +214,8 @@ Inkrement *Fertig* und wird geschlossen.
 - Einen veralteten Hash erneuern, ohne den Test gelesen zu haben.
 - Einen bestehenden Test anpassen, damit er grün wird, obwohl seine Anforderung gleich blieb.
 - Eine Abhängigkeit einführen, die nicht in `toolchain.md` steht.
-- Einen PR ohne grünes `selbstreview` auf *bereit* stellen oder den Status von Hand setzen.
+- Einen PR ohne grünes `selbstreview` auf *bereit* stellen oder den Status `selbstreview` von
+  Hand setzen.
 - Mehrere Aufgaben in einem PR oder eine Aufgabe in mehreren PRs.
 - Personenbezogene Daten, Studiendaten oder Zugangsdaten in Repo, Issue oder PR.
 - Etwas im eigenen Namen rausgehen lassen, das man nicht gelesen hat.
