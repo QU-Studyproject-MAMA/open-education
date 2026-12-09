@@ -41,4 +41,6 @@ gh api repos/QU-Studyproject-MAMA/open-education/statuses/<sha> \
 ```
 
 `.github/workflows/ready-guard.yml` stellt einen PR, der ohne diesen Status auf *bereit* steht,
-zurück auf Entwurf.
+zurück auf Entwurf. Er verhindert Vergessen, nicht Absicht: Er läuft in der Fassung des PRs, und
+bei PRs aus Forks oder mit Merge-Konflikt läuft er nicht. Den Merge ohne `selbstreview` sperrt
+das Ruleset `main-freigabe`, außer in der Ausnahme.
