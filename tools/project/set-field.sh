@@ -20,6 +20,12 @@ fi
 issue=$1
 field_name=$2
 value=$3
+case $issue in
+  '' | *[!0-9]*)
+    echo "Keine Issue-Nummer: $issue" >&2
+    exit 2
+    ;;
+esac
 
 project=$(gh project view "$project_number" --owner "$owner" --format json --jq .id)
 
@@ -34,11 +40,30 @@ fi
 field=${ids% *}
 option=${ids#* }
 
-item=$(PROJECT="$project" gh api graphql -F issue="$issue" -f owner="$owner" -f repo="$repo" \
-  -f query='query($owner: String!, $repo: String!, $issue: Int!) {
-    repository(owner: $owner, name: $repo) { issue(number: $issue) {
-      projectItems(first: 20) { nodes { id project { id } } } } } }' \
-  --jq '.data.repository.issue.projectItems.nodes[] | select(.project.id == env.PROJECT) | .id')
+# Ein neues Issue kommt erst einige Sekunden nach dem Anlegen ins Projekt, und der Workflow
+# "Item added to project" setzt dann Backlog. Gewartet wird, bis das geschehen ist, damit er den
+# neuen Wert nicht überschreibt: höchstens 30 Sekunden.
+tries=0
+while :; do
+  found=$(PROJECT="$project" gh api graphql -F issue="$issue" -f owner="$owner" -f repo="$repo" \
+    -f query='query($owner: String!, $repo: String!, $issue: Int!) {
+      repository(owner: $owner, name: $repo) { issue(number: $issue) {
+        projectItems(first: 20) { nodes { id project { id }
+          fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+        } } } } }' \
+    --jq '.data.repository.issue.projectItems.nodes[] | select(.project.id == env.PROJECT)
+      | .id + " " + (.fieldValueByName.name // "")')
+  item=${found%% *}
+  status=${found#* }
+  if [ -n "$item" ] && [ -n "$status" ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  if [ "$tries" -ge 15 ]; then
+    break
+  fi
+  sleep 2
+done
 if [ -z "$item" ]; then
   echo "Issue #$issue steht nicht im Projekt." >&2
   exit 1

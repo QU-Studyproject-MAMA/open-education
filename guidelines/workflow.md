@@ -182,8 +182,9 @@ oder einer Begründung. Jede Korrektur geht vor dem Push durch einen neuen Selbs
 
 ### 12. Merge
 
-Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind. Die
-Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
+Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind, am
+besten über `implement`: Es setzt danach das Inkrement und die Aufgaben, die diese blockiert hat,
+weiter ([tickets.md](tickets.md#status)). Die Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
 [ci.md](ci.md#ausnahme-ohne-freigabe-mergen).
 
 ## 13. Abnahme

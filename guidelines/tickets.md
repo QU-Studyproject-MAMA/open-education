@@ -60,9 +60,11 @@ je Art etwas anderes.
 
 - **Neu:** Jedes Issue des Repos kommt von selbst ins Projekt und steht dort auf *Backlog*.
 - **Die Skills setzen den Status** mit `tools/project/set-field.sh`, sobald ihr Schritt ihn
-  ändert: `increment` für Inkremente, `implement` und `review` für Aufgaben und Fehler,
-  `implement` bei der ersten Aufgabe und nach der letzten auch für das Inkrement. *Fertig* setzt das
-  Projekt beim Schließen des Issues. Von Hand setzt ihn nur, wer ohne Skill arbeitet.
+  ändert: `increment` für Inkremente und für die Aufgaben und Fehler, die es anlegt, `implement`
+  und `review` für Aufgaben und Fehler, `implement` bei der ersten Aufgabe und nach dem Merge der
+  letzten auch für das Inkrement, nach einem Merge auch für die Aufgaben, die nichts mehr
+  blockiert. *Fertig* setzt das Projekt beim Schließen des Issues. Von Hand setzt ihn nur, wer ohne
+  Skill arbeitet, etwa im GitHub-UI merged.
 - **Voraussetzung:** `gh` mit dem Scope `project` (`gh auth refresh -s project`).
 - **Fertig ist ein Inkrement,** wenn die Abnahme bestanden ist und die Fehler, die dabei als
   Sub-Issue angelegt wurden, behoben sind. Was das Team auf später verschiebt, ist kein Fehler
@@ -82,7 +84,7 @@ oder Inkrements zeigen seine erledigten Sub-Issues.
 
 Neue Issues des Repos nimmt das Projekt selbst auf. Team und Ausführung setzt `increment` beim
 Aufteilen und bei Fehlern aus der Abnahme, mit demselben Werkzeug; die Ausführung entscheidet die
-verantwortliche Person. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind
+verantwortliche Person. Bei anderen Fehlern setzt sie, wer den Fehler anlegt. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind
 Daten, nicht das Ziel aus der Vorlage.
 
 ## Ansichten

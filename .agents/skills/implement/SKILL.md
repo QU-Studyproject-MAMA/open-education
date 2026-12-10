@@ -69,8 +69,8 @@ plan contains a technical decision, the team decides it first and you record it 
 
 After approval, commit the spec change. Nothing is pushed before the self-review in step 10.
 
-Start the pull request text now and keep it in `.git/pr-body.md`, outside the working tree,
-until step 10 opens the pull request:
+Start the pull request text now and keep it in the git directory, never committed, until step 10
+opens the pull request: `$(git rev-parse --git-dir)/pr-body.md`.
 
 - Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
   the label line from `AGENTS.md`, with `Closes #<n>`.
@@ -115,11 +115,12 @@ Push, set the status and open the pull request only through those steps, never o
 
 Peer review and merge are the author's steps 11 and 12. Answer review comments with a fix or a
 reason. Commit each fix and run `review` again before you push: its *Role author* steps push and
-set the status. Merge only when the author asks. If the author decides to merge without approval
-(`guidelines/ci.md`), first add the line `Ohne Freigabe: <Grund>` with their reason to the pull
-request.
+set the status. Merge only when the author asks, with `gh pr merge <n> --squash --delete-branch`.
+If the author decides to merge without approval (`guidelines/ci.md`), first add the line
+`Ohne Freigabe: <Grund>` with their reason to the pull request.
 
-After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`:
+After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,
+also when the author merged on GitHub and asks you afterwards:
 
 - If it was the last open task of its increment, set the increment to *Review*.
 - Set each issue this task blocked to *Bereit*, once none of its blockers is open.

@@ -32,9 +32,9 @@ author in the session and nowhere else: not to the pull request, not to the issu
   a command answers it. Look it up, then report the problem or nothing. Prove a suspicion with a
   targeted command or test; do not re-run what `verify` runs anyway.
 - **Closed stays closed.** A point already decided is not raised again, unless the code it refers
-  to changed: a `Dismissed: <Befund> - <Grund>` line in a commit message on the branch
-  (`git log origin/main..HEAD`), a decision in the issue or its comments, or a resolved review
-  thread.
+  to changed: a `Dismissed: <Befund> - <Grund>` line in a commit message of the change, a
+  decision in the issue or its comments, or a resolved review thread. Commit messages: in role
+  author `git log origin/main..HEAD`, in role reviewer the `commits` of the pull request.
 - **Re-runs converge.** A re-run checks whether the earlier findings are fixed and reviews only
   what changed since the earlier run. It does not reopen what an earlier run passed.
 - **Read only.** The reviewing contexts change nothing. Only the steps under *Role author* write.
@@ -48,12 +48,12 @@ author in the session and nowhere else: not to the pull request, not to the issu
 - The change: `git fetch origin && git diff origin/main...HEAD`. On a re-run, the caller names
   the commit of the earlier run; review `git diff <earlier>..HEAD` and the earlier findings. Once
   the pull request is open, the earlier run is the pushed head: `git diff origin/<branch>..HEAD`.
-- The pull request text, which `implement` keeps in a file outside the working tree until the
-  pull request exists (`.git/pr-body.md`), or the open pull request's body.
+- The pull request text, which `implement` keeps in `$(git rev-parse --git-dir)/pr-body.md` until
+  the pull request exists, or the open pull request's body.
 
 **Role reviewer** (an open pull request, as a whole):
 
-- `gh pr view <n> --json number,title,body,headRefOid,baseRefName,files,comments,reviews`
+- `gh pr view <n> --json number,title,body,headRefOid,baseRefName,files,commits,comments,reviews`
 - `gh pr diff <n>`
 
 **Both:** the task from `Closes #…` and its increment, with all comments
@@ -142,7 +142,8 @@ The reviewing contexts only return their results. These steps run in the session
    - Set the status on the pushed commit with the command in `guidelines/ci.md`. Always before the
      pull request is opened or marked ready: without it, the guard puts the pull request back to
      draft.
-   - No pull request yet: `gh pr create --title … --body-file .git/pr-body.md`, ready, not draft.
+   - No pull request yet: `gh pr create --title … --body-file "$(git rev-parse --git-dir)/pr-body.md"`,
+     ready, not draft.
      A draft pull request: `gh pr ready <n>`.
    - Set the task to *Review*: `tools/project/set-field.sh <task> Status Review`.
 
