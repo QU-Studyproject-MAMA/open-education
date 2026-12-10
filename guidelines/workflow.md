@@ -155,17 +155,18 @@ mit den GitHub-Namen der Beteiligten in der Aufgabe.
 Der Agent prüft die Änderung in frischem Kontext, also in einer neuen Sitzung oder einem
 Sub-Agenten:
 
+- **Vor dem Push.** Das Selbstreview prüft den lokalen Branch, bevor jemand anderes ihn sieht.
+  Sein Bericht geht nur an die Autor:in, nicht in den PR und nicht ins Issue.
 - **Zwei Achsen, jede in eigenem Kontext:** Ticket und Spec gegen Code und Tests, mit einer
   Konsistenztabelle als Arbeitsmittel des Agenten. Standards: Tests, Sicherheit,
   Datenintegrität, Barrierefreiheit, Wartbarkeit, Architektur, Performance.
 - **Nur belegte Befunde.** Jeder nennt die Eingabe, die das Falsche auslöst. Vermutungen stehen
   getrennt.
-- **Jeder Befund wird behoben oder geschlossen** mit `Dismissed: <Befund> - <Grund>` im PR. Ein
-  geschlossener Befund bleibt geschlossen.
-- **Ein Bericht je PR:** ein Kommentar, den jeder Lauf aktualisiert, nachdem die Autor:in ihn
-  gelesen hat. Er nennt nur, was zu beheben oder zu entscheiden ist, und in einer Zeile, was aus
-  früheren Läufen wurde. Ist der letzte Lauf ohne offenen Befund, setzt `review` den Status `selbstreview` am
-  geprüften Commit und stellt den PR auf *bereit*.
+- **Jeder Befund wird behoben oder geschlossen.** Schließen darf nur die Autor:in, mit einer Zeile
+  `Dismissed: <Befund> - <Grund>` in der Commit-Nachricht. Ein geschlossener Befund bleibt
+  geschlossen.
+- **Erst ohne offenen Befund** pusht `review` den geprüften Commit, setzt an ihm den Status
+  `selbstreview`, öffnet den PR gleich *bereit* und setzt die Aufgabe auf *Review*.
 
 Jeder neue Commit braucht einen neuen Lauf. Nach Korrekturen prüft `review` nur, was sich
 seitdem geändert hat.
@@ -177,12 +178,13 @@ seitdem geändert hat.
 Ein Teammitglied aus dem zuständigen Team (CODEOWNERS) prüft Spec und Code gemeinsam. Änderungen
 außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. Es darf
 `review` in der Rolle Reviewer nutzen. Kommentare beantwortet die Autor:in mit einer Korrektur
-oder einer Begründung. Nach jeder Korrektur folgt ein neuer Selbstreview-Lauf.
+oder einer Begründung. Jede Korrektur geht vor dem Push durch einen neuen Selbstreview-Lauf.
 
 ### 12. Merge
 
-Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind. Die
-Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
+Die Autor:in merged per Squash, wenn `verify`, `selbstreview` und die Freigabe grün sind, am
+besten über `implement`: Es setzt danach das Inkrement und die Aufgaben, die diese blockiert hat,
+weiter ([tickets.md](tickets.md#status)). Die Aufgabe schließt mit dem Merge. Wann ein PR ohne Freigabe gemergt werden darf, regelt
 [ci.md](ci.md#ausnahme-ohne-freigabe-mergen).
 
 ## 13. Abnahme
@@ -203,10 +205,11 @@ Inkrement *Fertig* und wird geschlossen.
   `#42: Thema der Aufgabe`. Was sich geändert hat, steht in der Beschreibung.
 - **PR-Beschreibung** nach Vorlage, kurz und ohne Erzählung: Aufgabe, berührte Spec-Kapitel und
   IDs, Nachweis (je Akzeptanzkriterium eine Zeile mit Befehl und Ergebnis oder Screenshot),
-  Merge-Risiko (lässt es sich zurücknehmen, was ist betroffen), geprüfte veraltete Tests, Link
-  zum Bericht, je geschlossenem Befund eine `Dismissed:`-Zeile. Sonst ein bis drei Zeilen je
-  Abschnitt; Listen haben eine Zeile je Eintrag.
-- **PRs beginnen als Entwurf** und werden erst nach dem Selbstreview *bereit*.
+  Merge-Risiko (lässt es sich zurücknehmen, was ist betroffen), geprüfte veraltete Tests. Sonst
+  ein bis drei Zeilen je Abschnitt; Listen haben eine Zeile je Eintrag. Was das Selbstreview
+  fand, steht nicht darin.
+- **Gepusht wird nach dem Selbstreview.** Bis dahin bleibt der Branch lokal, und der PR öffnet
+  gleich *bereit*.
 - **Kennzeichnung:** Issues, Kommentare und PR-Texte, die ein Agent schreibt, beginnen mit einer
   Zeile wie „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @name.“
 

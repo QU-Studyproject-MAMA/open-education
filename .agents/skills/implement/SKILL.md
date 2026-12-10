@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Carry one task (Aufgabe) or bug (Fehler) from reading the issue to a draft pull request that passed self-review, following workflow steps 4 to 10. Use when someone wants to work on, implement or fix issue #n, or to continue a task from a handover note.
+description: Carry one task (Aufgabe) or bug (Fehler) from reading the issue to a pull request that passed self-review, following workflow steps 4 to 10. Use when someone wants to work on, implement or fix issue #n, or to continue a task from a handover note.
 ---
 
 # Implement
@@ -19,6 +19,9 @@ Stop and ask whenever a decision is missing; never take one yourself.
 
 - The author names the issue. Check that `git config user.name` and `user.email` are their GitHub
   name and GitHub `noreply` address. If not, stop and ask them to set them for this repository.
+- Check that `gh auth status` lists the scope `project`: you set the task's status in the
+  project with `tools/project/set-field.sh`. If it is missing, ask the author to run
+  `gh auth refresh -s project`.
 - If the issue has a handover note from an earlier session, read it first and continue from
   there.
 
@@ -35,15 +38,17 @@ Then check:
 - **Blocked?** If a blocking issue is still open, stop and tell the author.
 - **Area:** the Bereich of the task or bug. You change only that area's spec, code and tests,
   plus the shared files its decisions call for (`toolchain.md`, ADR, glossary).
-- **Open questions?** If anything is open, remind the author to set the task to *Klären*, run
-  `clarify`, and continue once it is decided.
+- **Open questions?** If anything is open, set the task to *Klären*
+  (`tools/project/set-field.sh <n> Status Klären`), run `clarify`, and continue once it is
+  decided.
 - **Bug:** find the requirement it breaks, from its *Erwartet* field or in the area's spec. If no
   requirement covers the expected behaviour, it is a gap in the spec, not a bug
   (`guidelines/tickets.md`): stop and tell the author. Never specify missing behaviour inside a
   bug.
 
-Assign the author (`gh issue edit <n> --add-assignee @me` from their account) and branch from
-current `main`: `git fetch origin && git switch --no-track -c <n>-kurzname origin/main`.
+Assign the author (`gh issue edit <n> --add-assignee @me` from their account), set the task to
+*In Arbeit*, and its increment too if it is still *Bereit*. Branch from current `main`:
+`git fetch origin && git switch --no-track -c <n>-kurzname origin/main`.
 
 ## 5. Change the spec
 
@@ -62,17 +67,16 @@ A dependency the task does not name sends you back to step 2.
 Show the spec diff and the plan, and wait for an explicit approval. No code before it. If the
 plan contains a technical decision, the team decides it first and you record it in the task.
 
-After approval, commit the spec change, push the branch (`git push -u origin HEAD`) and open
-the draft pull request:
+After approval, commit the spec change. Nothing is pushed before the self-review in step 10.
+
+Start the pull request text now and keep it in the git directory, never committed, until step 10
+opens the pull request: `$(git rev-parse --git-dir)/pr-body.md`.
 
 - Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
   the label line from `AGENTS.md`, with `Closes #<n>`.
 - Write the body for people, without an account of how you worked: one to three lines per
-  section. Lists have one line per entry: per acceptance criterion, re-read test, remaining
-  warning and dismissed finding. What the self-review found stays in its report.
-- `gh pr create --draft --title … --body-file …`
-- The project sets the task to *In Arbeit* once the pull request links it
-  (`guidelines/tickets.md`).
+  section. Lists have one line per entry: per acceptance criterion, re-read test and remaining
+  warning. Nothing from the self-review goes into it.
 
 ## 8. Implement
 
@@ -89,35 +93,43 @@ needed, its ADR. Commit in small steps; every commit you make carries
 - Read every test you changed: does it prove what its requirement says?
 - Play through every acceptance criterion once. For the user interface, take a screenshot for the
   *Nachweis* section.
-- Fill *Spec*, *Nachweis* and *Merge-Risiko* in the pull request. *Nachweis* has one line per
-  acceptance criterion: the command and its result, or a screenshot.
+- Fill *Spec*, *Nachweis* and *Merge-Risiko* in the pull request text. *Nachweis* has one line
+  per acceptance criterion: the command and its result, or a screenshot.
 
 ## 10. Self-review
 
-Push, then run `review` in role author, in fresh context: sub-agents or new sessions that have
-not seen this implementation. Never review in this context. It returns a report; then follow
-its section *Role author*, which runs here, with the author:
+Commit everything, then run `review` in role author, in fresh context: sub-agents or new
+sessions that have not seen this implementation. Never review in this context. It reviews the
+local branch and returns a report for the author; then follow its section *Role author*, which
+runs here, with the author:
 
-- The author reads the report, and you put it on the pull request, also with open findings. The
-  pull request has one report comment: the first run posts it, every later run updates it.
-- Each finding is fixed, or the author dismisses it with a reason. Only the author dismisses;
-  write `Dismissed: <Befund> - <Grund>` into the pull request's *Selbstreview* section.
-- After fixes, push and run `review` again. It checks what changed since the commit its report
-  names.
-- After a run without open findings, the *Role author* steps set the `selbstreview` status and
-  mark the pull request ready. Remind the author to set the task to *Review*.
+- Each finding is fixed in a new commit, or the author dismisses it. Only the author dismisses;
+  the decision goes into a commit message as `Dismissed: <Befund> - <Grund>`. Then `review` runs
+  again on what changed.
+- A run without open findings pushes the branch, sets the `selbstreview` status, opens the pull
+  request ready and sets the task to *Review*.
 
-Set the status and mark the pull request ready only through those steps, never otherwise.
+Push, set the status and open the pull request only through those steps, never otherwise.
 
 ## Afterwards
 
 Peer review and merge are the author's steps 11 and 12. Answer review comments with a fix or a
-reason, and run `review` again after every fix. Merge only when the author asks. If the author
-decides to merge without approval (`guidelines/ci.md`), first add the line
-`Ohne Freigabe: <Grund>` with their reason to the pull request.
+reason. Commit each fix and run `review` again before you push: its *Role author* steps push and
+set the status. Merge only when the author asks, with `gh pr merge <n> --squash --delete-branch`.
+If the author decides to merge without approval (`guidelines/ci.md`), first add the line
+`Ohne Freigabe: <Grund>` with their reason to the pull request, then merge with
+`gh pr merge <n> --squash --admin --delete-branch`: `--admin` passes `main-freigabe`, and is used
+only in this case.
+
+After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,
+also when the author merged on GitHub and asks you afterwards:
+
+- If it was the last open task of its increment, set the increment to *Review*.
+- Set each issue this task blocked to *Bereit*, once none of its blockers is open.
 
 ## When the session gets long
 
 Before the context runs out, write a handover note as a comment on the task: the branch and pull
-request, what is done, what is next, open questions. Show it to the author, post it, and continue
+request, what is done, what is next, open questions. A branch is local until its self-review is
+clean, so the next session continues on the same machine. Show it to the author, post it, and continue
 in a new session with this skill.

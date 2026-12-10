@@ -35,8 +35,8 @@ cited by their ID from the requirements document, not by the material behind the
    not hide a decision in a wording.
 6. After the person confirms: `gh issue edit <n> --body-file …`, or for a new increment
    `gh issue create --type Inkrement --parent <theme> --title "Inkrement: …" --body-file …`.
-   Assign the person (`--add-assignee`) and remind them to set the status to *Klären* in the
-   project.
+   Assign the person (`--add-assignee`) and set the increment to *Klären*:
+   `tools/project/set-field.sh <n> Status Klären`.
 
 Continue with `clarify` in the same session.
 
@@ -61,26 +61,29 @@ Continue with `clarify` in the same session.
 6. Show the whole proposal. After the person confirms, create each task with
    `gh issue create --type Aufgabe --parent <increment> …`, then the dependencies with
    `gh issue edit <n> --add-blocked-by <contract task>`. Leave assignees empty: the author enters
-   themself when they start.
-7. Remind the person to set, in the project, the fields Team and Ausführung of each task and the
-   increment's status to *Bereit* (`guidelines/tickets.md`).
+   themself when they start. The proposal names each task's Ausführung (Agent or Mensch); the
+   person decides it.
+7. Set the fields with `tools/project/set-field.sh` (`guidelines/tickets.md`): each task's Team
+   (from its Bereich: Frontend, Backend, or beide for Gemeinsam) and Ausführung, *Bereit* for
+   each task that nothing blocks, and *Bereit* for the increment.
 
 ## Step 13: Acceptance
 
 1. Check that every task is closed by its merged pull request:
-   `gh issue view <increment> --json subIssues`, then each task's linked pull request. Remind the
-   person to set the increment to *Review* once the tasks are on the staging server.
+   `gh issue view <increment> --json subIssues`, then each task's linked pull request, and that
+   the tasks are on the staging server. If the increment is not on *Review* yet, set it.
 2. During the acceptance with the product owner, note what turns up. For each point the person
    decides: a bug of this increment, or part of a later increment.
 3. **Bug:** draft it with the fields of `.github/ISSUE_TEMPLATE/fehler.yml`, with invented test
    data only. After the person has read it:
    `gh issue create --type Fehler --parent <increment> --title "Fehler: …" --body-file …`.
-   Remind the person to set its fields Team and Ausführung in the project.
+   Set its Team, its Ausführung as the person decides, and *Bereit*, with
+   `tools/project/set-field.sh`.
 4. **Later increment:** after the person has read it, add the point to that increment's body, or
    as a comment if it is already clarified.
 5. When the acceptance is passed and every bug of the increment is closed, close it after the
    person confirms: `gh issue close <increment> --comment …`. The project then sets *Fertig*.
-   If it was the theme's last increment, remind the person to close the theme.
+   If it was the theme's last increment, close the theme too, after the person confirms.
 
 If a GitHub command fails because an issue type does not exist yet, do not work around it.
 Create the issue without the type and tell the person what is missing.

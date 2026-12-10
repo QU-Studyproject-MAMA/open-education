@@ -54,16 +54,18 @@ je Art etwas anderes.
 | Backlog | nur das Ziel steht | angelegt, noch nicht dran |
 | Klären | wird entworfen und geklärt (Schritt 1, 2) | eine offene Frage hält sie auf (Schritt 4) |
 | Bereit | alles entschieden, Aufgaben angelegt (nach Schritt 3) | kann beginnen, nichts blockiert sie |
-| In Arbeit | die erste Aufgabe hat begonnen | Entwurfs-PR ist offen |
-| Review | alle Aufgaben gemergt, Abnahme steht aus | PR steht auf *bereit* |
+| In Arbeit | die erste Aufgabe hat begonnen | wird bearbeitet (ab Schritt 4) |
+| Review | alle Aufgaben gemergt, Abnahme steht aus | PR ist offen, nach dem Selbstreview |
 | Fertig | abgenommen, eigene Fehler behoben | gemergt |
 
 - **Neu:** Jedes Issue des Repos kommt von selbst ins Projekt und steht dort auf *Backlog*.
-- **Von Hand** setzt den Status die zuständige Person im Projekt. Agenten bedienen das Projekt
-  nicht, sie erinnern an den Wechsel.
-- **Am PR:** Verknüpft ein PR eine Aufgabe oder einen Fehler mit `Closes #n`, setzt das Projekt
-  sie auf *In Arbeit*. *Review* setzt die Autor:in von Hand, wenn der PR auf *bereit* steht.
-  *Fertig* setzt das Projekt beim Schließen des Issues.
+- **Die Skills setzen den Status** mit `tools/project/set-field.sh`, sobald ihr Schritt ihn
+  ändert: `increment` für Inkremente und für die Aufgaben und Fehler, die es anlegt, `implement`
+  und `review` für Aufgaben und Fehler, `implement` bei der ersten Aufgabe und nach dem Merge der
+  letzten auch für das Inkrement, nach einem Merge auch für die Aufgaben, die nichts mehr
+  blockiert. *Fertig* setzt das Projekt beim Schließen des Issues. Von Hand setzt ihn nur, wer ohne
+  Skill arbeitet, etwa im GitHub-UI merged.
+- **Voraussetzung:** `gh` mit dem Scope `project` (`gh auth refresh -s project`).
 - **Fertig ist ein Inkrement,** wenn die Abnahme bestanden ist und die Fehler, die dabei als
   Sub-Issue angelegt wurden, behoben sind. Was das Team auf später verschiebt, ist kein Fehler
   des Inkrements, sondern Teil eines späteren.
@@ -80,9 +82,10 @@ je Art etwas anderes.
 Dazu die eingebauten Felder *Parent issue* und *Sub-issue progress*. Den Fortschritt eines Themas
 oder Inkrements zeigen seine erledigten Sub-Issues.
 
-Neue Issues des Repos nimmt das Projekt selbst auf. Team und Ausführung setzt, wer die Aufgabe
-oder den Fehler anlegt, bei Aufgaben also die verantwortliche Person des Inkrements beim
-Aufteilen. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind Daten, nicht das Ziel aus der Vorlage.
+Neue Issues des Repos nimmt das Projekt selbst auf. Team und Ausführung setzt `increment` beim
+Aufteilen und bei Fehlern aus der Abnahme, mit demselben Werkzeug; die Ausführung entscheidet die
+verantwortliche Person. Bei anderen Fehlern setzt beide Felder, wer den Fehler anlegt. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind
+Daten, nicht das Ziel aus der Vorlage.
 
 ## Ansichten
 
