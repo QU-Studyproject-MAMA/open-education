@@ -117,7 +117,9 @@ Peer review and merge are the author's steps 11 and 12. Answer review comments w
 reason. Commit each fix and run `review` again before you push: its *Role author* steps push and
 set the status. Merge only when the author asks, with `gh pr merge <n> --squash --delete-branch`.
 If the author decides to merge without approval (`guidelines/ci.md`), first add the line
-`Ohne Freigabe: <Grund>` with their reason to the pull request.
+`Ohne Freigabe: <Grund>` with their reason to the pull request, then merge with
+`gh pr merge <n> --squash --admin --delete-branch`: `--admin` passes `main-freigabe`, and is used
+only in this case.
 
 After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,
 also when the author merged on GitHub and asks you afterwards:

@@ -42,7 +42,7 @@ option=${ids#* }
 
 # Ein neues Issue kommt erst einige Sekunden nach dem Anlegen ins Projekt, und der Workflow
 # "Item added to project" setzt dann Backlog. Gewartet wird, bis das geschehen ist, damit er den
-# neuen Wert nicht überschreibt: höchstens 30 Sekunden.
+# neuen Wert nicht überschreibt: bis zu 15 Abfragen im Abstand von zwei Sekunden.
 tries=0
 while :; do
   found=$(PROJECT="$project" gh api graphql -F issue="$issue" -f owner="$owner" -f repo="$repo" \
@@ -54,8 +54,8 @@ while :; do
     --jq '.data.repository.issue.projectItems.nodes[] | select(.project.id == env.PROJECT)
       | .id + " " + (.fieldValueByName.name // "")')
   item=${found%% *}
-  status=${found#* }
-  if [ -n "$item" ] && [ -n "$status" ]; then
+  current=${found#* }
+  if [ -n "$item" ] && [ -n "$current" ]; then
     break
   fi
   tries=$((tries + 1))

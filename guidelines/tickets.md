@@ -84,7 +84,7 @@ oder Inkrements zeigen seine erledigten Sub-Issues.
 
 Neue Issues des Repos nimmt das Projekt selbst auf. Team und Ausführung setzt `increment` beim
 Aufteilen und bei Fehlern aus der Abnahme, mit demselben Werkzeug; die Ausführung entscheidet die
-verantwortliche Person. Bei anderen Fehlern setzt sie, wer den Fehler anlegt. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind
+verantwortliche Person. Bei anderen Fehlern setzt beide Felder, wer den Fehler anlegt. Die Iteration setzt die Autor:in, wenn sie beginnt. Start und Ziel sind
 Daten, nicht das Ziel aus der Vorlage.
 
 ## Ansichten
