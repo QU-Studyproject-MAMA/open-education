@@ -205,7 +205,7 @@ Inkrement *Fertig* und wird geschlossen.
   IDs, Nachweis (je Akzeptanzkriterium eine Zeile mit Befehl und Ergebnis oder Screenshot),
   Merge-Risiko (lässt es sich zurücknehmen, was ist betroffen), geprüfte veraltete Tests, Link
   zum Bericht, je geschlossenem Befund eine `Dismissed:`-Zeile. Sonst ein bis drei Zeilen je
-  Abschnitt.
+  Abschnitt; Listen haben eine Zeile je Eintrag.
 - **PRs beginnen als Entwurf** und werden erst nach dem Selbstreview *bereit*.
 - **Kennzeichnung:** Issues, Kommentare und PR-Texte, die ein Agent schreibt, beginnen mit einer
   Zeile wie „Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @name.“

@@ -115,17 +115,22 @@ called `review`, with the author:
 2. Put it on the pull request, also when findings are open: the next run reviews only what
    changed after the commit it names. There is one report comment: your own comment with a
    heading `## Selbstreview <commit>`. Every run replaces its text; nobody else's comment is ever
-   changed. The first run posts it and links it in the pull request's *Selbstreview* section:
+   changed. The first run posts it and links it in the pull request's *Selbstreview* section.
+   If a `gh` call fails, nothing is posted: fix the cause and run this step again.
 
    ```
-   me=$(gh api user --jq .login)
-   id=$(ME="$me" gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments?per_page=100" \
-     --jq '.[] | select(.user.login == env.ME and (.body | test("(?m)^## Selbstreview [0-9a-f]{7}"))) | .id' \
-     | tail -n 1)
-   if [ -n "$id" ]; then
-     gh api -X PATCH "repos/{owner}/{repo}/issues/comments/$id" -F body=@<file>
+   if me=$(gh api user --jq .login) &&
+      ids=$(ME="$me" gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments?per_page=100" \
+        --jq '.[] | select(.user.login == env.ME and (.body | test("(?m)^## Selbstreview [0-9a-f]{7}"))) | .id')
+   then
+     id=$(printf '%s\n' "$ids" | tail -n 1)
+     if [ -n "$id" ]; then
+       gh api -X PATCH "repos/{owner}/{repo}/issues/comments/$id" -F body=@<file>
+     else
+       gh pr comment <n> --body-file <file>
+     fi
    else
-     gh pr comment <n> --body-file <file>
+     echo "gh failed, report not posted" >&2
    fi
    ```
 

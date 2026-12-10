@@ -68,8 +68,8 @@ the draft pull request:
 - Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
   the label line from `AGENTS.md`, with `Closes #<n>`.
 - Write the body for people, without an account of how you worked: one to three lines per
-  section, except one line per acceptance criterion in *Nachweis* and one per dismissed finding
-  in *Selbstreview*. What the self-review found stays in its report.
+  section. Lists have one line per entry: per acceptance criterion, re-read test, remaining
+  warning and dismissed finding. What the self-review found stays in its report.
 - `gh pr create --draft --title … --body-file …`
 - The project sets the task to *In Arbeit* once the pull request links it
   (`guidelines/tickets.md`).
