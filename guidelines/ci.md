@@ -33,14 +33,15 @@ In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beide
 
 ## selbstreview
 
-Der Skill `review` setzt den Status am geprüften Commit, wenn kein Befund offen ist:
+Der Skill `review` setzt den Status am geprüften Commit, wenn kein Befund offen ist, nach dem
+Push und bevor er den PR öffnet:
 
 ```
 gh api repos/QU-Studyproject-MAMA/open-education/statuses/<sha> \
   -f state=success -f context=selbstreview -f description="Selbstreview ohne offenen Befund"
 ```
 
-`.github/workflows/ready-guard.yml` stellt einen PR, der ohne diesen Status auf *bereit* steht,
-zurück auf Entwurf. Er verhindert Vergessen, nicht Absicht: Er läuft in der Fassung des PRs. Bei
+`.github/workflows/ready-guard.yml` stellt einen PR, der ohne diesen Status *bereit* öffnet oder
+auf *bereit* gestellt wird, zurück auf Entwurf. Er verhindert Vergessen, nicht Absicht: Er läuft in der Fassung des PRs. Bei
 PRs aus Forks scheitert er, weil das Token dort nur lesen darf, und bei einem Merge-Konflikt läuft
 er nicht. Den Merge ohne `selbstreview` sperrt das Ruleset `main-freigabe`, außer in der Ausnahme.

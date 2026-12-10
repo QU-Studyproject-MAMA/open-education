@@ -10,6 +10,7 @@ increments, tasks and bugs are issues here.
   area belongs to one team (CODEOWNERS); everything outside them belongs to both.
 - `glossar.md`: terms and code identifiers.
 - `.agents/skills/`: skills for agents. `tools/spec-check/`: checks the spec against the tests.
+  `tools/project/`: sets status and fields in the GitHub project.
 
 ## This repository is public
 

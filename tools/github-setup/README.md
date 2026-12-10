@@ -59,7 +59,9 @@ in [`guidelines/tickets.md`](../../guidelines/tickets.md).
 - **Ansichten** Roadmap (Themen und Inkremente, Datumsfelder Start und Ziel), Inkremente (Board),
   Aufgaben je Team (Tabelle nach Team), Diese Woche (Board der laufenden Iteration).
 - **Eingebaute Workflows:** *Auto-add to project* nimmt jedes Issue des Repos auf (`is:issue`),
-  *Item added to project* setzt *Backlog*, *Pull request linked to issue* setzt *In Arbeit*,
-  *Item closed* setzt *Fertig*. *Sync with issue status* bleibt aus.
+  *Item added to project* setzt *Backlog*, *Item closed* setzt *Fertig*. *Pull request linked to
+  issue* und *Sync with issue status* bleiben aus: Die übrigen Status setzen die Skills mit
+  [`tools/project/set-field.sh`](../project/set-field.sh), und der PR öffnet erst, wenn die
+  Aufgabe schon auf *Review* gehen soll.
 - **Zugriff:** Basisrolle *Write* für alle Mitglieder der Organisation.
 - **Meilensteine** im Repo für die Abnahmen, mit Fälligkeitsdatum.

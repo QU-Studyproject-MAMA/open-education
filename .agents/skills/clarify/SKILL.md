@@ -56,4 +56,4 @@ Show the text before it goes out.
 - Only GitHub names, never real names. Never quote people, study material or interviews.
 
 When everything is decided, an increment goes on to step 3 with `increment`. A task returns to
-`implement`; remind the author to set its status back to *Bereit*.
+`implement`, which sets it back to *In Arbeit*.
