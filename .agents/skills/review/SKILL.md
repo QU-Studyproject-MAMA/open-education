@@ -119,7 +119,7 @@ called `review`, with the author:
    If a `gh` call fails, nothing is posted: fix the cause and run this step again.
 
    ```
-   if me=$(gh api user --jq .login) &&
+   if me=$(gh api user --jq .login) && [ -n "$me" ] &&
       ids=$(ME="$me" gh api --paginate "repos/{owner}/{repo}/issues/<n>/comments?per_page=100" \
         --jq '.[] | select(.user.login == env.ME and (.body | test("(?m)^## Selbstreview [0-9a-f]{7}"))) | .id')
    then
@@ -131,6 +131,7 @@ called `review`, with the author:
      fi
    else
      echo "gh failed, report not posted" >&2
+     false
    fi
    ```
 
