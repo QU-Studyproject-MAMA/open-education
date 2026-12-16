@@ -16,6 +16,13 @@ before you create or change it. Draft into a file and pass it with `--body-file`
 Never put study data, quotes, real names or notes about people into an issue. Requirements are
 cited by their ID from the requirements document, not by the material behind them.
 
+**Konzept increments.** An increment under the theme Konzept designs instead of building
+(`guidelines/workflow.md#konzept`). Its acceptance criteria name what the concepts show, not what
+runs on the staging server, and its size is a design for about a week, without a contract. The
+split proposes one task per concept in the area that owns it, with no contract task. Its
+acceptance is a walkthrough with the product owner: skip the staging-server check in step 13, and
+turn each requested change into a new task of the increment or a point for a later one.
+
 ## Step 1: Draft
 
 1. Ask which increment this is. If it already sits in the backlog, read it with

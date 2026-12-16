@@ -18,7 +18,8 @@ Inkrement   13 Abnahme auf dem Server
 ```
 
 - **Inkrement:** eine Fähigkeit, die man in etwa einer Woche bauen und vorführen kann, durch
-  Vertrag, Backend und Frontend. Ein Issue.
+  Vertrag, Backend und Frontend. Ein Issue. Die Inkremente des Themas Konzept entwerfen statt
+  zu bauen ([Konzept](#konzept)).
 - **Aufgabe:** der Teil eines Inkrements in einem Bereich: Frontend, Backend oder Gemeinsam
   (Vertrag, Guidelines, Glossar, Skills, Werkzeuge). Ein Sub-Issue des Inkrements.
 - **Eine Aufgabe ist genau ein PR.**
@@ -193,6 +194,33 @@ Sind alle Aufgaben eines Inkrements gemergt und auf dem Staging-Server, führt d
 Product Owner gegen seine Akzeptanzkriterien vor. Was dabei auffällt, wird ein Fehler als
 Sub-Issue des Inkrements oder Teil eines späteren Inkrements. Sind diese Fehler behoben, ist das
 Inkrement *Fertig* und wird geschlossen.
+
+## Konzept
+
+Die Inkremente des Themas Konzept entwerfen, statt zu bauen: Nutzerfluss, Seitenstruktur,
+Datenmodell. Spätere Inkremente nennen ihre Konzepte unter *Quellen*. Ein Konzept ist keine Spec:
+Was daraus gilt, schreibt die Aufgabe in die Spec, die es baut.
+
+Es gelten die Schritte oben, mit diesen Abweichungen:
+
+- **Entwerfen (1):** Ein Konzept-Inkrement lässt sich in etwa einer Woche entwerfen und
+  vorstellen, ohne Vertrag und ohne dass jeder Bereich beteiligt sein muss. Die
+  Akzeptanzkriterien nennen, was die Konzepte zeigen.
+- **Aufteilen (3):** je Konzept eine Aufgabe, im Bereich, der es verantwortet. Keine
+  Vertragsaufgabe.
+- **Spec ändern bis Implementieren (5 bis 8)** entfallen. Die Autor:in erstellt das Konzept im
+  Ordner `konzept/` ihres Bereichs, also `frontend/konzept/` oder `backend/konzept/`.
+- **Format:** Text zuerst, in Markdown: Gliederungen als verschachtelte Liste, Abläufe und
+  Modelle als Mermaid-Diagramm. So zeigt der Diff, was sich ändert, und Agenten können es lesen.
+  Ein Bild darf ergänzen, als Datei daneben, mit einem Link auf seine Quelle, etwa in Miro oder
+  Figma. Dateinamen in Kleinbuchstaben mit Bindestrichen, ohne Nummer, etwa `seitenstruktur.md`.
+- **Verifizieren (9):** `verify` ist grün. Der Nachweis nennt je Akzeptanzkriterium die Stelle
+  im Konzept.
+- **Selbstreview bis Merge (10 bis 12)** wie sonst. Das Selbstreview prüft das Konzept gegen
+  Aufgabe, Inkrement und die Anforderungen, die sie nennen.
+- **Abnahme (13):** Das Team stellt die Konzepte dem Product Owner vor, statt sie auf dem
+  Server vorzuführen. Was sich danach ändern soll, wird eine neue Aufgabe dieses Inkrements oder
+  Teil eines späteren.
 
 ## Branches, Commits und PRs
 

@@ -6,8 +6,9 @@ increments, tasks and bugs are issues here.
 ## Layout
 
 - `guidelines/`: how we work. Binding for every change.
-- `frontend/`, `backend/`: one area each, with its own spec in `spec/` and its own tests. Each
-  area belongs to one team (CODEOWNERS); everything outside them belongs to both.
+- `frontend/`, `backend/`: one area each, with its own spec in `spec/`, its own tests and its
+  concepts in `konzept/` (user flow, site structure, data model). Each area belongs to one team
+  (CODEOWNERS); everything outside them belongs to both.
 - `glossar.md`: terms and code identifiers.
 - `.agents/skills/`: skills for agents. `tools/spec-check/`: checks the spec against the tests.
   `tools/project/`: sets status and fields in the GitHub project.
