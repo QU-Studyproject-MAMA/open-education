@@ -21,20 +21,22 @@ cited by their ID from the requirements document, not by the material behind the
 runs on the staging server, and its size is a design for about a week, without a contract. The
 split proposes one task per concept in the area that owns it, with no contract task. Its
 acceptance is a walkthrough with the product owner: skip the staging-server check in step 13, and
-turn each requested change into a new task of the increment or a point for a later one.
+turn each requested change into a new task of the increment, created and set as in step 3, or a
+point for a later one. Close the increment only when those tasks are closed too.
 
 ## Step 1: Draft
 
 1. Ask which increment this is. If it already sits in the backlog, read it with
    `gh issue view <n> --json title,body,comments,parent`, and its theme the same way.
-2. Read what the person names as sources (requirement IDs, design links), the spec chapters the
+2. Read what the person names as sources (requirement IDs, concepts, design links), the spec chapters the
    increment touches, the glossary and `guidelines/toolchain.md`.
 3. Fill the fields of `.github/ISSUE_TEMPLATE/inkrement.yml`, one `### Feldname` heading each:
    - **Ziel:** what is possible afterwards, one or two sentences.
    - **Verhalten:** what users do and see. No implementation, no technology.
    - **Akzeptanzkriterien:** a checklist; each item can be demonstrated on the staging server.
    - **Nicht enthalten:** what is close but out of scope.
-   - **Quellen:** requirement IDs and design links.
+   - **Quellen:** requirement IDs, the concepts from the theme Konzept it builds on, and design
+     links.
    - **Entscheidungen:** empty. Step 2 fills it.
 4. Check the size: buildable and demonstrable in about a week, through contract, backend and
    frontend. If it is larger, propose a cut into two increments and ask which one to keep.

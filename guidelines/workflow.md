@@ -18,8 +18,8 @@ Inkrement   13 Abnahme auf dem Server
 ```
 
 - **Inkrement:** eine Fähigkeit, die man in etwa einer Woche bauen und vorführen kann, durch
-  Vertrag, Backend und Frontend. Ein Issue. Die Inkremente des Themas Konzept entwerfen statt
-  zu bauen ([Konzept](#konzept)).
+  Vertrag, Backend und Frontend. Ein Issue. Die Inkremente des Themas Konzept entwerfen,
+  statt zu bauen ([Konzept](#konzept)).
 - **Aufgabe:** der Teil eines Inkrements in einem Bereich: Frontend, Backend oder Gemeinsam
   (Vertrag, Guidelines, Glossar, Skills, Werkzeuge). Ein Sub-Issue des Inkrements.
 - **Eine Aufgabe ist genau ein PR.**
@@ -47,8 +47,8 @@ und dem Quellmaterial:
 - **Verhalten** aus Sicht derer, die es nutzen.
 - **Akzeptanzkriterien,** die sich bei der Abnahme vorführen lassen.
 - **Nicht enthalten:** was naheliegt, aber nicht dazugehört.
-- **Quellen:** Nutzungsanforderungen aus dem Anforderungsdokument, Entwürfe in Figma. Keine
-  Studiendaten.
+- **Quellen:** Nutzungsanforderungen aus dem Anforderungsdokument, Konzepte aus dem Thema
+  Konzept, Entwürfe in Figma. Keine Studiendaten.
 
 ### 2. Klären
 
@@ -199,7 +199,7 @@ Inkrement *Fertig* und wird geschlossen.
 
 Die Inkremente des Themas Konzept entwerfen, statt zu bauen: Nutzerfluss, Seitenstruktur,
 Datenmodell. Spätere Inkremente nennen ihre Konzepte unter *Quellen*. Ein Konzept ist keine Spec:
-Was daraus gilt, schreibt die Aufgabe in die Spec, die es baut.
+Was daraus gilt, schreibt die Aufgabe, die es umsetzt, in ihre Spec.
 
 Es gelten die Schritte oben, mit diesen Abweichungen:
 
@@ -209,18 +209,21 @@ Es gelten die Schritte oben, mit diesen Abweichungen:
 - **Aufteilen (3):** je Konzept eine Aufgabe, im Bereich, der es verantwortet. Keine
   Vertragsaufgabe.
 - **Spec ändern bis Implementieren (5 bis 8)** entfallen. Die Autor:in erstellt das Konzept im
-  Ordner `konzept/` ihres Bereichs, also `frontend/konzept/` oder `backend/konzept/`.
+  Ordner `konzept/` des Bereichs der Aufgabe, also `frontend/konzept/` oder `backend/konzept/`.
 - **Format:** Text zuerst, in Markdown: Gliederungen als verschachtelte Liste, Abläufe und
   Modelle als Mermaid-Diagramm. So zeigt der Diff, was sich ändert, und Agenten können es lesen.
   Ein Bild darf ergänzen, als Datei daneben, mit einem Link auf seine Quelle, etwa in Miro oder
-  Figma. Dateinamen in Kleinbuchstaben mit Bindestrichen, ohne Nummer, etwa `seitenstruktur.md`.
-- **Verifizieren (9):** `verify` ist grün. Der Nachweis nennt je Akzeptanzkriterium die Stelle
-  im Konzept.
+  Figma, sofern die Quelle keine Studiendaten enthält. Dateinamen wie in der Spec
+  ([conventions.md](conventions.md#1-ordner-und-dateien)), aber ohne Nummer, etwa
+  `seitenstruktur.md`.
+- **Verifizieren (9):** `verify` ist grün. Statt die Akzeptanzkriterien durchzuspielen, nennt
+  der Nachweis je Akzeptanzkriterium die Stelle im Konzept.
 - **Selbstreview bis Merge (10 bis 12)** wie sonst. Das Selbstreview prüft das Konzept gegen
   Aufgabe, Inkrement und die Anforderungen, die sie nennen.
 - **Abnahme (13):** Das Team stellt die Konzepte dem Product Owner vor, statt sie auf dem
-  Server vorzuführen. Was sich danach ändern soll, wird eine neue Aufgabe dieses Inkrements oder
-  Teil eines späteren.
+  Server vorzuführen. Was sich danach ändern soll, wird eine neue Aufgabe dieses Inkrements,
+  angelegt wie beim Aufteilen, oder Teil eines späteren Inkrements. Das Inkrement ist *Fertig*,
+  wenn auch diese Aufgaben gemergt sind.
 
 ## Branches, Commits und PRs
 

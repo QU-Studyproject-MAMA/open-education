@@ -1,5 +1,5 @@
 name: Inkrement
-description: Eine Fähigkeit, die in etwa einer Woche durch Vertrag, Backend und Frontend gebaut und vorgeführt wird. Im Thema Konzept ein Entwurf, der dem Product Owner vorgestellt wird.
+description: Eine Fähigkeit, die in etwa einer Woche durch Vertrag, Backend und Frontend gebaut und vorgeführt wird. Im Thema Konzept ein Inkrement, das Konzepte entwirft und dem Product Owner vorstellt.
 title: "Inkrement: "
 type: Inkrement
 body:
@@ -37,7 +37,7 @@ body:
     id: quellen
     attributes:
       label: Quellen
-      description: Nutzungsanforderungen, Entwürfe in Figma. Keine Studiendaten.
+      description: Nutzungsanforderungen, Konzepte, Entwürfe in Figma. Keine Studiendaten.
   - type: textarea
     id: entscheidungen
     attributes:
