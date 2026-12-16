@@ -73,6 +73,12 @@ finding. Fill the Code and Tests cells from reading the code, not from what the 
 claims. Return the findings, and count what you checked (acceptance criteria, requirements,
 decisions).
 
+**Konzept task** (its increment belongs to the theme Konzept, `guidelines/workflow.md#konzept`):
+the concept takes the place of code and tests. Fill the Code cell from the concept and leave
+Tests empty. Check each acceptance criterion against the concept, the folder and format the
+guideline names, and that the concept covers the requirements its task and increment name. The
+checks below about requirements and tests do not apply.
+
 Check:
 
 - Every acceptance criterion has code, a test or a reason why none, and evidence in *Nachweis*.

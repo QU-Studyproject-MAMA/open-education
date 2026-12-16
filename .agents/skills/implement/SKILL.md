@@ -50,6 +50,14 @@ Assign the author (`gh issue edit <n> --add-assignee @me` from their account), s
 *In Arbeit*, and its increment too if it is still *Bereit*. Branch from current `main`:
 `git fetch origin && git switch --no-track -c <n>-kurzname origin/main`.
 
+**Konzept task:** if the task's increment belongs to the theme Konzept, skip steps 5 to 8
+(`guidelines/workflow.md#konzept`). Write the concept with the author in the area's `konzept/`
+folder, in the format the guideline names; the author confirms its content before you commit.
+Start the pull request text as step 7 describes, with *Keine Spec-Änderung* under *Spec* and,
+per acceptance criterion, where the concept shows it under *Nachweis*. In step 9, run what
+`verify` runs and, instead of playing the acceptance criteria through, check that the concept
+shows each of them. Then step 10.
+
 ## 5. Change the spec
 
 Use `spec-writing`. For the contract use `contract`. Propose each requirement; the author

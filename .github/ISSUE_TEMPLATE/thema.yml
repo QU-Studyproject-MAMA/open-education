@@ -1,5 +1,5 @@
 name: Thema
-description: Ein Funktionsbereich auf der Roadmap. Seine Inkremente hängen als Sub-Issues darunter.
+description: Ein Funktionsbereich auf der Roadmap, oder das Konzept. Seine Inkremente hängen als Sub-Issues darunter.
 title: "Thema: "
 type: Thema
 body:

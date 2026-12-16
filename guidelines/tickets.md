@@ -10,7 +10,7 @@ Alles ist ein Issue in diesem Repo, angelegt mit der Vorlage aus `.github/ISSUE_
 Vorlage setzt den Issue-Typ.
 
 ```
-Thema         Funktionsbereich auf der Roadmap, etwa Bausteine
+Thema         Funktionsbereich auf der Roadmap, etwa Bausteine, oder das Konzept
 └── Inkrement eine Fähigkeit, in etwa einer Woche gebaut und vorgeführt (Sub-Issue)
     ├── Aufgabe   der Teil des Inkrements in einem Bereich, genau ein PR (Sub-Issue)
     └── Fehler    nur wenn er bei der Abnahme dieses Inkrements auffällt (Sub-Issue)
@@ -23,6 +23,9 @@ Thema         Funktionsbereich auf der Roadmap, etwa Bausteine
 | Aufgabe | einem Inkrement | mit dem Merge ihres PRs (`Closes #n`) |
 | Fehler | dem Inkrement, bei dessen Abnahme er auffiel, sonst nichts | mit dem Merge seines PRs |
 
+- **Das Thema Konzept** ist kein Funktionsbereich. Seine Inkremente entwerfen, was die anderen
+  Themen bauen, etwa Nutzerfluss, Seitenstruktur und Datenmodell. Wie sie vom übrigen Ablauf
+  abweichen, steht in [workflow.md](workflow.md#konzept).
 - **Technikentscheidungen** sind kein eigenes Ticket. Sie stehen im Inkrement (beim Klären) oder
   in einer Aufgabe unter *Zu entscheiden* ([workflow.md](workflow.md#überblick)).
 - **Ein Fehler** heißt: Das System weicht von der Spec ab. Er gehört zu einem Bereich, wird wie

@@ -15,6 +15,8 @@ guidelines/        diese Regeln, für alle Bereiche
 glossar.md         Begriffe und Code-Bezeichner
 frontend/spec/     Spec des Frontends, daneben sein Code und seine Tests
 backend/spec/      Spec des Backends, daneben sein Code und seine Tests
+frontend/konzept/  Konzepte des Frontends, etwa Nutzerfluss und Seitenstruktur
+backend/konzept/   Konzepte des Backends, etwa das Datenmodell
 .agents/skills/    Skills für Agenten
 tools/             spec-check, Einrichtung von GitHub
 ```
