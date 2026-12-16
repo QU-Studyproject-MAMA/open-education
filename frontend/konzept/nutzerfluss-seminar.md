@@ -22,7 +22,7 @@ flowchart TD
     P["Baustein hinzufügen"]
     Q["Gesamtdauer aktualisieren"]
     R{"Weitere Bausteine hinzufügen?"}
-    S{"Zusammenstellung ändern?"}
+    S{"Gewünschte Aktion im Formular?"}
     T["Baustein entfernen"]
     U["Reihenfolge und Dauer anpassen"]
     V["Gesamtdauer prüfen"]
@@ -30,11 +30,13 @@ flowchart TD
     X["Hinweis anzeigen"]
     Y{"Anpassen?"}
     Z["Seminar-Vorschau"]
-    AA{"Änderungen notwendig?"}
-    AB{"Gewünschte Aktion?"}
-    AC["Zwischenspeichern"]
+    AA{"Veröffentlichen?"}
+    AB{"Weiterarbeiten?"}
+    AC["Entwurf speichern"]
     AD["Seminar veröffentlichen"]
-    AE["Speichern oder Veröffentlichung bestätigen"]
+    AE["Veröffentlichung bestätigen"]
+    AG["Speichern bestätigen"]
+    AH{"Suche fortsetzen?"}
     AF(["Meine Seminare"])
     A --> B
     B --> C
@@ -49,10 +51,13 @@ flowchart TD
     I -->|Nein| K
     J --> L
     K --> L
-    F --> M
+    F -->|Bausteine suchen| M
+    F -->|Zwischenspeichern| AC
     M --> N
     N --> O
-    O -->|Nein| N
+    O -->|Nein| AH
+    AH -->|Ja| N
+    AH -->|Nein, zurück zum Formular| L
     O -->|Ja| P
     P --> Q
     Q --> R
@@ -62,9 +67,10 @@ flowchart TD
     S -->|Hinzufügen| M
     S -->|Entfernen| T
     S -->|Anpassen| U
-    S -->|Keine Änderung| V
-    T --> V
-    U --> V
+    S -->|Zwischenspeichern| AC
+    S -->|Zur Vorschau| V
+    T --> L
+    U --> L
     V --> W
     W -->|Ja| X
     W -->|Nein| Z
@@ -72,11 +78,12 @@ flowchart TD
     Y -->|Ja| L
     Y -->|Nein| Z
     Z --> AA
-    AA -->|Ja| L
-    AA -->|Nein| AB
-    AB -->|Entwurf| AC
-    AB -->|Veröffentlichen| AD
-    AC --> AE
+    AA -->|Nein| L
+    AA -->|Ja| AD
+    AC --> AG
+    AG --> AB
+    AB -->|Ja| L
+    AB -->|Nein| AF
     AD --> AE
     AE --> AF
     classDef punkt fill:#adf2b9,stroke:#59636e,color:#111
@@ -84,9 +91,9 @@ flowchart TD
     classDef seite fill:#cce8ff,stroke:#59636e,color:#111
     class B,D,E,F,H,J,K,L,M,N,P,T,U,Z,AC,AD seite
     classDef system fill:#edb4ff,stroke:#59636e,color:#111
-    class Q,V,X,AE system
+    class Q,V,X,AE,AG system
     classDef frage fill:#fffbd1,stroke:#59636e,color:#111
-    class C,G,I,O,R,S,W,Y,AA,AB frage
+    class C,G,I,O,R,S,W,Y,AA,AB,AH frage
 ```
 
 ## Schritte und Anforderungen
@@ -98,10 +105,11 @@ flowchart TD
 | Seminar erstellen | Seminarinformationen eintragen und die Bausteinfolge zusammenstellen. | G1.2 |
 | Seminar bearbeiten | Bei einer neueren Bausteinversion die Prüfung öffnen. Veröffentlichte Seminare ändern sich nicht automatisch. | G1.5, G1.7 |
 | Bausteinversion prüfen | Version und Anpassungen vergleichen. Die neue Version übernehmen oder die bisherige behalten. | G1.6, G1.7 |
-| Seminar erstellen / Seminar bearbeiten | Über die Suche Bausteine nach Methode, Dauer oder beidem filtern. Bei fehlenden Treffern aktive Filter prüfen und Suche anpassen. | G3.4, G4.1, G4.2, G4.3, G4.4, G4.11 |
+| Seminar erstellen / Seminar bearbeiten | Nach Methode, Dauer oder beidem filtern. Bei fehlenden Treffern aktive Filter prüfen und die Suche anpassen oder zum Formular zurückkehren. | G3.4, G4.1, G4.2, G4.3, G4.4, G4.11 |
+| Seminar erstellen / Seminar bearbeiten | Im Formular auch ohne Suchtreffer als Entwurf speichern. Nach der Bestätigung weiterarbeiten oder zur Übersicht zurückkehren. | G3.10, G2.4 |
 | Seminar erstellen / Seminar bearbeiten | Gefundene Bausteine auch in mehreren Seminaren verwenden. Hinzugefügte Bausteine erkennen, weitere auswählen oder vorhandene entfernen. | G1.4, G3.4, G3.8 |
 | Seminar erstellen / Seminar bearbeiten | Reihenfolge ändern und Dauer für dieses Seminar anpassen. Die ursprüngliche Dauer des Bausteins bleibt erhalten. | G1.2, G3.5, G3.6 |
 | Seminar erstellen / Seminar bearbeiten | Aktualisierte Gesamtdauer prüfen. Bei einer Überschreitung die Zusammenstellung anpassen oder zur Vorschau weitergehen. | G3.7 |
 | Seminar-Vorschau | Das Ergebnis prüfen und bei Bedarf zur Zusammenstellung zurückkehren. | G3.11 |
-| Seminar-Vorschau | Entwurf speichern oder erste bzw. aktualisierte Fassung veröffentlichen und die Bestätigung lesen. | G3.10, G2.1, G2.5, G2.4 |
+| Seminar-Vorschau | Die erste bzw. aktualisierte Fassung selbst veröffentlichen und die Bestätigung lesen. | G2.1, G2.5, G2.4 |
 | Übersicht (eigene Seminare) | Unter „Meine Seminare“ den aktuellen Status sehen. | G2.3 |
