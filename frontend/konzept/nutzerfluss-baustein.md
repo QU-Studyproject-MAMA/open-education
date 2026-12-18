@@ -131,7 +131,7 @@ flowchart TD
 | --- | --- | --- |
 | Anmelden | Wenn nötig anmelden und zur aufgerufenen Ansicht zurückkehren. | Keine direkte Anforderung |
 | Übersicht (eigene Bausteine) | Unter „Meine Bausteine“ Entwurf und veröffentlichte Fassung unterscheiden. Neuen oder eigenen Baustein wählen. | G2.3, G3.3 |
-| Baustein erstellen | Titel, Thema, Methode, Dauer in Minuten und Ablauf eintragen. | G1.1, G3.1 |
+| Baustein erstellen | Titel, Beschreibung, Lernziel, Thema, Methode, Dauer in Minuten und Ablauf eintragen. | G1.1, G3.1 |
 | Baustein bearbeiten | Die Angaben eines eigenen Bausteins ändern. | G1.1, G3.3 |
 | Baustein erstellen / Baustein bearbeiten | Vorhandenes Material direkt entfernen oder neues hochladen. Beim Hochladen Dateityp und Größe prüfen lassen und bei Fehlern die Auswahl korrigieren. | G3.2, G3.9 |
 | Baustein erstellen / Baustein bearbeiten | Im Formular als Entwurf speichern. Nach der Bestätigung weiterarbeiten oder zur Übersicht zurückkehren. Bei einem Speicherfehler bleiben die Eingaben im Formular erhalten. | G3.10, G2.4 |
