@@ -1,16 +1,18 @@
 # Inhalte finden und ansehen
 
-Gäste finden ohne Anmeldung ausschließlich veröffentlichte Inhalte. Die [Ausgabe](nutzerfluss-ausgabe.md) beginnt anschließend in der bereits geöffneten Detailansicht.
+Lehrende und Gäste finden veröffentlichte Inhalte auch ohne Anmeldung. Die [Ausgabe](nutzerfluss-ausgabe.md) beginnt anschließend in der bereits geöffneten Detailansicht.
+
+[Demo-Day-Aufgaben und Legende](nutzerfluss.md) · Grün für Start und Ziel, Blau für Seiten, Weiß für Aktionen, Violett für Systemreaktionen, Gelb für Entscheidungen.
 
 ```mermaid
 flowchart TD
-    A(["Startseite ohne Anmeldung"])
+    A(["Startseite"])
     B{"Was wird gesucht?"}
     C["Bausteinkatalog"]
     D["Seminarkatalog"]
     E["Suchbegriff für Bausteine eingeben"]
     F{"Filter verwenden?"}
-    G["Methode, Dauer oder beides auswählen"]
+    G["Nach Methode, maximaler Dauer oder Thema filtern"]
     H["Aktive Filter anzeigen"]
     I["Veröffentlichte Bausteine anzeigen"]
     J["Suchbegriff für Seminare eingeben"]
@@ -28,6 +30,16 @@ flowchart TD
     V{"Weitere Aktion?"}
     W["Zum Nutzerfluss Drucken und Ausgeben"]
     X(["Fertig"])
+    DL(["Direktlink öffnen"])
+    OK{"Welche Fassung ist veröffentlicht?"}
+    INFO["Erst nach Veröffentlichung sichtbar"]
+    FA{"Aktive Filter?"}
+    FB["Filter entfernen"]
+    DL --> OK
+    OK -->|Baustein| O
+    OK -->|Seminar| S
+    OK -->|Nur Entwurf| INFO
+    INFO --> X
     A --> B
     B -->|Baustein| C
     B -->|Seminar| D
@@ -42,7 +54,10 @@ flowchart TD
     I --> L
     L -->|Nein| M
     L -->|Ja| N
-    M --> E
+    M --> FA
+    FA -->|Ja| FB
+    FB --> I
+    FA -->|Nein| E
     N --> O
     O --> T
     K --> P
@@ -58,21 +73,24 @@ flowchart TD
     V -->|Beenden| X
     W --> X
     classDef punkt fill:#adf2b9,stroke:#59636e,color:#111
-    class A,X punkt
+    class A,X,DL punkt
     classDef seite fill:#cce8ff,stroke:#59636e,color:#111
-    class C,D,E,G,J,N,O,R,S,T,U,W seite
+    class C,D,O,S seite
+    classDef aktion fill:#ffffff,stroke:#59636e,color:#111
+    class E,G,J,N,R,T,U,W,FB aktion
     classDef system fill:#edb4ff,stroke:#59636e,color:#111
-    class H,I,K,M,Q system
+    class H,I,K,M,Q,INFO system
     classDef frage fill:#fffbd1,stroke:#59636e,color:#111
-    class B,F,L,P,V frage
+    class B,F,L,P,V,FA,OK frage
 ```
 
 ## Schritte und Anforderungen
 
 | Seite | Schritt | Anforderungen |
 | --- | --- | --- |
+| Baustein-Detailansicht / Seminar-Detailansicht | Direktlink ohne Anmeldung öffnen. Während einer Überarbeitung öffnet der Link die zuletzt veröffentlichte Fassung. Ohne veröffentlichte Fassung erscheint nur ein Hinweis. | G2.2, G4.5 |
 | Startseite | Ohne Anmeldung zwischen Bausteinen und Seminaren wählen. | G2.2 |
-| Bausteinkatalog | Suchbegriff eingeben. Optional nach Methode, Dauer oder beidem filtern. Aktive Filter und veröffentlichte Treffer ansehen. Bei fehlenden Treffern die Suche anpassen. | G2.2, G4.1, G4.2, G4.3, G4.4, G4.11 |
+| Bausteinkatalog | Angemeldet oder als Gast suchen. Nach Methode, maximaler Dauer oder Thema filtern. Methode und Dauer lassen sich kombinieren. „Höchstens 15 Minuten“ umfasst auch kürzere Treffer. Aktive Filter und veröffentlichte Treffer ansehen. Bei fehlenden Treffern Filter entfernen oder den Suchbegriff ändern. | G2.2, G4.1, G4.2, G4.3, G4.4, G4.11, [Themenfilter](nutzerfluss.md#entscheidungen) |
 | Seminarkatalog | Nach veröffentlichten Seminaren suchen. Bei fehlenden Treffern den Suchbegriff ändern. | G2.2, G4.1, G4.11 |
 | Baustein-Detailansicht | Den gewählten Baustein mit seinen Angaben, Materialien, Voraussetzungen und der Lizenz ansehen. | G1.1, G1.3, G1.8 |
 | Seminar-Detailansicht | Ablauf, Bausteinfolge, Materialien, Voraussetzungen, Versionen, Anpassungen und Lizenz ansehen. | G1.2, G1.3, G1.7, G1.8 |
