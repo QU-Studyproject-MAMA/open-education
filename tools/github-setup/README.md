@@ -16,8 +16,8 @@ gh api -X POST orgs/QU-Studyproject-MAMA/teams -f name=backend -f privacy=closed
 gh api -X PUT orgs/QU-Studyproject-MAMA/teams/<team>/memberships/<github-name> -f role=member
 ```
 
-**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema, Inkrement, Aufgabe
-und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
+**Issue-Typen.** Unter *Settings → Planning → Issue types* die Typen Thema (ein Meilenstein),
+Inkrement, Aufgabe und Fehler anlegen. Die Vorlagen in `.github/ISSUE_TEMPLATE/` setzen sie. Die
 vorgegebenen Typen Task, Bug und Feature werden deaktiviert.
 
 ## 2. Repo
@@ -29,6 +29,12 @@ geben:
 gh repo create QU-Studyproject-MAMA/open-education --public --source . --push
 gh api -X PUT orgs/QU-Studyproject-MAMA/teams/frontend/repos/QU-Studyproject-MAMA/open-education -f permission=push
 gh api -X PUT orgs/QU-Studyproject-MAMA/teams/backend/repos/QU-Studyproject-MAMA/open-education -f permission=push
+```
+
+Das Label für Konzept-Inkremente anlegen:
+
+```
+gh label create konzept --description "Konzept-Inkrement: entwirft statt zu bauen"
 ```
 
 ## 3. Branch-Schutz und Merge-Optionen
@@ -64,4 +70,3 @@ in [`guidelines/tickets.md`](../../guidelines/tickets.md).
   [`tools/project/set-field.sh`](../project/set-field.sh), und der PR öffnet erst, wenn die
   Aufgabe schon auf *Review* gehen soll.
 - **Zugriff:** Basisrolle *Write* für alle Mitglieder der Organisation.
-- **Meilensteine** im Repo für die Abnahmen, mit Fälligkeitsdatum.

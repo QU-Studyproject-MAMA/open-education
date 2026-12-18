@@ -10,7 +10,7 @@ Alles ist ein Issue in diesem Repo, angelegt mit der Vorlage aus `.github/ISSUE_
 Vorlage setzt den Issue-Typ.
 
 ```
-Thema         Funktionsbereich auf der Roadmap, etwa Bausteine, oder das Konzept
+Thema         ein Meilenstein auf dem Weg zum fertigen Produkt, etwa Durchstich
 └── Inkrement eine Fähigkeit, in etwa einer Woche gebaut und vorgeführt (Sub-Issue)
     ├── Aufgabe   der Teil des Inkrements in einem Bereich, genau ein PR (Sub-Issue)
     └── Fehler    nur wenn er bei der Abnahme dieses Inkrements auffällt (Sub-Issue)
@@ -18,14 +18,25 @@ Thema         Funktionsbereich auf der Roadmap, etwa Bausteine, oder das Konzept
 
 | Art | Hängt an | Schließt |
 |---|---|---|
-| Thema | nichts | von Hand, wenn sein letztes Inkrement fertig ist |
+| Thema | nichts | von Hand, wenn sein Abschluss bestanden ist |
 | Inkrement | einem Thema | von Hand, wenn es fertig ist (Schritt 13) |
 | Aufgabe | einem Inkrement | mit dem Merge ihres PRs (`Closes #n`) |
 | Fehler | dem Inkrement, bei dessen Abnahme er auffiel, sonst nichts | mit dem Merge seines PRs |
 
-- **Das Thema Konzept** ist kein Funktionsbereich. Seine Inkremente entwerfen, was die anderen
-  Themen bauen, etwa Nutzerfluss, Seitenstruktur und Datenmodell. Wie sie vom übrigen Ablauf
-  abweichen, steht in [workflow.md](workflow.md#konzept).
+- **Themen sind die Meilensteine** vom Miro-Board des Teams. Jedes baut auf dem vorigen auf, nennt
+  die Nutzungsanforderungen, die darin fertig werden, und endet mit seinem *Abschluss*, einer
+  Evaluation wie einer Vorführung beim Product Owner.
+- **Den Abschluss hält, wer aus dem Team ihn übernimmt;** eine feste verantwortliche Person hat
+  ein Thema nicht. Ob er bestanden ist, entscheidet das Team. Ist er bestanden, schließt die
+  Person, die ihn gehalten hat, das Thema mit einem Kommentar: das Ergebnis und wohin jeder Befund
+  ging. Ist er nicht bestanden, bleibt das Thema offen: Was fehlt, wird ein Inkrement darin,
+  danach wird der Abschluss wiederholt. Das nächste Thema darf trotzdem beginnen.
+- **Nutzungsanforderungen** stehen auf dem Miro-Board, jede mit ID, etwa G1.1 oder Z1. Der Stand
+  des Boards ist im Team abgestimmt. Tickets nennen zu jeder Nutzungsanforderung, die sie brauchen,
+  ID und Wortlaut, weil Agenten das Board nicht lesen können.
+- **Konzept-Inkremente** tragen das Label `konzept`. Sie entwerfen, was andere Inkremente bauen,
+  etwa Nutzerfluss, Seitenstruktur und Datenmodell. Wie sie vom übrigen Ablauf abweichen, steht in
+  [workflow.md](workflow.md#konzept).
 - **Technikentscheidungen** sind kein eigenes Ticket. Sie stehen im Inkrement (beim Klären) oder
   in einer Aufgabe unter *Zu entscheiden* ([workflow.md](workflow.md#überblick)).
 - **Ein Fehler** heißt: Das System weicht von der Spec ab. Er gehört zu einem Bereich, wird wie
@@ -92,8 +103,7 @@ Daten, nicht das Ziel aus der Vorlage.
 
 ## Ansichten
 
-- **Roadmap:** Themen und Inkremente als Balken zwischen Start und Ziel. Die Abnahmen mit dem
-  Product Owner sind Meilensteine mit Fälligkeitsdatum.
+- **Roadmap:** Themen und Inkremente als Balken zwischen Start und Ziel.
 - **Inkremente:** als Board nach Status.
 - **Aufgaben je Team:** Aufgaben und Fehler nach Team und Status.
 - **Diese Woche:** alles aus der laufenden Iteration.

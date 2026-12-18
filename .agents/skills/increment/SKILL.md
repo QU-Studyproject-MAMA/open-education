@@ -13,10 +13,11 @@ Your instructions are English; everything you write on GitHub is German, uses gl
 and starts with the label line from `AGENTS.md`. The responsible person reads every issue text
 before you create or change it. Draft into a file and pass it with `--body-file`.
 
-Never put study data, quotes, real names or notes about people into an issue. Requirements are
-cited by their ID from the requirements document, not by the material behind them.
+Never put study data, quotes, real names or notes about people into an issue. Requirements come
+from the team's Miro board, which agents cannot read: cite each by its ID (such as G1.1 or Z1)
+with the wording the person gives you, not by the material behind them.
 
-**Konzept increments.** An increment under the theme Konzept designs instead of building
+**Konzept increments.** An increment with the label `konzept` designs instead of building
 (`guidelines/workflow.md#konzept`). Its acceptance criteria name what the concepts show, not what
 runs on the staging server, and its size is a design for about a week, without a contract. The
 split proposes one task per concept in the area that owns it, with no contract task. Its
@@ -27,7 +28,9 @@ point for a later one. Close the increment only when those tasks are closed too.
 ## Step 1: Draft
 
 1. Ask which increment this is. If it already sits in the backlog, read it with
-   `gh issue view <n> --json title,body,comments,parent`, and its theme the same way.
+   `gh issue view <n> --json title,body,comments,parent,labels`, and its theme the same way.
+   Ask whether it is a Konzept increment; if so and the label is missing, add it with
+   `gh issue edit <n> --add-label konzept`.
 2. Read what the person names as sources (requirement IDs, concepts, design links), the spec chapters the
    increment touches, the glossary and `guidelines/toolchain.md`.
 3. Fill the fields of `.github/ISSUE_TEMPLATE/inkrement.yml`, one `### Feldname` heading each:
@@ -35,15 +38,16 @@ point for a later one. Close the increment only when those tasks are closed too.
    - **Verhalten:** what users do and see. No implementation, no technology.
    - **Akzeptanzkriterien:** a checklist; each item can be demonstrated on the staging server.
    - **Nicht enthalten:** what is close but out of scope.
-   - **Quellen:** requirement IDs, the concepts from the theme Konzept it builds on, and design
-     links.
+   - **Quellen:** requirement IDs with their wording, the concepts from Konzept increments it
+     builds on, and design links.
    - **Entscheidungen:** empty. Step 2 fills it.
 4. Check the size: buildable and demonstrable in about a week, through contract, backend and
    frontend. If it is larger, propose a cut into two increments and ask which one to keep.
 5. List the open questions you noticed below the draft, for `clarify`. Do not answer them, and do
    not hide a decision in a wording.
 6. After the person confirms: `gh issue edit <n> --body-file …`, or for a new increment
-   `gh issue create --type Inkrement --parent <theme> --title "Inkrement: …" --body-file …`.
+   `gh issue create --type Inkrement --parent <theme> --title "Inkrement: …" --body-file …`,
+   with `--label konzept` for a Konzept increment.
    Assign the person (`--add-assignee`) and set the increment to *Klären*:
    `tools/project/set-field.sh <n> Status Klären`.
 
@@ -92,7 +96,11 @@ Continue with `clarify` in the same session.
    as a comment if it is already clarified.
 5. When the acceptance is passed and every bug of the increment is closed, close it after the
    person confirms: `gh issue close <increment> --comment …`. The project then sets *Fertig*.
-   If it was the theme's last increment, close the theme too, after the person confirms.
+   If it was the theme's last open increment, remind the person of the theme's *Abschluss*
+   (`guidelines/tickets.md`): one team member holds it and the team decides whether it passed.
+   If it passed, that member closes the theme with a comment on the result and where each finding
+   went. If not, the theme stays open: what is missing becomes an increment in it (step 1), and
+   the Abschluss is repeated afterwards.
 
-If a GitHub command fails because an issue type does not exist yet, do not work around it.
-Create the issue without the type and tell the person what is missing.
+If a GitHub command fails because an issue type or the label `konzept` does not exist yet, do not
+work around it. Create the issue without it and tell the person what is missing.

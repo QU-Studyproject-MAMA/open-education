@@ -18,8 +18,8 @@ Inkrement   13 Abnahme auf dem Server
 ```
 
 - **Inkrement:** eine Fähigkeit, die man in etwa einer Woche bauen und vorführen kann, durch
-  Vertrag, Backend und Frontend. Ein Issue. Die Inkremente des Themas Konzept entwerfen,
-  statt zu bauen ([Konzept](#konzept)).
+  Vertrag, Backend und Frontend. Ein Issue. Konzept-Inkremente entwerfen, statt zu bauen
+  ([Konzept](#konzept)).
 - **Aufgabe:** der Teil eines Inkrements in einem Bereich: Frontend, Backend oder Gemeinsam
   (Vertrag, Guidelines, Glossar, Skills, Werkzeuge). Ein Sub-Issue des Inkrements.
 - **Eine Aufgabe ist genau ein PR.**
@@ -47,8 +47,8 @@ und dem Quellmaterial:
 - **Verhalten** aus Sicht derer, die es nutzen.
 - **Akzeptanzkriterien,** die sich bei der Abnahme vorführen lassen.
 - **Nicht enthalten:** was naheliegt, aber nicht dazugehört.
-- **Quellen:** Nutzungsanforderungen aus dem Anforderungsdokument, Konzepte aus dem Thema
-  Konzept, Entwürfe in Figma. Keine Studiendaten.
+- **Quellen:** Nutzungsanforderungen vom Miro-Board mit ID und Wortlaut, Konzepte aus
+  Konzept-Inkrementen, Entwürfe in Figma. Keine Studiendaten.
 
 ### 2. Klären
 
@@ -197,9 +197,9 @@ Inkrement *Fertig* und wird geschlossen.
 
 ## Konzept
 
-Die Inkremente des Themas Konzept entwerfen, statt zu bauen: Nutzerfluss, Seitenstruktur,
-Datenmodell. Spätere Inkremente nennen ihre Konzepte unter *Quellen*. Ein Konzept ist keine Spec:
-Was daraus gilt, schreibt die Aufgabe, die es umsetzt, in ihre Spec.
+Konzept-Inkremente entwerfen, statt zu bauen: Nutzerfluss, Seitenstruktur, Datenmodell. Sie
+tragen das Label `konzept`. Spätere Inkremente nennen ihre Konzepte unter *Quellen*. Ein Konzept
+ist keine Spec: Was daraus gilt, schreibt die Aufgabe, die es umsetzt, in ihre Spec.
 
 Es gelten die Schritte oben, mit diesen Abweichungen:
 
