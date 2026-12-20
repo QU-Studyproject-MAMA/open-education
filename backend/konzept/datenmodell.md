@@ -222,7 +222,7 @@ classDiagram
     user "1" --> "*" block_version : legt an
     user "1" --> "*" seminar_version : legt an
     user "1" --> "*" moderation_entry : setzt
-    user "1" --> "*" change_proposal : entscheidet
+    user "0..1" --> "*" change_proposal : entscheidet
     user "1" --> "*" block_collaborator : lädt ein
     user "1" --> "*" seminar_collaborator : lädt ein
 
@@ -281,19 +281,22 @@ classDiagram
   gleich bleibt: Eigentümer:in, Archivierung und beim Baustein das Original eines Duplikats.
   Alles Inhaltliche steht in der Version.
 - **Version** (`block_version`, `seminar_version`) mit ihrem **Zustand** (`state`): **Entwurf**
-  (`draft`), **Vorschlag** (`proposal`, dazu ein [Änderungsvorschlag](#duplikate-änderungsvorschläge-und-mitarbeit))
-  oder **veröffentlicht** (`published`). Entwürfe und Vorschläge lassen sich ändern. Mit dem
-  Veröffentlichen bekommt die Version `published`, `published_at` und ihre `number` und bleibt
-  danach unverändert. `published_at` und `number` sind genau bei `published` gesetzt; `number`
-  ist je Baustein und je Seminar eindeutig.
-- **Höchstens ein Entwurf je Baustein und Seminar,** dazu beliebig viele Vorschläge. Die
-  Datenbank sichert beides ab: je Baustein und je Seminar höchstens eine Version mit `draft`,
-  keine `number` doppelt. Wer einen veröffentlichten Inhalt bearbeitet, bekommt einen neuen Entwurf mit dem Inhalt der neuesten
-  veröffentlichten Version, mit ihr als `based_on_id`. Materialien und Themen werden mitkopiert,
-  Dateien nicht: Sie liegen einmal da und werden nur neu verwiesen.
+  (`draft`), **Vorschlag** (`proposal`, dazu ein
+  [Änderungsvorschlag](#duplikate-änderungsvorschläge-und-mitarbeit)) oder **veröffentlicht**
+  (`published`). Entwürfe lassen sich ändern, Vorschläge nur, solange sie offen sind (`open`). Mit
+  dem Veröffentlichen bekommt die Version `published`, `published_at` und ihre `number` und bleibt
+  danach unverändert. `published_at` und `number` sind genau bei `published` gesetzt; `number` ist
+  je Baustein und je Seminar eindeutig.
+- **Höchstens ein Entwurf je Baustein und Seminar,** dazu beliebig viele Vorschläge. Die Datenbank
+  sichert beides ab: je Baustein und je Seminar höchstens eine Version mit `draft`, keine `number`
+  doppelt. Wer einen veröffentlichten Inhalt bearbeitet, bekommt einen neuen Entwurf mit dem Inhalt
+  der neuesten veröffentlichten Version, mit ihr als `based_on_id`. Materialien und Themen werden
+  mitkopiert, Dateien nicht: Sie liegen einmal da und werden nur neu verwiesen.
 - **Gleichzeitiges Bearbeiten:** Eigentümer:in und Mitarbeitende bearbeiten denselben Entwurf.
   Wer speichert, schickt das `updated_at` des Stands mit, den er bearbeitet hat. Hat inzwischen
-  jemand anderes gespeichert, lehnt das Backend ab, statt zu überschreiben.
+  jemand anderes gespeichert, lehnt das Backend ab, statt zu überschreiben. Jede Änderung an
+  Materialien und Themen einer Version zählt als Änderung der Version und erhöht ihr
+  `updated_at`. Für offene Vorschläge gilt dasselbe.
 - **Sprache und Lizenz** (`language`, `license`) stehen in jeder Version. Die erlaubten Werte der
   Lizenz folgen, wenn sie geklärt ist; bis dahin bleibt das Feld leer.
 - **Seminarbaustein** (`seminar_item`): ein Baustein an seiner Stelle (`position`) in einer
@@ -374,11 +377,14 @@ classDiagram
   im Zustand `proposal`, angelegt von der vorschlagenden Person (`author_id` der Version), mit
   einer Begründung (`reason`, Pflicht). Alle Lehrenden dürfen vorschlagen.
 - **Entscheiden über Vorschläge:** Eigentümer:in und Mitarbeitende nehmen an (`accepted`) oder
-  lehnen ab (`rejected`). Beides hält fest, wer entschieden hat und wann (`decided_by_id`,
-  `decided_at`), dazu einen Kommentar (`decision_comment`): beim Ablehnen Pflicht, beim Annehmen
-  freiwillig. Ein angenommener Vorschlag wird `published`. Ein abgelehnter bleibt als Version im
-  Zustand `proposal` erhalten und ist an `rejected` als abgelehnt erkennbar. Die vorschlagende
-  Person, Eigentümer:in und Mitarbeitende sehen die Entscheidung mit Kommentar.
+  lehnen ab (`rejected`), nur solange der Vorschlag offen ist (`open`). Wer entscheidet, schickt das
+  `updated_at` des Stands mit, den er gesehen hat; hat sich der Vorschlag inzwischen geändert oder
+  hat schon jemand entschieden, lehnt das Backend ab. Die Entscheidung ist endgültig: Danach ändern
+  sich weder sie noch der Inhalt des Vorschlags. Beides hält fest, wer entschieden hat und wann
+  (`decided_by_id`, `decided_at`), dazu einen Kommentar (`decision_comment`): beim Ablehnen Pflicht,
+  beim Annehmen freiwillig. Ein angenommener Vorschlag wird `published`. Ein abgelehnter bleibt als
+  Version im Zustand `proposal` erhalten und ist an `rejected` als abgelehnt erkennbar. Die
+  vorschlagende Person, Eigentümer:in und Mitarbeitende sehen die Entscheidung mit Kommentar.
 - **Mitarbeitende** (`block_collaborator`, `seminar_collaborator`): Die Eigentümer:in lädt ein
   und entfernt. Mitarbeitende bearbeiten Entwürfe, veröffentlichen und nehmen Vorschläge an.
   Einladen, Entfernen und Archivieren darf nur die Eigentümer:in.
@@ -408,13 +414,13 @@ classDiagram
 ### Ein Baustein und ein Seminar gehen vom Entwurf über die Prüfung zur Veröffentlichung
 
 1. Eine Lehrende legt einen Baustein an: `block` mit ihr als `owner_id`, ein Entwurf als
-   `block_version` mit `draft` und einem `moderation_entry` `none`. Methode und Themen wählt sie aus den
-   Listen; fehlt eine Methode oder ein Thema, gibt sie einen eigenen Namen ein.
+   `block_version` mit `draft` und einem `moderation_entry` `none`. Methode und Themen wählt sie aus
+   den Listen; fehlt eine Methode oder ein Thema, gibt sie einen eigenen Namen ein.
 2. Sie veröffentlicht: `published`, `published_at`, `number` 1 und ein Eintrag `requested`.
    Gäste sehen den Baustein noch nicht.
 3. Eine Moderierende prüft die Version mit ihren eigenen Namen für Methode und Themen und setzt
-   `verified` mit Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink. Mit `denied`
-   bliebe er unsichtbar; die Lehrende legt dann eine neue Version an.
+   `verified` mit Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink. Mit
+   `denied` bliebe er unsichtbar; die Lehrende legt dann eine neue Version an.
 4. Für ein Seminar gilt dasselbe mit `seminar` und `seminar_version`. Zusätzlich setzt die
    Moderierende `verified` erst, wenn jede enthaltene Bausteinversion geprüft ist.
 5. Ist die Lehrende freigeschaltet, folgt in Schritt 2 auf `requested` sofort `verified`, von
@@ -450,20 +456,21 @@ classDiagram
 
 ### Ein Konto wird gelöscht
 
-Verlangt jemand die Löschung des eigenen Kontos, bleiben nur die veröffentlichten Inhalte;
-alles andere wird gelöscht, auch Name und E-Mail-Adresse. In dieser Reihenfolge, in einer
+Verlangt jemand die Löschung des eigenen Kontos, bleiben nur die veröffentlichten Inhalte,
+samt den Entwürfen, an denen andere an ihnen weiterarbeiten; alles andere wird gelöscht, auch
+Name und E-Mail-Adresse. In dieser Reihenfolge, in einer
 Transaktion:
 
 1. **Anmeldung:** `session` und `account` der Person, ihre `verification`-Einträge.
 2. **Unveröffentlichtes:** ihre Vorschläge, die nicht angenommen wurden (`proposal` mit ihr als
-   `author_id`), und die Entwürfe ihrer eigenen Bausteine und Seminare, samt Materialien,
-   Themen, Seminarbausteinen, Prüfeinträgen und `change_proposal`. Bausteine und Seminare, die
-   ihr gehören und nie veröffentlicht wurden, mit allem, was daran hängt. Dateien, auf die
+   `author_id`), samt Materialien, Themen, Prüfeinträgen und `change_proposal`. Bausteine und
+   Seminare, die ihr gehören und nie veröffentlicht wurden, mit allem, was daran hängt, auch
+   ihren Entwürfen. Dateien, auf die
    danach kein Material mehr verweist, werden vom Server gelöscht.
 3. **Mitarbeit:** ihre Zeilen in `block_collaborator` und `seminar_collaborator`.
 4. **Umhängen auf das gelöschte Konto:** `owner_id` ihrer veröffentlichten Bausteine und
    Seminare, `author_id` ihrer veröffentlichten Versionen, darunter angenommene Vorschläge, und
-   ihrer Entwürfe in fremden Bausteinen und Seminaren, die sie als Mitarbeitende angelegt hat,
+   ihrer Entwürfe von Bausteinen und Seminaren, die bleiben, eigenen wie fremden,
    `set_by_id` ihrer Prüfeinträge, `decided_by_id` ihrer Entscheidungen über Vorschläge,
    `invited_by_id` ihrer Einladungen.
 5. **Konto:** ihre Zeile in `user`.
@@ -553,9 +560,11 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Admins löschen Listeneinträge wiederherstellbar (#16) | `method.deleted_at`, `topic.deleted_at` |
 | Freigeschaltete Lehrende: Seminar nur sofort geprüft, wenn alle Bausteinversionen geprüft sind (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
 | Speicherung und Auslieferung der Dateien entscheidet die Aufgabe, die das Hochladen baut (#16) | [Materialien und Dateien](#materialien-und-dateien) |
-| Kontolöschung: Entwürfe in fremden Inhalten bleiben (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
+| Kontolöschung: Entwürfe von Inhalten, die bleiben, bleiben auch (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
 | Gleichzeitiges Speichern überschreibt nicht (#16) | `updated_at` der Version |
 | Transparenz auf allen Ebenen, Autonomie der Lehrenden (#16) | [Konventionen](#konventionen) |
 | Vorschläge werden begründet (#16) | `change_proposal.reason` Pflicht |
 | Ablehnen eines Vorschlags mit Pflichtbegründung, Annehmen mit freiwilligem Kommentar; Beteiligte sehen die Entscheidung (#16) | `change_proposal.decided_by_id`, `decided_at`, `decision_comment` |
 | Ablehnen in der Prüfung mit Pflichtkommentar; Autor:in, Eigentümer:in und Mitarbeitende sehen den ganzen Prüfverlauf (#16) | `moderation_entry.comment`; [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
+| Über Vorschläge wird nur entschieden, solange sie offen sind; die Entscheidung ist endgültig, der Vorschlag danach unveränderlich (#16) | `change_proposal.status` `open`; [Entscheiden](#duplikate-änderungsvorschläge-und-mitarbeit) |
+| Änderungen an Materialien und Themen erhöhen `updated_at` der Version (#16) | `updated_at` |

@@ -5,7 +5,7 @@ mit dem Bezeichner aus der zweiten Spalte. Ein Begriff kommt hinzu, sobald er en
 
 | Begriff | Bezeichner | Bedeutung | Vermeiden |
 |---|---|---|---|
-| Änderungsvorschlag | `change_proposal` | Begründete neue Version eines fremden Bausteins oder Seminars, im Zustand `proposal`, offen, angenommen oder abgelehnt (`open`, `accepted`, `rejected`); eine Ablehnung wird begründet | |
+| Änderungsvorschlag | `change_proposal` | Begründete neue Version eines fremden Bausteins oder Seminars, offen, angenommen oder abgelehnt (`open`, `accepted`, `rejected`). Offen und abgelehnt bleibt sie im Zustand `proposal`, angenommen wird sie veröffentlicht; eine Ablehnung wird begründet | |
 | Archivieren | `archive` | Ausblenden statt Löschen | |
 | Baustein | `block` | Didaktische Einheit mit Lernziel, Methode, Themen, Dauer und Materialien | Modul, Einheit |
 | Datei | `stored_file` | Hochgeladene Datei eines Materials, auf dem Server einmal gespeichert | |
@@ -21,6 +21,7 @@ mit dem Bezeichner aus der zweiten Spalte. Ein Begriff kommt hinzu, sobald er en
 | Gelöschtes Konto | `deleted_account` | Konto ohne Anmeldung, dem die bleibenden Inhalte gelöschter Konten zugeordnet sind | |
 | Konto | `user` | Anmeldung einer Person mit Rolle | Account, Benutzer |
 | Lehrende, Moderierende, Admin | `teacher`, `moderator`, `admin` | Rollen eines Kontos | |
+| Löschen | `delete` | Listeneinträge löschen Admins wiederherstellbar (`deleted_at`); Bausteine, Seminare und ihre Versionen werden endgültig gelöscht nur beim Löschen eines Kontos | |
 | Lernziel | `learning_objective` | Was Teilnehmende nach einem Baustein oder Seminar können sollen, Freitext | |
 | Lizenz | `license` | Nutzungsbedingungen einer Version | |
 | Material | `material` | Was ein Baustein zur Durchführung braucht, mit oder ohne Datei | Anhang |
