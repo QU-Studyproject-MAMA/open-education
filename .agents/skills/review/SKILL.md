@@ -151,6 +151,10 @@ The reviewing contexts only return their results. These steps run in the session
    - No pull request yet: `gh pr create --title … --body-file "$(git rev-parse --git-dir)/pr-body.md"`,
      ready, not draft.
      A draft pull request: `gh pr ready <n>`.
+     An open pull request that others have reviewed: request their review again, since an
+     approval counts only for the commit it saw (`guidelines/workflow.md`, step 11). Take every
+     reviewer except the author from `gh pr view <n> --json reviews`, then
+     `gh api -X POST repos/QU-Studyproject-MAMA/open-education/pulls/<n>/requested_reviewers -f 'reviewers[]=<login>'`.
    - Set the task to *Review*: `tools/project/set-field.sh <task> Status Review`.
 
 ## Role reviewer (step 11)
