@@ -49,8 +49,9 @@ und für `main` zwei Rulesets:
 - `main` ([ruleset.json](ruleset.json)): Merge nur per PR, Pflicht-Check `verify`, kein
   Force-Push, kein Löschen. Niemand darf es übergehen.
 - `main-freigabe` ([ruleset-freigabe.json](ruleset-freigabe.json)): eine Freigabe über
-  CODEOWNERS, alle Review-Threads gelöst, Pflicht-Check `selbstreview`. Mitglieder beider Teams
-  dürfen es beim Merge eines PRs übergehen, für die Ausnahmen in `guidelines/ci.md`.
+  CODEOWNERS, die ein neuer Commit verwirft, alle Review-Threads gelöst, Pflicht-Check
+  `selbstreview`. Mitglieder beider Teams dürfen es beim Merge eines PRs übergehen, für die
+  Ausnahmen in `guidelines/ci.md`.
 
 Die Teams müssen vorher bestehen: Das Skript setzt ihre IDs in `main-freigabe` ein.
 

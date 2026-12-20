@@ -2,7 +2,8 @@
 # Sets the merge options of the repository and its two rulesets for main:
 #   main           merge only by pull request with squash, "verify" required, no force push, no
 #                  deletion. Nobody can bypass it.
-#   main-freigabe  one code-owner approval, all review threads resolved, "selbstreview" required.
+#   main-freigabe  one code-owner approval, dismissed by a new commit, all review threads
+#                  resolved, "selbstreview" required.
 #                  Members of both teams may bypass it when merging a pull request, for the
 #                  exceptions in guidelines/ci.md.
 # Run it once the repository exists, main has its first commit and both teams exist.

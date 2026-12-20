@@ -180,6 +180,9 @@ Ein Teammitglied aus dem zuständigen Team (CODEOWNERS) prüft Spec und Code gem
 außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. Es darf
 `review` in der Rolle Reviewer nutzen. Kommentare beantwortet die Autor:in mit einer Korrektur
 oder einer Begründung. Jede Korrektur geht vor dem Push durch einen neuen Selbstreview-Lauf.
+Nach dem Push fordert die Autor:in das Review bei allen erneut an, die den PR schon geprüft haben.
+Eine Freigabe gilt nur für den Stand, den die Reviewer:in geprüft hat: Kommt danach ein Commit
+dazu, braucht der PR eine neue Freigabe ([ci.md](ci.md#pflicht-für-den-merge)).
 
 ### 12. Merge
 

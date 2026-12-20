@@ -123,8 +123,8 @@ Push, set the status and open the pull request only through those steps, never o
 ## Afterwards
 
 Peer review and merge are the author's steps 11 and 12. Answer review comments with a fix or a
-reason. Commit each fix and run `review` again before you push: its *Role author* steps push and
-set the status. Merge only when the author asks, with `gh pr merge <n> --squash --delete-branch`.
+reason. Commit each fix and run `review` again before you push: its *Role author* steps push, set
+the status and request the review again. Merge only when the author asks, with `gh pr merge <n> --squash --delete-branch`.
 If the author decides to merge without approval (`guidelines/ci.md`), first add the line
 `Ohne Freigabe: <Grund>` with their reason to the pull request, then merge with
 `gh pr merge <n> --squash --admin --delete-branch`: `--admin` passes `main-freigabe`, and is used
