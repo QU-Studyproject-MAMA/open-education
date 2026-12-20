@@ -21,9 +21,9 @@ mit dem Bezeichner aus der zweiten Spalte. Ein Begriff kommt hinzu, sobald er en
 | Gelöschtes Konto | `deleted_account` | Konto ohne Anmeldung, dem die bleibenden Inhalte gelöschter Konten zugeordnet sind | |
 | Konto | `user` | Anmeldung einer Person mit Rolle | Account, Benutzer |
 | Lehrende, Moderierende, Admin | `teacher`, `moderator`, `admin` | Rollen eines Kontos | |
-| Löschen | `delete` | Listeneinträge löschen Admins wiederherstellbar (`deleted_at`); Bausteine, Seminare und ihre Versionen werden endgültig gelöscht nur beim Löschen eines Kontos | |
 | Lernziel | `learning_objective` | Was Teilnehmende nach einem Baustein oder Seminar können sollen, Freitext | |
 | Lizenz | `license` | Nutzungsbedingungen einer Version | |
+| Löschen | `delete` | Listeneinträge löschen Admins wiederherstellbar (`deleted_at`); Bausteine, Seminare und ihre Versionen werden endgültig gelöscht nur beim Löschen eines Kontos | |
 | Material | `material` | Was ein Baustein zur Durchführung braucht, mit oder ohne Datei | Anhang |
 | Methode | `method` | Wie ein Baustein durchgeführt wird, genau eine je Baustein, aus der Liste der Admins oder eine eigene | |
 | Mitarbeitende | `collaborator` | Zur Mitarbeit eingeladene Person | Mitautor:in |

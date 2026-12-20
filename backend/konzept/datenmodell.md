@@ -294,9 +294,11 @@ classDiagram
   mitkopiert, Dateien nicht: Sie liegen einmal da und werden nur neu verwiesen.
 - **Gleichzeitiges Bearbeiten:** Eigentümer:in und Mitarbeitende bearbeiten denselben Entwurf.
   Wer speichert, schickt das `updated_at` des Stands mit, den er bearbeitet hat. Hat inzwischen
-  jemand anderes gespeichert, lehnt das Backend ab, statt zu überschreiben. Jede Änderung an
-  Materialien und Themen einer Version zählt als Änderung der Version und erhöht ihr
-  `updated_at`. Für offene Vorschläge gilt dasselbe.
+  jemand anderes gespeichert, lehnt das Backend ab, statt zu überschreiben. Jede Änderung an den
+  Teilen einer Version, ihren Materialien, Themen und Seminarbausteinen, zählt als Änderung der
+  Version und erhöht ihr `updated_at`.
+- **Offene Vorschläge** ändert nur die vorschlagende Person. Derselbe Schutz über `updated_at`
+  greift zwischen ihr und denen, die über den Vorschlag entscheiden.
 - **Sprache und Lizenz** (`language`, `license`) stehen in jeder Version. Die erlaubten Werte der
   Lizenz folgen, wenn sie geklärt ist; bis dahin bleibt das Feld leer.
 - **Seminarbaustein** (`seminar_item`): ein Baustein an seiner Stelle (`position`) in einer
@@ -456,23 +458,23 @@ classDiagram
 
 ### Ein Konto wird gelöscht
 
-Verlangt jemand die Löschung des eigenen Kontos, bleiben nur die veröffentlichten Inhalte,
-samt den Entwürfen, an denen andere an ihnen weiterarbeiten; alles andere wird gelöscht, auch
-Name und E-Mail-Adresse. In dieser Reihenfolge, in einer
-Transaktion:
+Verlangt jemand die Löschung des eigenen Kontos, bleiben nur die veröffentlichten Inhalte samt
+ihren Entwürfen; alles andere wird gelöscht, auch Name und E-Mail-Adresse. In dieser
+Reihenfolge, in einer Transaktion:
 
 1. **Anmeldung:** `session` und `account` der Person, ihre `verification`-Einträge.
 2. **Unveröffentlichtes:** ihre Vorschläge, die nicht angenommen wurden (`proposal` mit ihr als
-   `author_id`), samt Materialien, Themen, Prüfeinträgen und `change_proposal`. Bausteine und
-   Seminare, die ihr gehören und nie veröffentlicht wurden, mit allem, was daran hängt, auch
-   ihren Entwürfen. Dateien, auf die
-   danach kein Material mehr verweist, werden vom Server gelöscht.
+   `author_id`), samt Materialien, Themen, Seminarbausteinen, Prüfeinträgen und
+   `change_proposal`. Bausteine und Seminare, die ihr gehören und nie veröffentlicht wurden, mit
+   allem, was daran hängt, auch ihren Entwürfen. Ausgenommen sind nie veröffentlichte Bausteine,
+   die ein bleibender Seminarentwurf enthält: Sie bleiben, damit dort nichts verloren geht.
+   Dateien, auf die danach kein Material mehr verweist, werden vom Server gelöscht.
 3. **Mitarbeit:** ihre Zeilen in `block_collaborator` und `seminar_collaborator`.
-4. **Umhängen auf das gelöschte Konto:** `owner_id` ihrer veröffentlichten Bausteine und
-   Seminare, `author_id` ihrer veröffentlichten Versionen, darunter angenommene Vorschläge, und
-   ihrer Entwürfe von Bausteinen und Seminaren, die bleiben, eigenen wie fremden,
-   `set_by_id` ihrer Prüfeinträge, `decided_by_id` ihrer Entscheidungen über Vorschläge,
-   `invited_by_id` ihrer Einladungen.
+4. **Umhängen auf das gelöschte Konto:** `owner_id` ihrer veröffentlichten Bausteine und Seminare
+   und der nie veröffentlichten Bausteine, die nach Schritt 2 bleiben, `author_id` ihrer
+   veröffentlichten Versionen, darunter angenommene Vorschläge, und ihrer Entwürfe von Bausteinen
+   und Seminaren, die bleiben, eigenen wie fremden, `set_by_id` ihrer Prüfeinträge, `decided_by_id`
+   ihrer Entscheidungen über Vorschläge, `invited_by_id` ihrer Einladungen.
 5. **Konto:** ihre Zeile in `user`.
 
 ## Anforderungen
@@ -567,4 +569,6 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Ablehnen eines Vorschlags mit Pflichtbegründung, Annehmen mit freiwilligem Kommentar; Beteiligte sehen die Entscheidung (#16) | `change_proposal.decided_by_id`, `decided_at`, `decision_comment` |
 | Ablehnen in der Prüfung mit Pflichtkommentar; Autor:in, Eigentümer:in und Mitarbeitende sehen den ganzen Prüfverlauf (#16) | `moderation_entry.comment`; [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
 | Über Vorschläge wird nur entschieden, solange sie offen sind; die Entscheidung ist endgültig, der Vorschlag danach unveränderlich (#16) | `change_proposal.status` `open`; [Entscheiden](#duplikate-änderungsvorschläge-und-mitarbeit) |
-| Änderungen an Materialien und Themen erhöhen `updated_at` der Version (#16) | `updated_at` |
+| Änderungen an Materialien, Themen und Seminarbausteinen erhöhen `updated_at` der Version (#16) | `updated_at` |
+| Offene Vorschläge ändert nur die vorschlagende Person (#16) | `author_id` der Version mit `proposal` |
+| Kontolöschung: nie veröffentlichte Bausteine in bleibenden Seminarentwürfen bleiben (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
