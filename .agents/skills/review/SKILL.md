@@ -48,6 +48,9 @@ author in the session and nowhere else: not to the pull request, not to the issu
 - The change: `git fetch origin && git diff origin/main...HEAD`. On a re-run, the caller names
   the commit of the earlier run; review `git diff <earlier>..HEAD` and the earlier findings. Once
   the pull request is open, the earlier run is the pushed head: `git diff origin/<branch>..HEAD`.
+  A commit that only merges `main` is reviewed for its conflict resolutions
+  (`git show --remerge-diff <commit>`) and for whether the change still fits the new `main`, not
+  for `main`'s own changes.
 - The pull request text, which `implement` keeps in `$(git rev-parse --git-dir)/pr-body.md` until
   the pull request exists, or the open pull request's body.
 
@@ -157,6 +160,8 @@ The reviewing contexts only return their results. These steps run in the session
      `gh pr view <n> --json reviews,comments`. Keep only `authorAssociation` MEMBER,
      COLLABORATOR or OWNER, since GitHub cannot request others, then request each one:
      `gh api -X POST repos/QU-Studyproject-MAMA/open-education/pulls/<n>/requested_reviewers -f 'reviewers[]=<login>'`.
+     Not when the commits since the last approval only merge `main`: the author approves those
+     themselves (`guidelines/ci.md`, exception).
    - Set the task to *Review*: `tools/project/set-field.sh <task> Status Review`.
 
 ## Role reviewer (step 11)

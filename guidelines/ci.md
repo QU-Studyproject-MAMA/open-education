@@ -21,15 +21,20 @@ Im Regelfall dazu (Ruleset `main-freigabe`):
   Backend-Team.
 - Alles außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. GitHub verlangt nur
   eine Freigabe, die zweite ist Absprache.
-- Die Freigabe gilt für den letzten Commit. Ein neuer Commit verwirft sie, und die Autor:in
-  fordert das Review erneut an ([Peer-Review](workflow.md#11-peer-review)).
+- Die Freigabe gilt für den letzten Commit. Ein neuer Commit verwirft sie, auch einer, der nur
+  `main` einarbeitet. Die Autor:in fordert das Review dann erneut an
+  ([Peer-Review](workflow.md#11-peer-review)). Nach dem Einarbeiten von `main` gibt sie selbst
+  frei ([Ausnahme](#ausnahme-ohne-freigabe-mergen)).
 
 ## Ausnahme: ohne Freigabe mergen
 
 In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beider Teams dürfen
 `main-freigabe` beim Merge eines PRs übergehen. Das entscheidet die Autor:in, nie ein Agent.
+Ein fester Fall: Kamen seit der letzten Freigabe nur Commits dazu, die `main` einarbeiten, auch
+mit gelösten Konflikten, gibt die Autor:in selbst frei, statt das Review erneut anzufordern.
 
-- Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`.
+- Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`, im festen Fall
+  `Ohne Freigabe: main eingearbeitet nach Freigabe an <kurzer SHA>`.
 - Das Selbstreview läuft trotzdem.
 - `main` gilt weiter: Auch in der Ausnahme geht nichts ohne PR und ohne grünes `verify`.
 
