@@ -1,5 +1,5 @@
 name: Thema
-description: Ein Funktionsbereich auf der Roadmap, oder das Konzept. Seine Inkremente hängen als Sub-Issues darunter.
+description: Ein Meilenstein auf dem Weg zum fertigen Produkt. Seine Inkremente hängen als Sub-Issues darunter.
 title: "Thema: "
 type: Thema
 body:
@@ -13,11 +13,18 @@ body:
     id: ziel
     attributes:
       label: Ziel
-      description: Was mit diesem Thema am Ende möglich ist, in ein bis drei Sätzen.
+      description: Was nach diesem Meilenstein möglich ist, in ein bis drei Sätzen.
     validations:
       required: true
   - type: textarea
     id: anforderungen
     attributes:
       label: Anforderungen
-      description: Die Nutzungsanforderungen, die dieser Bereich abdeckt.
+      description: Die Nutzungsanforderungen vom Miro-Board, die in diesem Meilenstein fertig werden, je mit ID und Wortlaut.
+  - type: textarea
+    id: abschluss
+    attributes:
+      label: Abschluss
+      description: Wie der Meilenstein evaluiert wird. Ob er bestanden ist, entscheidet das Team. Nur dann wird das Thema geschlossen, sonst kommen Inkremente dazu (guidelines/tickets.md).
+    validations:
+      required: true

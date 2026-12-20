@@ -29,7 +29,8 @@ Stop and ask whenever a decision is missing; never take one yourself.
 
 1. `gh issue view <n> --json title,body,comments,parent,blockedBy`. The latest comment wins
    over older ones and over the body.
-2. The increment with its decisions and linked issues.
+2. The increment with its decisions, labels and linked issues
+   (`gh issue view <increment> --json title,body,comments,labels`).
 3. The spec chapters the task touches, the glossary, `guidelines/`.
 4. The contract where the task touches it, and the linked designs.
 
@@ -50,7 +51,7 @@ Assign the author (`gh issue edit <n> --add-assignee @me` from their account), s
 *In Arbeit*, and its increment too if it is still *Bereit*. Branch from current `main`:
 `git fetch origin && git switch --no-track -c <n>-kurzname origin/main`.
 
-**Konzept task:** if the task's increment belongs to the theme Konzept, skip steps 5 to 8
+**Konzept task:** if the task's increment carries the label `konzept`, skip steps 5 to 8
 (`guidelines/workflow.md#konzept`). Write the concept with the author in the area's `konzept/`
 folder, in the format the guideline names; the author confirms its content before you commit.
 Start the pull request text as step 7 describes, with *Keine Spec-Änderung* under *Spec* and,

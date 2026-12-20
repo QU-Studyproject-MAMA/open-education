@@ -56,9 +56,9 @@ author in the session and nowhere else: not to the pull request, not to the issu
 - `gh pr view <n> --json number,title,body,headRefOid,baseRefName,files,commits,comments,reviews`
 - `gh pr diff <n>`
 
-**Both:** the task from `Closes #…` and its increment, with all comments
-(`gh issue view … --json title,body,comments`), and the spec chapters, contract and designs the
-change touches.
+**Both:** the task from `Closes #…` and its increment, with all comments and the
+increment's labels (`gh issue view … --json title,body,comments,labels`), and the spec
+chapters, contract and designs the change touches.
 
 ## Axis 1: ticket and spec against code and tests
 
@@ -73,7 +73,7 @@ finding. Fill the Code and Tests cells from reading the code, not from what the 
 claims. Return the findings, and count what you checked (acceptance criteria, requirements,
 decisions).
 
-**Konzept task** (its increment belongs to the theme Konzept, `guidelines/workflow.md#konzept`):
+**Konzept task** (its increment carries the label `konzept`, `guidelines/workflow.md#konzept`):
 the concept takes the place of code and tests. Fill the Code cell from the concept and leave
 Tests empty. Check each acceptance criterion against the concept, the folder and format the
 guideline names, and that the concept covers the requirements its task and increment name. The
