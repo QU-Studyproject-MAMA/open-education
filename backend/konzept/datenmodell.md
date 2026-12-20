@@ -13,9 +13,15 @@ daraus gilt, schreiben die Aufgaben, die es bauen, in ihre Spec.
   camelCase mit; seine Felder werden in seiner Konfiguration umbenannt (`emailVerified` wird
   `email_verified`).
 - **Zeitpunkte** sind `timestamptz`. Ein leerer Zeitpunkt heißt: noch nicht geschehen
-  (`published_at`, `archived_at`).
+  (`published_at`, `archived_at`, `deleted_at`).
 - **Nichts wird gelöscht,** außer bei der Löschung eines Kontos
-  ([Konto löschen](#ein-konto-wird-gelöscht)). Bausteine und Seminare werden archiviert, ebenso Methoden und Themen der Listen.
+  ([Konto löschen](#ein-konto-wird-gelöscht)). Bausteine und Seminare werden archiviert.
+  Einträge der Methoden- und Themenliste löschen Admins so, dass sie sich wiederherstellen lassen
+  (`deleted_at`).
+- **Nachvollziehbar auf allen Ebenen:** Die Plattform achtet die Autonomie der Lehrenden und
+  macht Entscheidungen über ihre Inhalte transparent. Jede Prüfung und jede Entscheidung über
+  einen Vorschlag trägt Person und Zeitpunkt, eine Ablehnung zusätzlich eine Begründung. Die
+  Beteiligten sehen sie. Nichts davon wird überschrieben; es kommen nur Einträge hinzu.
 - **Better Auth** ist das Identitätsframework. Es legt seine Tabellen in derselben Datenbank an
   und pflegt sie ([Konten und Rollen](#konten-und-rollen)). Das Diagramm zeigt davon nur das
   Konto (`user`) mit dem Stereotyp «Better Auth» und den Feldern, die von uns kommen.
@@ -56,6 +62,7 @@ classDiagram
     class block_version {
         uuid id PK
         uuid block_id FK
+        VersionState state
         int number [0..1]
         uuid based_on_id FK [0..1]
         uuid author_id FK
@@ -72,6 +79,12 @@ classDiagram
         timestamptz created_at
         timestamptz updated_at
         timestamptz published_at [0..1]
+    }
+    class VersionState {
+        <<enumeration>>
+        draft
+        proposal
+        published
     }
     class block_version_topic {
         uuid id PK
@@ -105,13 +118,13 @@ classDiagram
     class method {
         uuid id PK
         text name UK
-        timestamptz archived_at [0..1]
+        timestamptz deleted_at [0..1]
         timestamptz created_at
     }
     class topic {
         uuid id PK
         text name UK
-        timestamptz archived_at [0..1]
+        timestamptz deleted_at [0..1]
         timestamptz created_at
     }
 
@@ -124,6 +137,7 @@ classDiagram
     class seminar_version {
         uuid id PK
         uuid seminar_id FK
+        VersionState state
         int number [0..1]
         uuid based_on_id FK [0..1]
         uuid author_id FK
@@ -146,14 +160,16 @@ classDiagram
     }
 
     class block_collaborator {
-        uuid block_id PK, FK
-        uuid user_id PK, FK
+        uuid id PK
+        uuid block_id FK
+        uuid user_id FK
         uuid invited_by_id FK
         timestamptz created_at
     }
     class seminar_collaborator {
-        uuid seminar_id PK, FK
-        uuid user_id PK, FK
+        uuid id PK
+        uuid seminar_id FK
+        uuid user_id FK
         uuid invited_by_id FK
         timestamptz created_at
     }
@@ -162,9 +178,10 @@ classDiagram
         uuid block_version_id FK [0..1]
         uuid seminar_version_id FK [0..1]
         ProposalStatus status
-        text note [0..1]
+        text reason
         uuid decided_by_id FK [0..1]
         timestamptz decided_at [0..1]
+        text decision_comment [0..1]
         timestamptz created_at
     }
     class ProposalStatus {
@@ -191,10 +208,13 @@ classDiagram
     }
 
     note for user "Konto aus Better Auth: Name, E-Mail-Adresse, Passwort und Sitzungen speichert Better Auth"
-    note for block_version "genau eines von method_id und custom_method"
-    note for block_version_topic "ein Thema je Zeile, beliebig viele je Version; je Zeile genau eines von topic_id und custom_topic"
-    note for change_proposal "genau eines von block_version_id und seminar_version_id"
-    note for moderation_entry "genau eines von block_version_id und seminar_version_id"
+    note for block_version "genau eines von method_id und custom_method; published_at und number genau bei published; number je block_id eindeutig; höchstens ein draft je block_id"
+    note for seminar_version "published_at und number genau bei published; number je seminar_id eindeutig; höchstens ein draft je seminar_id"
+    note for block_version_topic "ein Thema je Zeile, beliebig viele je Version; je Zeile genau eines von topic_id und custom_topic; jedes Thema je Version nur einmal"
+    note for block_collaborator "block_id und user_id zusammen eindeutig"
+    note for seminar_collaborator "seminar_id und user_id zusammen eindeutig"
+    note for change_proposal "genau eines von block_version_id und seminar_version_id; decided_by_id und decided_at genau bei accepted oder rejected; decision_comment Pflicht bei rejected"
+    note for moderation_entry "genau eines von block_version_id und seminar_version_id; comment Pflicht bei denied"
 
     user ..> Role
     user "1" --> "*" block : besitzt
@@ -202,10 +222,14 @@ classDiagram
     user "1" --> "*" block_version : legt an
     user "1" --> "*" seminar_version : legt an
     user "1" --> "*" moderation_entry : setzt
+    user "1" --> "*" change_proposal : entscheidet
+    user "1" --> "*" block_collaborator : lädt ein
+    user "1" --> "*" seminar_collaborator : lädt ein
 
     block "1" *-- "1..*" block_version : hat
     block "*" --> "0..1" block_version : Original
     block_version "*" --> "0..1" block_version : entstanden aus
+    block_version ..> VersionState
     block_version "*" --> "0..1" method : aus der Liste
     block_version "1" *-- "*" block_version_topic : Themen
     block_version_topic "*" --> "0..1" topic : aus der Liste
@@ -215,6 +239,7 @@ classDiagram
 
     seminar "1" *-- "1..*" seminar_version : hat
     seminar_version "*" --> "0..1" seminar_version : entstanden aus
+    seminar_version ..> VersionState
     seminar_version "1" *-- "*" seminar_item : enthält
     seminar_item "*" --> "1" block_version : feste Version
 
@@ -222,11 +247,11 @@ classDiagram
     seminar "1" *-- "*" seminar_collaborator
     block_collaborator "*" --> "1" user : Mitarbeitende
     seminar_collaborator "*" --> "1" user : Mitarbeitende
-    change_proposal "0..1" --> "1" block_version : schlägt vor
-    change_proposal "0..1" --> "1" seminar_version : schlägt vor
+    change_proposal "0..1" --> "0..1" block_version : schlägt vor
+    change_proposal "0..1" --> "0..1" seminar_version : schlägt vor
     change_proposal ..> ProposalStatus
-    block_version "1" *-- "*" moderation_entry : Prüfverlauf
-    seminar_version "1" *-- "*" moderation_entry : Prüfverlauf
+    block_version "0..1" *-- "*" moderation_entry : Prüfverlauf
+    seminar_version "0..1" *-- "*" moderation_entry : Prüfverlauf
     moderation_entry ..> ModerationStatus
 ```
 
@@ -255,13 +280,20 @@ classDiagram
 - **Baustein** (`block`) und **Seminar** (`seminar`) tragen nur, was über ihre Versionen hinweg
   gleich bleibt: Eigentümer:in, Archivierung und beim Baustein das Original eines Duplikats.
   Alles Inhaltliche steht in der Version.
-- **Version** (`block_version`, `seminar_version`): Ein Entwurf ist eine Version ohne
-  `published_at`. Er lässt sich ändern. Mit dem Veröffentlichen bekommt die Version
-  `published_at` und ihre `number` und bleibt danach unverändert.
-- **Ein Entwurf je Baustein und Seminar,** dazu beliebig viele Änderungsvorschläge. Wer einen
-  veröffentlichten Inhalt bearbeitet, bekommt einen neuen Entwurf mit dem Inhalt der neuesten
+- **Version** (`block_version`, `seminar_version`) mit ihrem **Zustand** (`state`): **Entwurf**
+  (`draft`), **Vorschlag** (`proposal`, dazu ein [Änderungsvorschlag](#duplikate-änderungsvorschläge-und-mitarbeit))
+  oder **veröffentlicht** (`published`). Entwürfe und Vorschläge lassen sich ändern. Mit dem
+  Veröffentlichen bekommt die Version `published`, `published_at` und ihre `number` und bleibt
+  danach unverändert. `published_at` und `number` sind genau bei `published` gesetzt; `number`
+  ist je Baustein und je Seminar eindeutig.
+- **Höchstens ein Entwurf je Baustein und Seminar,** dazu beliebig viele Vorschläge. Die
+  Datenbank sichert beides ab: je Baustein und je Seminar höchstens eine Version mit `draft`,
+  keine `number` doppelt. Wer einen veröffentlichten Inhalt bearbeitet, bekommt einen neuen Entwurf mit dem Inhalt der neuesten
   veröffentlichten Version, mit ihr als `based_on_id`. Materialien und Themen werden mitkopiert,
   Dateien nicht: Sie liegen einmal da und werden nur neu verwiesen.
+- **Gleichzeitiges Bearbeiten:** Eigentümer:in und Mitarbeitende bearbeiten denselben Entwurf.
+  Wer speichert, schickt das `updated_at` des Stands mit, den er bearbeitet hat. Hat inzwischen
+  jemand anderes gespeichert, lehnt das Backend ab, statt zu überschreiben.
 - **Sprache und Lizenz** (`language`, `license`) stehen in jeder Version. Die erlaubten Werte der
   Lizenz folgen, wenn sie geklärt ist; bis dahin bleibt das Feld leer.
 - **Seminarbaustein** (`seminar_item`): ein Baustein an seiner Stelle (`position`) in einer
@@ -283,16 +315,19 @@ classDiagram
   (`stored_file_id`) oder ohne, etwa „Moderationskarten“. Es gehört zu einer Bausteinversion und
   ändert sich mit ihr. Seminare haben keine eigenen Materialien; sie zeigen die ihrer Bausteine.
 - **Datei** (`stored_file`): Erlaubt sind PDF, PNG, JPEG und WebP mit höchstens 20 MB, vorerst
-  ohne Vorschaubilder. Die Datei liegt im Dateisystem des Servers unter ihrem SHA-256-Hash,
-  etwa `files/3f/3fa9…`; gleiche Dateien liegen nur einmal da. Ausgeliefert wird sie über nginx
-  mit `X-Accel-Redirect`, nachdem das Backend geprüft hat, ob die Person die Version sehen darf.
-  Den Namen, unter dem sie hochgeladen wurde, trägt das Material (`file_name`).
+  ohne Vorschaubilder. Die Datei liegt außerhalb der Datenbank auf dem Server; die Datenbank hält
+  nur ihre Angaben. Gleiche Dateien liegen nur einmal da, erkannt an `sha256`. Wie die Dateien
+  gespeichert und ausgeliefert werden, entscheidet die Aufgabe, die das Hochladen baut, mit
+  Eintrag in `toolchain.md`. Ausgeliefert wird eine Datei erst, wenn das Backend geprüft hat, ob
+  die Person die Version sehen darf. Den Namen, unter dem sie hochgeladen wurde, trägt das
+  Material (`file_name`).
 
 ### Methoden und Themen
 
-- **Listen** (`method`, `topic`): Admins pflegen je eine Liste der Methoden und der Themen. Was
-  nicht mehr angeboten werden soll, archivieren sie (`archived_at`); Versionen, die es
-  verwenden, behalten ihren Verweis.
+- **Listen** (`method`, `topic`): Admins pflegen je eine Liste der Methoden und der Themen. Sie
+  löschen Einträge so, dass sie sich wiederherstellen lassen: Die Zeile bekommt `deleted_at`
+  und steht nicht mehr zur Auswahl und nicht im Filter. Versionen, die den Eintrag verwenden,
+  behalten ihren Verweis und zeigen ihn weiter. Wiederherstellen leert `deleted_at`.
 - **Methode:** genau eine je Bausteinversion, aus der Liste (`method_id`) oder als **eigene
   Methode** (`custom_method`), wenn die gewünschte fehlt. Genau eines der beiden Felder ist
   gesetzt.
@@ -314,9 +349,13 @@ classDiagram
   geschrieben werden. Jeder hat einen Status, einen Kommentar und die Person, die ihn gesetzt
   hat. Es gilt der neueste. Eine neue Version beginnt mit `none`.
 - **Veröffentlichen stellt einen Prüfantrag** (`requested`). Bei freigeschalteten Lehrenden
-  folgt sofort `verified`, gesetzt von ihnen selbst.
-- **Moderierende** setzen `verified` oder `denied` mit Kommentar. Eine abgelehnte Version bleibt,
-  wie sie ist; wer sie ändern will, legt eine neue an.
+  folgt sofort `verified`, gesetzt von ihnen selbst; bei einer Seminarversion nur, wenn jede
+  ihrer Bausteinversionen schon `verified` ist. Sonst bleibt es bei `requested`, und
+  Moderierende prüfen.
+- **Moderierende** setzen `verified` oder `denied`; bei `denied` ist der Kommentar Pflicht. Eine
+  abgelehnte Version bleibt, wie sie ist; wer sie ändern will, legt eine neue an.
+- **Transparenz der Prüfung:** Autor:in, Eigentümer:in und Mitarbeitende sehen den ganzen
+  Prüfverlauf ihrer Inhalte, jeden Eintrag mit Status, Person, Zeitpunkt und Kommentar.
 - **Gäste sehen** eine Version, wenn sie veröffentlicht ist und ihr neuester Eintrag `verified`
   ist. Solange eine neuere Version geprüft wird, sehen sie die zuvor geprüfte.
 - **Ein veröffentlichtes Seminar enthält nur veröffentlichte Bausteinversionen.** Moderierende
@@ -331,10 +370,15 @@ classDiagram
 - **Duplikat** (`block.forked_from_id`): ein eigener Baustein, kopiert aus einer
   veröffentlichten Version eines anderen. Er verweist auf diese Version; das Original bleibt
   unverändert. Seminare werden nicht dupliziert.
-- **Änderungsvorschlag** (`change_proposal`): eine Version eines fremden Bausteins oder Seminars,
-  angelegt von der vorschlagenden Person (`author_id` der Version) und noch nicht veröffentlicht.
-  Alle Lehrenden dürfen vorschlagen. Eigentümer:in und Mitarbeitende nehmen an (`accepted`) oder
-  lehnen ab (`rejected`).
+- **Änderungsvorschlag** (`change_proposal`): eine Version eines fremden Bausteins oder Seminars
+  im Zustand `proposal`, angelegt von der vorschlagenden Person (`author_id` der Version), mit
+  einer Begründung (`reason`, Pflicht). Alle Lehrenden dürfen vorschlagen.
+- **Entscheiden über Vorschläge:** Eigentümer:in und Mitarbeitende nehmen an (`accepted`) oder
+  lehnen ab (`rejected`). Beides hält fest, wer entschieden hat und wann (`decided_by_id`,
+  `decided_at`), dazu einen Kommentar (`decision_comment`): beim Ablehnen Pflicht, beim Annehmen
+  freiwillig. Ein angenommener Vorschlag wird `published`. Ein abgelehnter bleibt als Version im
+  Zustand `proposal` erhalten und ist an `rejected` als abgelehnt erkennbar. Die vorschlagende
+  Person, Eigentümer:in und Mitarbeitende sehen die Entscheidung mit Kommentar.
 - **Mitarbeitende** (`block_collaborator`, `seminar_collaborator`): Die Eigentümer:in lädt ein
   und entfernt. Mitarbeitende bearbeiten Entwürfe, veröffentlichen und nehmen Vorschläge an.
   Einladen, Entfernen und Archivieren darf nur die Eigentümer:in.
@@ -346,11 +390,11 @@ classDiagram
 1. Baustein „Fallanalyse“ hat die veröffentlichte, geprüfte Version 2 mit 10 Minuten. Das
    veröffentlichte Seminar „Sitzung 3“ hat in seiner Version 1 einen `seminar_item` auf diese
    Version mit `duration_minutes` 5.
-2. Die Eigentümer:in bearbeitet den Baustein: Es entsteht ein Entwurf (`block_version` ohne
-   `published_at`, `based_on_id` auf Version 2), mit kopierten Materialien und Themen. Sie
+2. Die Eigentümer:in bearbeitet den Baustein: Es entsteht ein Entwurf (`block_version` mit
+   `draft`, `based_on_id` auf Version 2), mit kopierten Materialien und Themen. Sie
    ändert die Dauer auf 15 Minuten.
-3. Sie veröffentlicht: Der Entwurf bekommt `published_at` und `number` 3, dazu einen
-   `moderation_entry` mit `requested`. „Sitzung 3“ ändert sich nicht, ihr `seminar_item` zeigt
+3. Sie veröffentlicht: Der Entwurf bekommt `published`, `published_at` und `number` 3, dazu
+   einen `moderation_entry` mit `requested`. „Sitzung 3“ ändert sich nicht, ihr `seminar_item` zeigt
    weiter auf Version 2.
 4. Wer „Sitzung 3“ bearbeitet, bekommt einen Seminarentwurf mit kopierten `seminar_item`. Das
    Backend erkennt, dass der Baustein eine neuere veröffentlichte Version hat, und zeigt den
@@ -364,41 +408,45 @@ classDiagram
 ### Ein Baustein und ein Seminar gehen vom Entwurf über die Prüfung zur Veröffentlichung
 
 1. Eine Lehrende legt einen Baustein an: `block` mit ihr als `owner_id`, ein Entwurf als
-   `block_version` mit einem `moderation_entry` `none`. Methode und Themen wählt sie aus den
+   `block_version` mit `draft` und einem `moderation_entry` `none`. Methode und Themen wählt sie aus den
    Listen; fehlt eine Methode oder ein Thema, gibt sie einen eigenen Namen ein.
-2. Sie veröffentlicht: `published_at`, `number` 1 und ein Eintrag `requested`. Gäste sehen den
-   Baustein noch nicht.
-3. Eine Moderierende prüft die Version mit ihren eigenen Namen für Methode und Themen und setzt `verified`
-   mit Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink. Mit `denied`
+2. Sie veröffentlicht: `published`, `published_at`, `number` 1 und ein Eintrag `requested`.
+   Gäste sehen den Baustein noch nicht.
+3. Eine Moderierende prüft die Version mit ihren eigenen Namen für Methode und Themen und setzt
+   `verified` mit Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink. Mit `denied`
    bliebe er unsichtbar; die Lehrende legt dann eine neue Version an.
 4. Für ein Seminar gilt dasselbe mit `seminar` und `seminar_version`. Zusätzlich setzt die
    Moderierende `verified` erst, wenn jede enthaltene Bausteinversion geprüft ist.
 5. Ist die Lehrende freigeschaltet, folgt in Schritt 2 auf `requested` sofort `verified`, von
-   ihr selbst gesetzt; Schritt 3 entfällt.
+   ihr selbst gesetzt; Schritt 3 entfällt. Beim Seminar gilt das nur, wenn jede enthaltene
+   Bausteinversion schon geprüft ist.
 
 ### Ein Duplikat entsteht
 
 1. Eine Lehrende plant ein Seminar und will am Baustein „Fallanalyse“ einer anderen Person mehr
    ändern als die Dauer.
 2. Sie dupliziert dessen Version 3: Es entsteht ein `block` mit ihr als `owner_id` und
-   `forked_from_id` auf Version 3, dazu ein Entwurf mit ihrem Inhalt, ihren Materialien und Themen. Das
-   Original bleibt unverändert.
+   `forked_from_id` auf Version 3, dazu ein Entwurf mit ihrem Inhalt, ihren Materialien und
+   Themen. Das Original bleibt unverändert.
 3. Sie ändert den Entwurf und setzt ihn in ihren Seminarentwurf (`seminar_item`).
-4. Veröffentlicht sie das Seminar, wird das Duplikat mit ihm veröffentlicht (`published_at`,
-   `number` 1, `requested`) und mit ihm geprüft: Die Moderierende setzt für die Seminarversion
-   und das Duplikat je einen Eintrag.
+4. Veröffentlicht sie das Seminar, wird das Duplikat mit ihm veröffentlicht (`published`,
+   `published_at`, `number` 1, `requested`) und mit ihm geprüft: Die Moderierende setzt für die
+   Seminarversion und das Duplikat je einen Eintrag.
 
 ### Ein Änderungsvorschlag wird angenommen
 
 1. Ein Lehrender schlägt eine Änderung am Baustein einer anderen Person vor: Es entsteht eine
    `block_version` mit ihm als `author_id`, `based_on_id` auf der neuesten veröffentlichten
-   Version, ohne `published_at`, dazu ein `change_proposal` mit `open` und einer Begründung.
+   Version, mit `proposal`, dazu ein `change_proposal` mit `open` und seiner Begründung
+   (`reason`).
 2. Eigentümer:in und Mitarbeitende sehen den Vorschlag. Ist inzwischen eine neuere Version
    veröffentlicht, zeigt `based_on_id`, dass er auf einem älteren Stand beruht.
 3. Die Eigentümerin nimmt an: `change_proposal` bekommt `accepted`, `decided_by_id` und
-   `decided_at`. Die vorgeschlagene Version wird veröffentlicht, mit der nächsten `number` und
-   einem Prüfantrag. Ist die Eigentümerin freigeschaltet, gilt sie gleich als geprüft.
-4. Ein abgelehnter Vorschlag bekommt `rejected` und bleibt unveröffentlicht.
+   `decided_at`. Die vorgeschlagene Version wird veröffentlicht (`published`), mit der nächsten
+   `number` und einem Prüfantrag. Ist die Eigentümerin freigeschaltet, gilt sie gleich als geprüft.
+4. Lehnt sie stattdessen ab, bekommt der Vorschlag `rejected`, `decided_by_id`, `decided_at` und
+   ihre Begründung (`decision_comment`). Die Version bleibt unveröffentlicht (`proposal`). Der
+   Lehrende sieht die Ablehnung mit Begründung.
 
 ### Ein Konto wird gelöscht
 
@@ -407,15 +455,15 @@ alles andere wird gelöscht, auch Name und E-Mail-Adresse. In dieser Reihenfolge
 Transaktion:
 
 1. **Anmeldung:** `session` und `account` der Person, ihre `verification`-Einträge.
-2. **Unveröffentlichtes:** ihre Entwürfe und Vorschläge, die nicht angenommen wurden
-   (`block_version` und `seminar_version` ohne `published_at` mit ihr als `author_id`), samt
-   Materialien, Themen, Seminarbausteinen, Prüfeinträgen und `change_proposal`.
-   Bausteine und Seminare, die ihr gehören und nie veröffentlicht wurden, mit allem, was daran
-   hängt. Dateien, auf die danach kein Material mehr verweist, werden aus dem Dateisystem
-   gelöscht.
+2. **Unveröffentlichtes:** ihre Vorschläge, die nicht angenommen wurden (`proposal` mit ihr als
+   `author_id`), und die Entwürfe ihrer eigenen Bausteine und Seminare, samt Materialien,
+   Themen, Seminarbausteinen, Prüfeinträgen und `change_proposal`. Bausteine und Seminare, die
+   ihr gehören und nie veröffentlicht wurden, mit allem, was daran hängt. Dateien, auf die
+   danach kein Material mehr verweist, werden vom Server gelöscht.
 3. **Mitarbeit:** ihre Zeilen in `block_collaborator` und `seminar_collaborator`.
 4. **Umhängen auf das gelöschte Konto:** `owner_id` ihrer veröffentlichten Bausteine und
-   Seminare, `author_id` ihrer veröffentlichten Versionen, darunter angenommene Vorschläge,
+   Seminare, `author_id` ihrer veröffentlichten Versionen, darunter angenommene Vorschläge, und
+   ihrer Entwürfe in fremden Bausteinen und Seminaren, die sie als Mitarbeitende angelegt hat,
    `set_by_id` ihrer Prüfeinträge, `decided_by_id` ihrer Entscheidungen über Vorschläge,
    `invited_by_id` ihrer Einladungen.
 5. **Konto:** ihre Zeile in `user`.
@@ -435,9 +483,9 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | G1.6 | Lehrende entscheiden, ob sie eine neue Bausteinversion übernehmen | `seminar_item.block_version_id` im Seminarentwurf neu setzen ([Ablauf](#eine-neue-bausteinversion-entsteht-und-wird-in-ein-seminar-übernommen)) |
 | G1.7 | Verwendete Version und seminarbezogene Anpassungen erkennbar | `block_version.number`, `seminar_version.number`; `seminar_item.duration_minutes` |
 | G1.8 | Lizenz am Inhalt, Lizenz noch offen | `block_version.license`, `seminar_version.license` |
-| G2.1 | Berechtigte Lehrende veröffentlichen eigene Inhalte selbst | `published_at`; `moderation_entry` `requested`, bei `user.trusted_author` gleich `verified` |
-| G2.2 | Gäste sehen veröffentlichte Inhalte ohne Anmeldung | `published_at` und neuester `moderation_entry` `verified` |
-| G2.3 | Lehrende erkennen, ob ein Inhalt Entwurf oder veröffentlicht ist | `published_at` leer oder gesetzt; neuester `moderation_entry` |
+| G2.1 | Berechtigte Lehrende veröffentlichen eigene Inhalte selbst | `state` `published`; `moderation_entry` `requested`, bei `user.trusted_author` gleich `verified` |
+| G2.2 | Gäste sehen veröffentlichte Inhalte ohne Anmeldung | `state` `published` und neuester `moderation_entry` `verified` |
+| G2.3 | Lehrende erkennen, ob ein Inhalt Entwurf oder veröffentlicht ist | `state` der Version; neuester `moderation_entry` |
 | G2.4 | Eindeutige Rückmeldung nach Veröffentlichen oder Speichern | `updated_at`, `published_at` der Version; die Rückmeldung selbst zeigt die Oberfläche |
 | G2.5 | Lehrende veröffentlichen eine aktualisierte Version selbst | neuer Entwurf als eigene Version, beim Veröffentlichen die nächste `number`; bis zur Prüfung sehen Gäste die zuvor geprüfte |
 | G3.2 | Materialien zu einem Baustein hinzufügen | `material` mit `stored_file_id` im Entwurf |
@@ -448,7 +496,7 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | G3.7 | Gesamtdauer und Überschreitung der geplanten Dauer sichtbar | Summe der Dauer der `seminar_item`; `seminar_version.planned_duration_minutes` |
 | G3.8 | Hinzugefügte Bausteine erkennbar und entfernbar | `seminar_item` des Seminarentwurfs; entfernen löscht ihn aus dem Entwurf |
 | G3.9 | Pflichtfelder und Hinweise auf fehlende oder ungültige Eingaben verständlich | Pflichtfelder der Versionen; erlaubte `stored_file.media_type` und `size_bytes` |
-| G3.10 | Entwürfe zwischenspeichern und später weiterbearbeiten | Version ohne `published_at` |
+| G3.10 | Entwürfe zwischenspeichern und später weiterbearbeiten | Version mit `draft`; `updated_at` gegen gleichzeitiges Überschreiben |
 | G4.1 | Veröffentlichte Bausteine ohne Anmeldung suchen | `title`, `description`, `learning_objective`, Namen der Methode und Themen samt eigenen der neuesten geprüften Versionen; `archived_at` leer |
 | G4.2 | Nach Methode filtern | `block_version.method_id`; „Andere“ für gesetztes `custom_method` |
 | G4.3 | Nach Dauer filtern | `block_version.duration_minutes` |
@@ -459,19 +507,19 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 
 | Entscheidung (#15, #16) | Stelle im Modell |
 |---|---|
-| Seminare werden wie Bausteine versioniert | `seminar_version` mit `published_at` und `number` |
+| Seminare werden wie Bausteine versioniert | `seminar_version` mit `state`, `published_at` und `number` |
 | Je Baustein im Seminar nur die Dauer anpassbar; mehr nur per Duplikat | `seminar_item.duration_minutes`; `block.forked_from_id` |
 | Beim Übernehmen einer neuen Version wird nach der Dauer gefragt | `seminar_item.duration_minutes` bleibt oder wird geleert |
 | Alle Lehrenden schlagen vor, Eigentümer:innen laden ein, beide nehmen an | `change_proposal`; `block_collaborator`, `seminar_collaborator` |
 | Prüfverlauf mit Status, Kommentar und Person, der neueste gilt | `moderation_entry` |
 | Prüfung je Version | `moderation_entry` verweist auf `block_version` oder `seminar_version` |
-| Veröffentlichen stellt einen Prüfantrag, Gäste sehen nur Geprüftes | `published_at`; `moderation_entry` `requested`, `verified` |
+| Veröffentlichen stellt einen Prüfantrag, Gäste sehen nur Geprüftes | `state` `published`; `moderation_entry` `requested`, `verified` |
 | Moderierende schalten Lehrende frei | `user.trusted_author` |
 | Veröffentlichte Seminare enthalten nur veröffentlichte Bausteine; Duplikate darin werden mit veröffentlicht und geprüft | `seminar_item` auf veröffentlichte `block_version`; [Duplikat](#ein-duplikat-entsteht) |
 | Material mit Datei oder ohne | `material.stored_file_id` optional |
 | Methoden und Themen legt an, wer einen Baustein erstellt; Admins führen zusammen und gruppieren; Moderierende prüfen sie mit dem Inhalt | ersetzt durch Listen und eigene Namen (#16, unten) |
 | Direktlinks auf die neueste veröffentlichte Version; das Backend liefert jede Version | `block.id`, `seminar.id`; `block_version.id`, `seminar_version.id` |
-| Nichts wird gelöscht | `archived_at` |
+| Nichts wird gelöscht | `archived_at`; Listeneinträge mit `deleted_at` wiederherstellbar |
 | Eigene Anmeldung, freie Registrierung; Moderierende ernennt ein Admin | Better-Auth-Tabellen; `user.role` |
 | Better Auth als Identitätsframework | `user` mit «Better Auth»; die übrigen Tabellen unter [Konten und Rollen](#konten-und-rollen) |
 | Ratelimits, wo und wie entscheidet die erste Aufgabe | `rate_limit` von Better Auth, nur wenn sie in der Datenbank liegen |
@@ -483,7 +531,7 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Prüfeinträge und angenommene Vorschläge Gelöschter bleiben | `moderation_entry.set_by_id`, `author_id` auf das gelöschte Konto |
 | Erweiterungen E1 bis E4 nicht im Modell | keine Tabelle dafür |
 | Jede Version trägt ihre Sprache, keine Übersetzungen | `language` in jeder Version |
-| IDs: UUID (#16) | `uuid id` in jeder Tabelle |
+| IDs: UUID (#16) | `uuid id` in jeder Tabelle, auch in `block_collaborator` und `seminar_collaborator` |
 | Schreibweise: snake_case, Better Auth umbenannt (#16) | alle Namen |
 | Diagramm als UML-Klassendiagramm, nur was die Plattform selbst speichert (#16) | [Diagramm](#diagramm) |
 | Vorschlag annehmen veröffentlicht ihn (#16) | [Ablauf](#ein-änderungsvorschlag-wird-angenommen) |
@@ -495,3 +543,19 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Ein gemeinsames gelöschtes Konto (#16) | `user.deleted_account` |
 | Voraussetzungen als Freitext (#16) | `block_version.prerequisites` |
 | Archiviertes nur aus Katalog und Suche (#16) | `archived_at` |
+| Ein Thema je Bausteinversion nur einmal (#16) | Notiz an `block_version_topic` |
+| Höchstens ein Entwurf je Baustein und Seminar (#16) | `state` `draft`, höchstens einmal je `block_id` und `seminar_id` |
+| Versionsnummer beim Veröffentlichen (#16) | `number` genau bei `published`, je Baustein und Seminar eindeutig |
+| Seminare werden nicht dupliziert (#16) | `forked_from_id` nur an `block` |
+| Methoden und Themen ohne eigenen Prüfverlauf (#16) | `moderation_entry` nur an Versionen |
+| Angemeldete sehen alle veröffentlichten Versionen, Gäste nur geprüfte (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
+| Zustand je Version: Entwurf, Vorschlag, veröffentlicht (#16) | `state` mit `VersionState` |
+| Admins löschen Listeneinträge wiederherstellbar (#16) | `method.deleted_at`, `topic.deleted_at` |
+| Freigeschaltete Lehrende: Seminar nur sofort geprüft, wenn alle Bausteinversionen geprüft sind (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
+| Speicherung und Auslieferung der Dateien entscheidet die Aufgabe, die das Hochladen baut (#16) | [Materialien und Dateien](#materialien-und-dateien) |
+| Kontolöschung: Entwürfe in fremden Inhalten bleiben (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
+| Gleichzeitiges Speichern überschreibt nicht (#16) | `updated_at` der Version |
+| Transparenz auf allen Ebenen, Autonomie der Lehrenden (#16) | [Konventionen](#konventionen) |
+| Vorschläge werden begründet (#16) | `change_proposal.reason` Pflicht |
+| Ablehnen eines Vorschlags mit Pflichtbegründung, Annehmen mit freiwilligem Kommentar; Beteiligte sehen die Entscheidung (#16) | `change_proposal.decided_by_id`, `decided_at`, `decision_comment` |
+| Ablehnen in der Prüfung mit Pflichtkommentar; Autor:in, Eigentümer:in und Mitarbeitende sehen den ganzen Prüfverlauf (#16) | `moderation_entry.comment`; [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
