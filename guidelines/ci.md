@@ -21,9 +21,8 @@ Im Regelfall dazu (Ruleset `main-freigabe`):
   Backend-Team.
 - Alles außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. GitHub verlangt nur
   eine Freigabe, die zweite ist Absprache.
-- Die Freigabe gilt für den letzten Commit. Kommt nach ihr ein Commit dazu, fordert die Autor:in
-  das Review erneut an ([Peer-Review](workflow.md#11-peer-review)). GitHub erzwingt das nicht:
-  Eine Freigabe bleibt nach einem Push stehen.
+- Die Freigabe gilt für den letzten Commit. Ein neuer Commit verwirft sie, und die Autor:in
+  fordert das Review erneut an ([Peer-Review](workflow.md#11-peer-review)).
 
 ## Ausnahme: ohne Freigabe mergen
 
