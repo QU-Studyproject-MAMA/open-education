@@ -458,9 +458,10 @@ classDiagram
 
 ### Ein Konto wird gelöscht
 
-Verlangt jemand die Löschung des eigenen Kontos, bleiben nur die veröffentlichten Inhalte samt
-ihren Entwürfen; alles andere wird gelöscht, auch Name und E-Mail-Adresse. In dieser
-Reihenfolge, in einer Transaktion:
+Verlangt jemand die Löschung des eigenen Kontos, werden endgültig gelöscht: ihre Anmeldung samt
+Name und E-Mail-Adresse, ihre nie veröffentlichten Bausteine und Seminare, außer Bausteinen in
+einem bleibenden Seminarentwurf, und ihre Vorschläge, die nicht angenommen wurden. Alles andere
+bleibt und verweist auf das gelöschte Konto. In dieser Reihenfolge, in einer Transaktion:
 
 1. **Anmeldung:** `session` und `account` der Person, ihre `verification`-Einträge.
 2. **Unveröffentlichtes:** ihre Vorschläge, die nicht angenommen wurden (`proposal` mit ihr als
