@@ -20,41 +20,41 @@ Der Eintrag in `guidelines/toolchain.md` folgt mit der ersten M2-Aufgabe, die
 Alle Farben sind für klaren Textkontrast auf hellen Flächen ausgelegt (WCAG AA
 ≥ 4,5:1 für Fließtext und Labels).
 
-| Token | Bezeichnung (Figma) | Wert | Verwendung |
+| Token | Bezeichnung | Wert | Verwendung |
 | --- | --- | --- | --- |
-| `color-primary` | Primär | `#1E40AF` | Primäraktionen (Buttons), aktive Links, Fokus-Ring, Marken-Icon |
-| `color-primary-hover` | Primär · Hover | `#1E3A8A` | Hover-Zustand für Primär-Buttons und primäre Links |
-| `color-primary-light` | Primär · Hell | `#EEF3FE` | Aktiver Navigationspunkt, Icon-Hintergrund auf Karten, Sekundär-Hover |
-| `color-secondary` | Sekundär | `#0F766E` | Sekundäre Akzente, Textfarbe in Themen-Tags |
-| `color-secondary-light` | Sekundär · Hell | `#E5F4F1` | Hintergrund für Themen-Tags (z. B. „Medienkompetenz“) |
-| `color-text` | Text | `#1E293B` | Haupttext, Überschriften, Formularlabels, Eingabewerte |
-| `color-text-secondary` | Sekundärtext | `#475569` | Untertitel, Beschreibungen, Metadaten, Platzhalter, Entwurfs-Badge-Text |
-| `color-bg` | Seitenhintergrund | `#F8FAFC` | Hintergrund der Seite außerhalb von Karten und Containern |
-| `color-surface` | Karte | `#FFFFFF` | Karten, Eingabefelder, Kopf- und Fußzeile, Abschnitts-Container |
-| `color-border` | Rahmen | `#E2E8F0` | Rahmen von Karten, Eingabefeldern, Sekundär-Buttons und Trennlinien |
-| `color-border-strong` | Rahmen · Aktiv | `#94A3B8` | Hover-Rahmen bei Eingabefeldern und Sekundär-Buttons |
-| `color-status-draft-bg` | Entwurf | `#F1F5F9` | Hintergrund für Status-Badges „Entwurf“ und „Entwurf vorhanden“ |
-| `color-status-review-bg` | Prüfung · Hintergrund | `#FEF3C7` | Hintergrund für Status-Badge „Zur Prüfung“ und Hinweis-Banner |
-| `color-status-review-text` | Prüfung · Text | `#92400E` | Textfarbe für Status-Badge „Zur Prüfung“ und Warnhinweise |
-| `color-status-published-bg` | Veröffentlicht · Hintergrund | `#DCFCE7` | Hintergrund für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
-| `color-status-published-text` | Veröffentlicht · Text | `#166534` | Textfarbe für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
-| `color-status-denied-bg` | Abgelehnt · Hintergrund | `#FEE2E2` | Hintergrund für Status-Badge „Abgelehnt“ und Fehler-Banner |
-| `color-status-denied-text` | Abgelehnt · Text | `#991B1B` | Textfarbe für Status-Badge „Abgelehnt“, Destructive-Button, Fehlerrahmen und Feld-Fehlermeldungen |
-| `color-status-denied-hover` | Abgelehnt · Hover | `#7F1D1D` | Hover-Zustand für Destructive-Buttons |
-| `color-on-dark` | Text auf dunklem Grund | `#FFFFFF` | Textfarbe auf `color-primary` und `color-status-denied-text` |
+| `color-primary` | Primär (Figma) | `#1E40AF` | Primäraktionen (Buttons), aktive Links, Fußzeilen-Links, Fokus-Ring, Marken-Icon |
+| `color-primary-hover` | Primär · Hover *(Ergänzung)* | `#1E3A8A` | Hover- und Lade-Zustand für Primär-Buttons und primäre Links |
+| `color-primary-light` | Primär · Hell (Figma) | `#EEF3FE` | Aktiver Navigationspunkt, Icon-Hintergrund auf Karten, Sekundär-Hover |
+| `color-secondary` | Sekundär (Figma) | `#0F766E` | Sekundäre Akzente, Textfarbe in Themen-Tags |
+| `color-secondary-light` | Sekundär · Hell (Figma) | `#E5F4F1` | Hintergrund für Themen-Tags (z. B. „Medienkompetenz“) |
+| `color-text` | Text (Figma) | `#1E293B` | Haupttext, Überschriften, Formularlabels, Eingabewerte |
+| `color-text-secondary` | Sekundärtext (Figma) | `#475569` | Untertitel, Beschreibungen, Metadaten, Platzhalter, Entwurfs-Badge-Text |
+| `color-bg` | Seitenhintergrund (Figma) | `#F8FAFC` | Hintergrund der Seite außerhalb von Karten und Containern |
+| `color-surface` | Karte (Figma) | `#FFFFFF` | Karten, Eingabefelder, Kopf- und Fußzeile, Abschnitts-Container |
+| `color-border` | Rahmen (Figma) | `#E2E8F0` | Rahmen von Karten, Containern, Eingabefeldern, Sekundär-Buttons und Trennlinien |
+| `color-border-strong` | Rahmen · Aktiv *(Ergänzung)* | `#64748B` | Hover-Rahmen bei Eingabefeldern und Sekundär-Buttons (Kontrast ≥ 3:1 auf `color-surface` nach WCAG 2.1 AA 1.4.11) |
+| `color-status-draft-bg` | Entwurf (Figma) | `#F1F5F9` | Hintergrund für Status-Badges „Entwurf“ und „Entwurf vorhanden“ |
+| `color-status-review-bg` | Prüfung · Hintergrund (Figma) | `#FEF3C7` | Hintergrund für Status-Badge „Zur Prüfung“ und Hinweis-Banner |
+| `color-status-review-text` | Prüfung · Text (Figma) | `#92400E` | Textfarbe für Status-Badge „Zur Prüfung“ und Warnhinweise |
+| `color-status-published-bg` | Veröffentlicht · Hintergrund (Figma) | `#DCFCE7` | Hintergrund für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
+| `color-status-published-text` | Veröffentlicht · Text (Figma) | `#166534` | Textfarbe für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
+| `color-status-denied-bg` | Abgelehnt · Hintergrund (Figma) | `#FEE2E2` | Hintergrund für Status-Badge „Abgelehnt“ und Fehler-Banner |
+| `color-status-denied-text` | Abgelehnt · Text (Figma) | `#991B1B` | Textfarbe für Status-Badge „Abgelehnt“, Destructive-Button, Fehlerrahmen und Feld-Fehlermeldungen |
+| `color-status-denied-hover` | Abgelehnt · Hover *(Ergänzung)* | `#7F1D1D` | Hover- und Lade-Zustand für Destructive-Buttons |
+| `color-on-dark` | Text auf dunklem Grund *(Ergänzung)* | `#FFFFFF` | Textfarbe auf `color-primary`, `color-primary-hover`, `color-status-denied-text` und `color-status-denied-hover` |
 
 ### 1.2 Typografie
 
 - **Schriftfamilie (`font-family-base`):** `Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
 
-| Token | Bezeichnung (Figma) | Größe | Schnitt | Zeilenhöhe | Verwendung |
+| Token | Bezeichnung | Größe | Schnitt | Zeilenhöhe | Verwendung |
 | --- | --- | --- | --- | --- | --- |
-| `type-h1` | H1 | `28px` | `700` (Bold) | `1.25` (`35px`) | Seitentitel (einmal pro Seite) |
-| `type-h2` | H2 | `20px` | `600` (SemiBold) | `1.35` (`27px`) | Abschnittstitel in Containern und Detailansichten |
-| `type-h3` | Kartentitel / H3 | `16px` | `600` (SemiBold) | `1.4` (`22px`) | Titel auf Baustein- und Seminar-Karten, Unterabschnitte |
-| `type-body` | Body | `15px` | `400` (Regular) | `1.55` (`23px`) | Fließtext, Beschreibungen, Formulareingaben, Einleitungen |
-| `type-label` | Button & Badge | `13px` | `500` (Medium) | `1.3` (`17px`) | Buttons, Badges, Tags, Formularlabels, Navigationslinks |
-| `type-meta` | Metadaten / Hinweis | `13px` | `400` (Regular) | `1.45` (`19px`) | Karten-Metadaten (Dauer, Methode), Feldfehler, Fußzeilen-Hinweise |
+| `type-h1` | H1 (Figma) | `28px` | `700` (Bold) | `1.25` (`35px`) | Seitentitel (einmal pro Seite) |
+| `type-h2` | H2 (Figma) | `20px` | `600` (SemiBold) | `1.35` (`27px`) | Abschnittstitel in Containern und Detailansichten |
+| `type-h3` | Kartentitel / H3 *(aus Karten)* | `16px` | `600` (SemiBold) | `1.4` (`22px`) | Titel auf Baustein- und Seminar-Karten, Unterabschnitte |
+| `type-body` | Body (Figma) | `15px` | `400` (Regular) | `1.55` (`23px`) | Fließtext, Beschreibungen, Formulareingaben, Einleitungen |
+| `type-label` | Button & Badge (Figma) | `13px` | `500` (Medium) | `1.3` (`17px`) | Buttons, Badges, Tags, Formularlabels, Navigationslinks |
+| `type-meta` | Metadaten / Hinweis *(aus Karten & Fußzeile)* | `13px` | `400` (Regular) | `1.45` (`19px`) | Karten-Metadaten (Dauer, Methode), Feldfehler, Fußzeilen-Hinweise |
 
 ### 1.3 Abstände, Radien, Rahmen & Layout
 
@@ -78,6 +78,8 @@ Alle Abstände basieren auf einem **4-px-Raster**.
 | Fokus | `focus-ring` | `2px solid #1E40AF`, `outline-offset: 2px` | Tastaturfokus (`:focus-visible`) auf allen interaktiven Elementen |
 | Layout | `layout-max-width` | `1200px` | Maximale Inhaltsbreite auf Desktop, zentriert mit `space-6` Seitenrand |
 | Layout | `header-height` | `64px` | Höhe der oberen Hauptnavigation |
+| Größe | `control-height-md` | `40px` | Standard-Mindesthöhe für Buttons und einzeilige Eingabefelder |
+| Größe | `control-height-sm` | `32px` | Kompakte Mindesthöhe für Listen- und Karten-Buttons |
 
 ---
 
@@ -92,12 +94,16 @@ sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
   - *Kopfzeile (Gast):* Marken-Icon + Titel „open-education“, Navigationslinks (`Startseite`, `Bausteinkatalog`, `Seminarkatalog`), Sekundär-Button `Anmelden / Registrieren`.
   - *Kopfzeile (Angemeldet):* zusätzlich Zugänge zum persönlichen Bereich (`Meine Bausteine`, `Meine Seminare`) sowie Konto-Menü / `Abmelden`.
   - *Fußzeile:* Plattform-Kennung links (`open-education · MAMA`), Informations- und Rechtslinks rechts (`Über MAMA`, `Hilfe / Anleitung`, `Impressum`, `Datenschutz`).
-- **Zustände (Navigationslinks):**
+- **Zustände (Kopfzeilen-Links):**
   - *Standard:* Text `color-text-secondary`, Hintergrund transparent.
   - *Hover:* Text `color-text`, Hintergrund `color-status-draft-bg`.
-  - *Aktiv (`aria-current="page"`):* Text `color-primary`, Hintergrund `color-primary-light`, Radius `radius-sm`.
+  - *Aktiv (`aria-current="page"`):* Text `color-primary`, Schriftschnitt `600` (SemiBold, nicht allein über Farbe unterscheidbar), Hintergrund `color-primary-light`, Radius `radius-sm`.
   - *Fokus:* `focus-ring`.
-- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-status-draft-bg`, `type-label`, `type-meta`, `header-height`, `layout-max-width`, `space-2`, `space-4`, `space-6`, `radius-sm`, `border-width`, `focus-ring`.
+- **Zustände (Fußzeilen-Links):**
+  - *Standard:* Text `color-primary`, Hintergrund transparent (wie im Figma-Entwurf).
+  - *Hover:* Text `color-primary-hover`, Unterstreichung.
+  - *Fokus:* `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-hover`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-status-draft-bg`, `type-label`, `type-meta`, `header-height`, `layout-max-width`, `space-2`, `space-4`, `space-6`, `radius-sm`, `border-width`, `focus-ring`.
 
 ### 2.2 Button
 
@@ -112,9 +118,9 @@ sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
   - *Fokus:* `focus-ring`.
   - *Aktiv (gedrückt):* leichte Abdunklung wie Hover.
   - *Deaktiviert (`disabled`):* Deckkraft `0.5`, kein Pointer-Cursor, nicht auslösbar.
-  - *Laden (`aria-busy="true"`):* wie Deaktiviert, zusätzlich Lade-Indikator und Hinweis-Text (z. B. „Wird gespeichert …“).
-- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
-- **Maße:** Innenabstand `10px 16px` (kompakt in Listen/Karten: `6px 12px`), Mindesthöhe `38px`.
+  - *Laden (`aria-busy="true"`):* nicht erneut auslösbar, volle Deckkraft (`1.0`, damit der Hinweistext Kontrast ≥ 4,5:1 behält) mit Hover-Farbe der jeweiligen Variante (`color-primary-hover`, `color-status-draft-bg` bzw. `color-status-denied-hover`), Lade-Indikator und Hinweistext (z. B. „Wird gespeichert …“).
+- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-status-draft-bg`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-1`, `space-2`, `space-3`, `space-4`, `control-height-md`, `control-height-sm`, `radius-md`, `border-width`, `focus-ring`.
+- **Maße:** Innenabstand `space-2` vertikal / `space-4` horizontal (`8px 16px`), Mindesthöhe `control-height-md` (`40px`); kompakt in Listen/Karten: `space-1` vertikal / `space-3` horizontal (`4px 12px`), Mindesthöhe `control-height-sm` (`32px`).
 
 ### 2.3 Eingabefelder
 
@@ -152,7 +158,7 @@ Für Materialien an einem Baustein (`G1.1`, `G3.1`) sowie deren Anzeige in Detai
 
 ### 2.5 Status-Badges & Themen-Tags
 
-Kompakte Pill-Elemente (`radius-full`, Innenabstand `4px 10px`, `type-label`).
+Kompakte Pill-Elemente (`radius-full`, Innenabstand `space-1` vertikal / `space-3` horizontal, `type-label`).
 
 - **Varianten:**
   - *Status „Entwurf“ / „Entwurf vorhanden“:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`.
@@ -163,8 +169,8 @@ Kompakte Pill-Elemente (`radius-full`, Innenabstand `4px 10px`, `type-label`).
   - *Themen-Tag:* Hintergrund `color-secondary-light`, Text `color-secondary` (z. B. „Medienkompetenz“).
 - **Zustände:**
   - *Statisch (Anzeige):* nicht interaktiv, eindeutig über Text und Farbe lesbar (nicht allein über Farbe).
-  - *Entfernbar (aktiver Filter oder ausgewähltes Thema):* trägt zusätzlich ein Schließen-Icon (`×`) mit `focus-ring` und Hover-Hintergrund.
-- **Verwendete Tokens:** `color-status-draft-bg`, `color-text-secondary`, `color-status-review-bg`, `color-status-review-text`, `color-status-published-bg`, `color-status-published-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-secondary-light`, `color-secondary`, `type-label`, `space-1`, `space-2`, `radius-full`, `focus-ring`.
+  - *Entfernbar (aktiver Filter oder ausgewähltes Thema):* trägt zusätzlich ein Schließen-Icon (`×`) mit `focus-ring`; im Hover-Zustand erhält die Pill einen Rahmen `border-width` `color-border-strong` (Status-Badges) bzw. `border-width` `color-secondary` (Themen-Tag).
+- **Verwendete Tokens:** `color-status-draft-bg`, `color-text-secondary`, `color-status-review-bg`, `color-status-review-text`, `color-status-published-bg`, `color-status-published-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-secondary-light`, `color-secondary`, `color-border-strong`, `border-width`, `type-label`, `space-1`, `space-2`, `space-3`, `radius-full`, `focus-ring`.
 
 ### 2.6 Karte (Baustein- & Seminar-Karte)
 
