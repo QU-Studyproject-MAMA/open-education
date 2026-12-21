@@ -106,7 +106,7 @@ Check:
 Read `lenses.md` from `main` and apply every lens whose trigger matches the diff. Always check:
 
 - **Dependencies:** each new one is listed in `toolchain.md` on `main`, or this change adds its
-  row for a decision recorded in the task.
+  row for a decision recorded in the task. On a stacked branch, a row its base adds counts too.
 - **Public repository:** no personal data, study data or credentials in the diff, test data,
   pull request text or commit messages. Agent texts start with the label line.
 - **Comments** the diff adds or touches say why, not what, and are still true.

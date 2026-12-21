@@ -116,8 +116,9 @@ needed, its ADR. Commit in small steps; every commit you make carries
 
 ## 10. Self-review
 
-Commit everything, then run `review` in role author, in fresh context: sub-agents or new
-sessions that have not seen this implementation. Never review in this context. It reviews the
+Commit everything. A stacked task whose base has merged meanwhile first leaves its stack
+(*Afterwards*, *Stacked task*). Then run `review` in role author, in fresh context: sub-agents or
+new sessions that have not seen this implementation. Never review in this context. It reviews the
 local branch and returns a report for the author; then follow its section *Role author*, which
 runs here, with the author:
 
@@ -147,18 +148,19 @@ CHANGES_REQUESTED, and no `isResolved: false` in
 `gh api graphql -f query='{repository(owner:"QU-Studyproject-MAMA",name:"open-education"){pullRequest(number:<n>){reviewThreads(first:100){nodes{isResolved}}}}}'`.
 
 **Stacked task:** its pull request is merged only after its base. Merge changes to the base into
-the branch, never rebase. When the base merges, GitHub retargets the pull request to `main`
-(`gh pr view <n> --json baseRefName`). Then run
-`git config --unset branch.<n>-kurzname.gh-merge-base`, merge `origin/main` into the branch, and
-continue as above. GitHub reads `Closes #<n>` only in pull requests that target `main`: if the
-task is still open after the merge, close it with `gh issue close <n>`.
+the branch, never rebase. Once the base has merged (`gh pr view <base> --json state`), leave the
+stack: `git config --unset branch.<n>-kurzname.gh-merge-base`, merge `origin/main` into the
+branch, and run `review` as for any merge of `main`. GitHub has then retargeted an open pull
+request to `main`; one not yet opened, `review` opens against `main`. GitHub reads `Closes #<n>`
+only in pull requests that target `main`: if the task is still open after the merge, close it
+with `gh issue close <n>`.
 
 After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,
 also when the author merged on GitHub and asks you afterwards:
 
 - If it was the last open task of its increment, set the increment to *Review*.
-- Set each issue this task blocked to *Bereit*, once none of its blockers is open, unless it has
-  already started, stacked on this task.
+- Set each issue this task blocked to *Bereit* once it can start (`guidelines/tickets.md`): none
+  of its blockers is open, or only one, whose pull request is open. Not if it has already started.
 
 ## When the session gets long
 
