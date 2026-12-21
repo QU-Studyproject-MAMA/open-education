@@ -132,8 +132,9 @@ request, then merge with `gh pr merge <n> --squash --admin --delete-branch`: `--
 `main-freigabe`, and is used only in this case. When only merges of `main` came after the last
 approval (`review`, *Role author*, step 3), the reason is
 `Ohne Freigabe: main eingearbeitet nach Freigabe an <short SHA>`. `--admin` also passes the
-`selbstreview` check and the resolved threads, so first check both: `selbstreview` in
-`gh pr view <n> --json statusCheckRollup`, and no `isResolved: false` in
+`selbstreview` check, open change requests and the resolved threads, so first check all three:
+`selbstreview` in `gh pr view <n> --json statusCheckRollup,reviewDecision`, `reviewDecision` not
+CHANGES_REQUESTED, and no `isResolved: false` in
 `gh api graphql -f query='{repository(owner:"QU-Studyproject-MAMA",name:"open-education"){pullRequest(number:<n>){reviewThreads(first:100){nodes{isResolved}}}}}'`.
 
 After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,

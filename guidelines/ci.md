@@ -30,14 +30,15 @@ Im Regelfall dazu (Ruleset `main-freigabe`):
 
 In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beider Teams dürfen
 `main-freigabe` beim Merge eines PRs übergehen. Das entscheidet die Autor:in, nie ein Agent.
-Ein fester Fall: Hatte der PR eine Freigabe und kamen seither nur Merges von `main` dazu, auch mit
-gelösten Konflikten, gibt die Autor:in selbst frei, statt das Review erneut anzufordern. Nach einem
-Rebase auf `main` gilt der feste Fall nicht.
+Ein fester Fall: Hatte der PR eine Freigabe über CODEOWNERS und kamen seither nur Merges von
+`main` dazu, auch mit gelösten Konflikten, gibt die Autor:in selbst frei, statt das Review erneut
+anzufordern. Nach einem Rebase auf `main` gilt der feste Fall nicht.
 
 - Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`, im festen Fall
   `Ohne Freigabe: main eingearbeitet nach Freigabe an <kurzer SHA>`.
 - Die Ausnahme erspart nur die Freigabe: Das Selbstreview läuft trotzdem, `selbstreview` ist am
-  letzten Commit grün, und alle Review-Threads sind gelöst. `--admin` übergeht beides mit.
+  letzten Commit grün, alle Review-Threads sind gelöst, und keine Änderungsanforderung ist offen.
+  `--admin` übergeht das mit.
 - `main` gilt weiter: Auch in der Ausnahme geht nichts ohne PR und ohne grünes `verify`.
 
 ## selbstreview
