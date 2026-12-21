@@ -76,7 +76,9 @@ Der Agent schlägt je Bereich eine Aufgabe vor, die verantwortliche Person best�
 - **Jede Aufgabe ist ein Auftrag an den Agenten:** Sie beschreibt Verhalten, nicht Vorgehen,
   hat prüfbare Akzeptanzkriterien, sagt, was nicht dazugehört, und nennt keine Dateipfade.
 - **Abhängigkeiten** als GitHub-Verknüpfung „blocked by“: Die Vertragsaufgabe blockiert Backend
-  und Frontend. Das Frontend beginnt nach dem Vertrags-Merge und arbeitet gegen Mockdaten.
+  und Frontend. Beide beginnen, sobald der PR der Vertragsaufgabe offen ist, gestapelt darauf
+  ([Branches, Commits und PRs](#branches-commits-und-prs)). Das Frontend arbeitet gegen
+  Mockdaten.
 - **Technikfragen,** die nach dem Klären offen sind, gehören zu der Aufgabe, die sie braucht: Sie
   nennt sie unter *Zu entscheiden*. Eine Aufgabe darf vor allem aus einer Entscheidung bestehen,
   etwa der Wahl einer Bibliothek zusammen mit ihrem ersten Einsatz.
@@ -212,7 +214,9 @@ Es gelten die Schritte oben, mit diesen Abweichungen:
   vorstellen, ohne Vertrag und ohne dass jeder Bereich beteiligt sein muss. Die
   Akzeptanzkriterien nennen, was die Konzepte zeigen.
 - **Aufteilen (3):** je Konzept eine Aufgabe, im Bereich, der es verantwortet. Keine
-  Vertragsaufgabe.
+  Vertragsaufgabe. Baut ein Konzept auf einem anderen auf, etwa die Seitenstruktur auf dem
+  Nutzerfluss, ist seine Aufgabe von der des anderen blockiert und wird auf sie gestapelt,
+  solange deren PR offen ist ([Branches, Commits und PRs](#branches-commits-und-prs)).
 - **Spec ändern bis Implementieren (5 bis 8)** entfallen. Die Autor:in erstellt das Konzept im
   Ordner `konzept/` des Bereichs der Aufgabe, also `frontend/konzept/` oder `backend/konzept/`.
 - **Format:** Text zuerst, in Markdown: Gliederungen als verschachtelte Liste, Abläufe und
@@ -233,6 +237,12 @@ Es gelten die Schritte oben, mit diesen Abweichungen:
 ## Branches, Commits und PRs
 
 - **Branch:** `<issue-nr>-kurzname`, abgezweigt von `main`.
+- **Gestapelt:** Ist eine Aufgabe von einer anderen blockiert, beginnt sie, sobald deren PR
+  offen ist: Ihr Branch zweigt von deren Branch ab, und ihr PR zielt auf diesen Branch. Er zeigt
+  so nur die eigene Änderung. Gemergt wird er erst nach der anderen Aufgabe: Mit deren Merge
+  stellt GitHub ihn auf `main` um, und sein Branch arbeitet `main` ein. Änderungen der anderen
+  Aufgabe und von `main` kommen per Merge dazu, nicht per Rebase
+  ([ci.md](ci.md#ausnahme-ohne-freigabe-mergen)).
 - **Commits** dürfen Agent und Person machen. Auf `main` landet ein Commit je PR (Squash).
   Commits eines Agenten tragen einen `Co-Authored-By`-Eintrag mit dem Modell.
 - **Git-Identität** im Repo: der GitHub-Name und die `noreply`-Adresse von GitHub, nicht der

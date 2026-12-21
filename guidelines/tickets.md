@@ -76,7 +76,7 @@ je Art etwas anderes.
 |---|---|---|
 | Backlog | nur das Ziel steht | angelegt, noch nicht dran |
 | Klären | wird entworfen und geklärt (Schritt 1, 2) | eine offene Frage hält sie auf (Schritt 4) |
-| Bereit | alles entschieden, Aufgaben angelegt (nach Schritt 3) | kann beginnen, nichts blockiert sie |
+| Bereit | alles entschieden, Aufgaben angelegt (nach Schritt 3) | kann beginnen: nichts blockiert sie, oder nur eine Aufgabe mit offenem PR ([gestapelt](workflow.md#branches-commits-und-prs)) |
 | In Arbeit | die erste Aufgabe hat begonnen | wird bearbeitet (ab Schritt 4) |
 | Review | alle Aufgaben gemergt, Abnahme steht aus | PR ist offen, nach dem Selbstreview |
 | Fertig | abgenommen, eigene Fehler behoben | gemergt |
@@ -85,9 +85,9 @@ je Art etwas anderes.
 - **Die Skills setzen den Status** mit `tools/project/set-field.sh`, sobald ihr Schritt ihn
   ändert: `increment` für Inkremente und für die Aufgaben und Fehler, die es anlegt, `implement`
   und `review` für Aufgaben und Fehler, `implement` bei der ersten Aufgabe und nach dem Merge der
-  letzten auch für das Inkrement, nach einem Merge auch für die Aufgaben, die nichts mehr
-  blockiert. *Fertig* setzt das Projekt beim Schließen des Issues. Von Hand setzt ihn nur, wer ohne
-  Skill arbeitet, etwa im GitHub-UI merged.
+  letzten auch für das Inkrement, `review` beim Öffnen eines PRs und `implement` nach einem Merge
+  auch für die Aufgaben, die damit beginnen können. *Fertig* setzt das Projekt beim Schließen des
+  Issues. Von Hand setzt ihn nur, wer ohne Skill arbeitet, etwa im GitHub-UI merged.
 - **Voraussetzung:** `gh` mit dem Scope `project` (`gh auth refresh -s project`).
 - **Fertig ist ein Inkrement,** wenn die Abnahme bestanden ist und die Fehler, die dabei als
   Sub-Issue angelegt wurden, behoben sind. Was das Team auf später verschiebt, ist kein Fehler

@@ -76,11 +76,12 @@ Continue with `clarify` in the same session.
    entries. Put each into the first task that needs it, as part of its Auftrag.
 4. Check each task's size: it fits one agent session and its PR can be reviewed in about an hour.
    If not, split it now.
-5. Set the dependencies: the contract task blocks the backend and frontend tasks.
+5. Set the dependencies: the contract task blocks the backend and frontend tasks. In a Konzept
+   increment, a concept's task blocks the task of each concept that builds on it.
 6. Show the whole proposal. After the person confirms, create each task with
    `gh issue create --type Aufgabe --parent <increment> --title "Aufgabe: …" …`, then the
    dependencies with
-   `gh issue edit <n> --add-blocked-by <contract task>`. Leave assignees empty: the author enters
+   `gh issue edit <n> --add-blocked-by <blocking task>`. Leave assignees empty: the author enters
    themself when they start. The proposal names each task's Ausführung (Agent or Mensch); the
    person decides it.
 7. Set the fields with `tools/project/set-field.sh` (`guidelines/tickets.md`): each task's Team
