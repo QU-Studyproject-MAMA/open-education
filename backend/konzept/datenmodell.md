@@ -337,7 +337,9 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
   und Themen; beim Tippen schlägt die Eingabe sie vor. Fehlt eine, geben sie einen neuen Namen
   ein. Gibt es den Namen schon, verweist die Version auf diesen Eintrag, sonst entsteht ein
   neuer. Holen oder Anlegen ist ein Schritt: Legen zwei Personen denselben Namen gleichzeitig an,
-  landen beide beim selben Eintrag, und keines der beiden Speichern scheitert daran.
+  landen beide beim selben Eintrag, und keines der beiden Speichern scheitert daran. Der geholte
+  Eintrag bleibt bis zum Ende der speichernden Transaktion gesperrt, damit ihn niemand
+  zwischendurch löscht.
 - **Gleiche Namen:** Namen werden ohne Leerzeichen am Rand gespeichert. Zwei Namen, die sich nur
   in Groß- und Kleinschreibung unterscheiden, sind derselbe Eintrag; es bleibt die Schreibweise,
   mit der er entstand.
@@ -350,11 +352,14 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
   Version.
 - **Ungenutzte Einträge:** Verwendet keine Version einen Eintrag mehr, etwa weil ein Entwurf einen
   anderen Namen bekam, wird er gelöscht, in derselben Transaktion, die den letzten Verweis
-  entfernt. Sie sperrt den Eintrag dabei, damit kein gleichzeitiges Speichern auf einen
-  gelöschten Eintrag verweist.
+  entfernt. Sie sperrt den Eintrag dabei. Hält eine speichernde Transaktion ihn gerade, wartet
+  die Löschung und findet danach deren Verweis; läuft die Löschung schon, wartet das Holen und
+  legt danach neu an. So verweist nichts auf einen gelöschten Eintrag, und kein Speichern
+  scheitert.
 - **Suche und Filter:** Die Suche findet Bausteine auch über die Namen ihrer Methode und Themen.
-  Die Filter bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen nur die geprüfter
-  Versionen.
+  Die Filter bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen nur die der
+  Versionen, die sie in Katalog und Suche sehen: der neuesten geprüften Versionen nicht
+  archivierter Bausteine.
 
 ### Prüfung und Sichtbarkeit
 
@@ -524,7 +529,7 @@ Wortlaut in #15, bis das Board ihn übernommen hat.
 | G3.9 | Pflichtfelder und Hinweise auf fehlende oder ungültige Eingaben verständlich | Pflichtfelder der Versionen; erlaubte `stored_file.media_type` und `size_bytes` |
 | G3.10 | Entwürfe zwischenspeichern und später weiterbearbeiten | Version mit `draft`; `updated_at` gegen gleichzeitiges Überschreiben |
 | G4.1 | Veröffentlichte Bausteine ohne Anmeldung suchen | `title`, `description`, `learning_objective`, Namen von Methode und Themen der neuesten geprüften Versionen; `archived_at` leer |
-| G4.2 | Nach Methode filtern | `block_version.method_id`; der Filter bietet Angemeldeten die auswählbaren Methoden, Gästen die geprüfter Versionen |
+| G4.2 | Nach Methode filtern | `block_version.method_id`; der Filter bietet Angemeldeten die auswählbaren Methoden, Gästen die der Versionen, die sie suchen können (G4.1) |
 | G4.3 | Nach Dauer filtern | `block_version.duration_minutes` |
 | G4.4 | Methoden- und Dauerfilter gleichzeitig | `method_id` und `duration_minutes` an derselben Version |
 | G4.5 | Veröffentlichte Inhalte über öffentliche Direktlinks weitergeben | `block.id`, `seminar.id`; neueste geprüfte veröffentlichte Version |
@@ -601,7 +606,7 @@ Wortlaut in #15, bis das Board ihn übernommen hat.
 | Methoden und Themen gleich behandelt, ohne Listen der Admins: auswählbar ist, was eine veröffentlichte, nicht abgelehnte Version verwendet; neue Namen geben Lehrende ein (#16) | `method`, `topic`; [Methoden und Themen](#methoden-und-themen) |
 | Methoden und Themen als Tabellen mit Namen, auf die Versionen verweisen (#16) | `block_version.method_id`, `block_version_topic.topic_id` |
 | Namen gleich bis auf Groß- und Kleinschreibung und Leerzeichen am Rand; die Eingabe schlägt vorhandene vor (#16) | `method.name`, `topic.name` eindeutig |
-| Filter ohne „Andere“: sie bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen die geprüfter Versionen (#16) | [Methoden und Themen](#methoden-und-themen) |
-| Holen oder Anlegen in einem Schritt; ungenutzte Einträge löscht die Transaktion, die den letzten Verweis entfernt (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Filter ohne „Andere“: sie bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen die der Versionen, die sie in Katalog und Suche sehen (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Holen oder Anlegen in einem Schritt, der geholte Eintrag gesperrt bis zum Ende der Transaktion; ungenutzte Einträge löscht die Transaktion, die den letzten Verweis entfernt (#16) | [Methoden und Themen](#methoden-und-themen) |
 | Gleiche Namen aus fremden Entwürfen landen beim selben Eintrag; angeboten wird ein Eintrag erst, wenn er auswählbar ist (#16) | [Methoden und Themen](#methoden-und-themen) |
 | Methoden und Themen, die keine Version mehr verwendet, werden gelöscht (#16) | Notiz an `method`, `topic`; [Konto löschen](#ein-konto-wird-gelöscht) |
