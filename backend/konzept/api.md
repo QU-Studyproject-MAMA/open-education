@@ -126,7 +126,7 @@ Pfad (etwa `materials[2].title`) und der Grund.
 | `validation_failed` | 422 | Eine Angabe ist ungültig; `errors` nennt welche. |
 | `incomplete` | 422 | Beim Veröffentlichen fehlen Pflichtangaben; `errors` nennt welche. |
 | `unauthenticated` | 401 | Die Operation verlangt eine Anmeldung. |
-| `forbidden` | 403 | Die Person sieht den Inhalt, darf diese Operation aber nicht ausführen, oder die Anfrage kommt nicht von der eigenen Herkunft. |
+| `forbidden` | 403 | Die Person sieht den Inhalt, darf diese Operation aber nicht ausführen; ihrer Rolle steht die Operation nicht offen; oder die Anfrage kommt nicht von der eigenen Herkunft. |
 | `not_found` | 404 | Es gibt den Inhalt nicht, oder die Person darf ihn nicht sehen. |
 | `draft_exists` | 409 | Es gibt schon einen Entwurf; die Antwort nennt seine ID. |
 | `not_published` | 409 | Die Operation braucht eine veröffentlichte Version. |
@@ -418,7 +418,9 @@ Dauer je Seminar anpassen, eine neue Bausteinversion übernehmen (G1.6, G3.4 bis
 
 Veröffentlicht den Seminarentwurf und stellt den Prüfantrag. Entwürfe von Duplikaten darin werden
 mit veröffentlicht und beantragt; dafür muss die Person an jedem dieser Duplikate beteiligt sein,
-sonst `forbidden`. Bei freigeschalteten Lehrenden gilt die Seminarversion sofort als geprüft, wenn
+sonst `forbidden`. Ausgenommen sind Duplikate, die nach einer Kontolöschung dem gelöschten Konto
+gehören: Sie bleiben laut Datenmodell, damit im Seminarentwurf nichts verloren geht, und die
+Beteiligten des Seminars veröffentlichen sie mit. Bei freigeschalteten Lehrenden gilt die Seminarversion sofort als geprüft, wenn
 jede ihrer Bausteinversionen geprüft ist (G2.1, G2.5).
 
 - Aus: die veröffentlichte Seminarversion mit `number`, `published_at` und Prüfstatus.
@@ -868,6 +870,10 @@ Was beim Entwurf aufgefallen ist und in den anderen Konzepten nachgezogen werden
   braucht die Regel unter [Entwürfe](#entwürfe-speichern-und-veröffentlichen), welche Dateien ein
   Material verwenden darf. Weil gleiche Dateien nur einmal gespeichert werden, sind es je Datei
   mehrere Personen.
+- **Datenmodell (#16):** Ein nie veröffentlichtes Duplikat, das nach einer Kontolöschung in einem
+  Seminarentwurf bleibt, gehört dem gelöschten Konto, und niemand ist daran beteiligt. Das Konzept
+  lässt die Beteiligten des Seminars es mit veröffentlichen (`publishSeminarDraft`); bearbeiten
+  kann es niemand. Das Modell sollte sagen, ob das so gilt.
 - **Datenmodell (#16):** Verlangt das letzte Admin-Konto seine Löschung, kann danach niemand mehr
   Moderierende ernennen (Z5). Ob das Modell das verhindert, ist eine Produktfrage.
 - **Datenmodell (#16):** Mitarbeitende werden ohne ihre Zustimmung eingetragen; eine Einladung,
