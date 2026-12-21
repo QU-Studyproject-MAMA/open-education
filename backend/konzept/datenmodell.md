@@ -13,11 +13,11 @@ daraus gilt, schreiben die Aufgaben, die es bauen, in ihre Spec.
   camelCase mit; seine Felder werden in seiner Konfiguration umbenannt (`emailVerified` wird
   `email_verified`).
 - **Zeitpunkte** sind `timestamptz`. Ein leerer Zeitpunkt heißt: noch nicht geschehen
-  (`published_at`, `archived_at`, `deleted_at`).
+  (`published_at`, `archived_at`).
 - **Nichts wird gelöscht,** außer bei der Löschung eines Kontos
-  ([Konto löschen](#ein-konto-wird-gelöscht)). Bausteine und Seminare werden archiviert.
-  Einträge der Methoden- und Themenliste löschen Admins so, dass sie sich wiederherstellen lassen
-  (`deleted_at`).
+  ([Konto löschen](#ein-konto-wird-gelöscht)) und bei Methoden und Themen, die keine Version mehr
+  verwendet ([Methoden und Themen](#methoden-und-themen)). Bausteine und Seminare werden
+  archiviert.
 - **Nachvollziehbar auf allen Ebenen:** Die Plattform achtet die Autonomie der Lehrenden und
   macht Entscheidungen über ihre Inhalte transparent. Jede Prüfung und jede Entscheidung über
   einen Vorschlag trägt Person und Zeitpunkt, eine Ablehnung zusätzlich eine Begründung. Die
@@ -72,8 +72,7 @@ classDiagram
         text procedure
         text prerequisites [0..1]
         int duration_minutes
-        uuid method_id FK [0..1]
-        text custom_method [0..1]
+        uuid method_id FK
         text language
         text license [0..1]
         timestamptz created_at
@@ -89,8 +88,7 @@ classDiagram
     class block_version_topic {
         uuid id PK
         uuid block_version_id FK
-        uuid topic_id FK [0..1]
-        text custom_topic [0..1]
+        uuid topic_id FK
     }
     class material {
         uuid id PK
@@ -118,13 +116,11 @@ classDiagram
     class method {
         uuid id PK
         text name UK
-        timestamptz deleted_at [0..1]
         timestamptz created_at
     }
     class topic {
         uuid id PK
         text name UK
-        timestamptz deleted_at [0..1]
         timestamptz created_at
     }
 
@@ -208,9 +204,11 @@ classDiagram
     }
 
     note for user "Konto aus Better Auth: Name, E-Mail-Adresse, Passwort und Sitzungen speichert Better Auth"
-    note for block_version "genau eines von method_id und custom_method; published_at und number genau bei published; number je block_id eindeutig; höchstens ein draft je block_id"
+    note for block_version "published_at und number genau bei published; number je block_id eindeutig; höchstens ein draft je block_id"
     note for seminar_version "published_at und number genau bei published; number je seminar_id eindeutig; höchstens ein draft je seminar_id"
-    note for block_version_topic "ein Thema je Zeile, beliebig viele je Version; je Zeile genau eines von topic_id und custom_topic; jedes Thema je Version nur einmal"
+    note for block_version_topic "ein Thema je Zeile, beliebig viele je Version; block_version_id und topic_id zusammen eindeutig"
+    note for method "name ohne Leerzeichen am Rand, eindeutig ohne Unterschied der Groß- und Kleinschreibung; von mindestens einer Version verwendet"
+    note for topic "name ohne Leerzeichen am Rand, eindeutig ohne Unterschied der Groß- und Kleinschreibung; von mindestens einer Version verwendet"
     note for block_collaborator "block_id und user_id zusammen eindeutig"
     note for seminar_collaborator "seminar_id und user_id zusammen eindeutig"
     note for change_proposal "genau eines von block_version_id und seminar_version_id; decided_by_id und decided_at genau bei accepted oder rejected; decision_comment Pflicht bei rejected"
@@ -230,9 +228,9 @@ classDiagram
     block "*" --> "0..1" block_version : Original
     block_version "*" --> "0..1" block_version : entstanden aus
     block_version ..> VersionState
-    block_version "*" --> "0..1" method : aus der Liste
+    block_version "*" --> "1" method : Methode
     block_version "1" *-- "*" block_version_topic : Themen
-    block_version_topic "*" --> "0..1" topic : aus der Liste
+    block_version_topic "*" --> "1" topic : Thema
     block_version "1" *-- "*" material : braucht
     material "*" --> "0..1" stored_file : Datei
     stored_file ..> MediaType
@@ -329,24 +327,30 @@ classDiagram
 
 ### Methoden und Themen
 
-- **Listen** (`method`, `topic`): Admins pflegen je eine Liste der Methoden und der Themen. Sie
-  löschen Einträge so, dass sie sich wiederherstellen lassen: Die Zeile bekommt `deleted_at`
-  und steht nicht mehr zur Auswahl und nicht im Filter. Versionen, die den Eintrag verwenden,
-  behalten ihren Verweis und zeigen ihn weiter. Wiederherstellen leert `deleted_at`.
-- **Methode:** genau eine je Bausteinversion, aus der Liste (`method_id`) oder als **eigene
-  Methode** (`custom_method`), wenn die gewünschte fehlt. Genau eines der beiden Felder ist
-  gesetzt.
-- **Themen:** beliebig viele je Bausteinversion, in `block_version_topic`, je Thema eine Zeile.
-  Lehrende wählen mehrere aus der Liste (`topic_id`) und fügen **eigene Themen** hinzu
-  (`custom_topic`); jede Zeile hat genau eines von beiden. Ein Thema kommt je Version nur einmal
-  vor.
-- **Eigene Namen** gelten nur für diese Bausteinversion und kommen nicht in die Liste.
-  Moderierende prüfen sie beim Veröffentlichen mit der Version. Ein Admin kann einen eigenen
-  Namen später in die Liste aufnehmen; Versionen, die ihn verwenden, behalten ihren eigenen
-  Namen.
-- **Suche und Filter:** Die Suche findet Bausteine auch über die Namen ihrer Methode und Themen,
-  eigene eingeschlossen. Der Methodenfilter bietet die Liste und den Wert „Andere“ für
-  Bausteine mit eigener Methode. Eigene Themen erscheinen einzeln, wie Themen aus der Liste.
+Methoden und Themen werden gleich behandelt. Eine Liste, die jemand pflegt, gibt es nicht: Was
+zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
+
+- **Methode** (`method`) und **Thema** (`topic`): je eine Tabelle mit Namen. Eine Bausteinversion
+  hat genau eine Methode (`method_id`) und beliebig viele Themen, in `block_version_topic` je
+  Thema eine Zeile. Ein Thema kommt je Version nur einmal vor.
+- **Auswählen oder neu eingeben:** Lehrende wählen beim Bearbeiten aus den auswählbaren Methoden
+  und Themen; beim Tippen schlägt die Eingabe sie vor. Fehlt eine, geben sie einen neuen Namen
+  ein. Gibt es den Namen schon, verweist die Version auf diesen Eintrag, sonst entsteht ein
+  neuer.
+- **Gleiche Namen:** Namen werden ohne Leerzeichen am Rand gespeichert. Zwei Namen, die sich nur
+  in Groß- und Kleinschreibung unterscheiden, sind derselbe Eintrag; es bleibt die Schreibweise,
+  mit der er entstand.
+- **Auswählbar** ist ein Eintrag, sobald ihn eine veröffentlichte Version (`published`) verwendet,
+  deren neuester Prüfeintrag nicht `denied` ist; ältere Versionen und archivierte Bausteine
+  zählen mit. Bis dahin sieht ihn nur, wer den Entwurf oder Vorschlag sieht. Lehnen Moderierende
+  die Version ab, ist er nicht mehr auswählbar, wenn keine andere solche Version ihn verwendet.
+  Methoden und Themen haben keinen eigenen Prüfverlauf; Moderierende prüfen neue Namen mit der
+  Version.
+- **Ungenutzte Einträge:** Verwendet keine Version einen Eintrag mehr, etwa weil ein Entwurf einen
+  anderen Namen bekam, wird er gelöscht.
+- **Suche und Filter:** Die Suche findet Bausteine auch über die Namen ihrer Methode und Themen.
+  Die Filter bieten die Methoden und Themen der Versionen, die die Person in Katalog und Suche
+  sieht; Gästen also nur die geprüfter Versionen.
 
 ### Prüfung und Sichtbarkeit
 
@@ -416,13 +420,16 @@ classDiagram
 ### Ein Baustein und ein Seminar gehen vom Entwurf über die Prüfung zur Veröffentlichung
 
 1. Eine Lehrende legt einen Baustein an: `block` mit ihr als `owner_id`, ein Entwurf als
-   `block_version` mit `draft` und einem `moderation_entry` `none`. Methode und Themen wählt sie aus
-   den Listen; fehlt eine Methode oder ein Thema, gibt sie einen eigenen Namen ein.
+   `block_version` mit `draft` und einem `moderation_entry` `none`. Methode und Themen wählt sie
+   aus den auswählbaren. Die Methode „Fishbowl“ fehlt; sie gibt den Namen neu ein, und es entsteht
+   ein `method`, den vorerst nur ihr Entwurf verwendet.
 2. Sie veröffentlicht: `published`, `published_at`, `number` 1 und ein Eintrag `requested`.
-   Gäste sehen den Baustein noch nicht.
-3. Eine Moderierende prüft die Version mit ihren eigenen Namen für Methode und Themen und setzt
-   `verified` mit Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink. Mit
-   `denied` bliebe er unsichtbar; die Lehrende legt dann eine neue Version an.
+   Gäste sehen den Baustein noch nicht. „Fishbowl“ ist ab jetzt für alle Lehrenden auswählbar.
+3. Eine Moderierende prüft die Version mitsamt dem neuen Namen und setzt `verified` mit
+   Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink, und „Fishbowl“ im
+   Methodenfilter. Mit `denied` bliebe der Baustein unsichtbar und „Fishbowl“ nicht mehr
+   auswählbar, solange keine andere veröffentlichte Version es verwendet; die Lehrende legt dann
+   eine neue Version an.
 4. Für ein Seminar gilt dasselbe mit `seminar` und `seminar_version`. Zusätzlich setzt die
    Moderierende `verified` erst, wenn jede enthaltene Bausteinversion geprüft ist.
 5. Ist die Lehrende freigeschaltet, folgt in Schritt 2 auf `requested` sofort `verified`, von
@@ -460,8 +467,9 @@ classDiagram
 
 Verlangt jemand die Löschung des eigenen Kontos, werden endgültig gelöscht: ihre Anmeldung samt
 Name und E-Mail-Adresse, ihre nie veröffentlichten Bausteine und Seminare, außer Bausteinen in
-einem bleibenden Seminarentwurf, ihre Vorschläge, die nicht angenommen wurden, und ihre
-Mitarbeit an Bausteinen und Seminaren. Alles andere bleibt und verweist auf das gelöschte Konto.
+einem bleibenden Seminarentwurf, ihre Vorschläge, die nicht angenommen wurden, ihre Mitarbeit an
+Bausteinen und Seminaren und Methoden und Themen, die danach keine Version mehr verwendet. Alles
+andere bleibt und verweist auf das gelöschte Konto.
 In dieser Reihenfolge, in einer Transaktion:
 
 1. **Anmeldung:** `session` und `account` der Person, ihre `verification`-Einträge.
@@ -470,7 +478,8 @@ In dieser Reihenfolge, in einer Transaktion:
    `change_proposal`. Bausteine und Seminare, die ihr gehören und nie veröffentlicht wurden, mit
    allem, was daran hängt, auch ihren Entwürfen. Ausgenommen sind nie veröffentlichte Bausteine,
    die ein bleibender Seminarentwurf enthält: Sie bleiben, damit dort nichts verloren geht.
-   Dateien, auf die danach kein Material mehr verweist, werden vom Server gelöscht.
+   Dateien, auf die danach kein Material mehr verweist, werden vom Server gelöscht, Methoden und
+   Themen, die keine Version mehr verwendet, aus der Datenbank.
 3. **Mitarbeit:** ihre Zeilen in `block_collaborator` und `seminar_collaborator`.
 4. **Umhängen auf das gelöschte Konto:** `owner_id` ihrer veröffentlichten Bausteine und Seminare
    und der nie veröffentlichten Bausteine, die nach Schritt 2 bleiben, `author_id` ihrer
@@ -481,12 +490,12 @@ In dieser Reihenfolge, in einer Transaktion:
 
 ## Anforderungen
 
-Wo das Modell die Nutzungsanforderungen aus dem Anforderungsdokument (UCD-Katalog) trägt. Der
-Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
+Wo das Modell die Nutzungsanforderungen vom Miro-Board des Teams trägt. Der Gegenstand ist hier
+gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15.
 
 | Anforderung | Gegenstand | Stelle im Modell |
 |---|---|---|
-| G1.1 | Angaben eines Bausteins | `block_version`: `title`, `description`, `learning_objective`, `procedure`, `duration_minutes`, `method_id` oder `custom_method`; `block_version_topic` |
+| G1.1 | Angaben eines Bausteins | `block_version`: `title`, `description`, `learning_objective`, `procedure`, `duration_minutes`, `method_id`; `block_version_topic` |
 | G1.2 | Seminar mit geordneter Bausteinfolge, Titel, Zielgruppe, Lernziel und Gesamtdauer | `seminar_version`: `title`, `target_group`, `learning_objective`, `planned_duration_minutes`; `seminar_item` mit `position`; Gesamtdauer als Summe der `seminar_item` |
 | G1.3 | Benötigte Materialien und Voraussetzungen erkennbar | `material`, `stored_file`; `block_version.prerequisites` |
 | G1.4 | Baustein in mehreren Seminaren wiederverwenden | `seminar_item` verweist auf `block_version`; beliebig viele je Version |
@@ -508,11 +517,20 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | G3.8 | Hinzugefügte Bausteine erkennbar und entfernbar | `seminar_item` des Seminarentwurfs; entfernen löscht ihn aus dem Entwurf |
 | G3.9 | Pflichtfelder und Hinweise auf fehlende oder ungültige Eingaben verständlich | Pflichtfelder der Versionen; erlaubte `stored_file.media_type` und `size_bytes` |
 | G3.10 | Entwürfe zwischenspeichern und später weiterbearbeiten | Version mit `draft`; `updated_at` gegen gleichzeitiges Überschreiben |
-| G4.1 | Veröffentlichte Bausteine ohne Anmeldung suchen | `title`, `description`, `learning_objective`, Namen der Methode und Themen samt eigenen der neuesten geprüften Versionen; `archived_at` leer |
-| G4.2 | Nach Methode filtern | `block_version.method_id`; „Andere“ für gesetztes `custom_method` |
+| G4.1 | Veröffentlichte Bausteine ohne Anmeldung suchen | `title`, `description`, `learning_objective`, Namen von Methode und Themen der neuesten geprüften Versionen; `archived_at` leer |
+| G4.2 | Nach Methode filtern | `block_version.method_id`; der Filter bietet die Methoden der Versionen, die die Person sieht |
 | G4.3 | Nach Dauer filtern | `block_version.duration_minutes` |
-| G4.4 | Methoden- und Dauerfilter gleichzeitig | `method_id` oder `custom_method` und `duration_minutes` an derselben Version |
+| G4.4 | Methoden- und Dauerfilter gleichzeitig | `method_id` und `duration_minutes` an derselben Version |
 | G4.5 | Veröffentlichte Inhalte über öffentliche Direktlinks weitergeben | `block.id`, `seminar.id`; neueste geprüfte veröffentlichte Version |
+| Z1 | Änderungen an fremden Inhalten vorschlagen, begründet annehmen oder ablehnen | `change_proposal`: `reason`, `status`, `decided_by_id`, `decision_comment`; Version mit `proposal` |
+| Z2 | Mitarbeit an Bausteinen und Seminaren mit ihren Rechten | `block_collaborator`, `seminar_collaborator`; [Mitarbeit](#duplikate-änderungsvorschläge-und-mitarbeit) |
+| Z3 | Bausteine duplizieren, Original bleibt; Seminare nicht | `block.forked_from_id`; kein solches Feld an `seminar` |
+| Z4 | Freie Registrierung mit eigenem Konto | `user` und `account` von Better Auth |
+| Z5 | Eine Rolle je Konto; Admins ernennen Moderierende, Moderierende schalten Lehrende frei | `user.role`, `user.trusted_author` |
+| Z6 | Kontolöschung; Bleibendes gehört dem gelöschten Konto | `user.deleted_account`; [Konto löschen](#ein-konto-wird-gelöscht) |
+| Z7 | Prüfung jeder veröffentlichten Version, Sichtbarkeit, Begründung und Prüfverlauf | `moderation_entry`; [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
+| Z8 | Methoden und Themen | `method`, `topic`, `block_version_topic`; [Methoden und Themen](#methoden-und-themen) |
+| Z9 | Archivieren statt Löschen | `archived_at`; [Archivieren](#bausteine-seminare-und-versionen) |
 
 ## Entscheidungen
 
@@ -528,13 +546,13 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Moderierende schalten Lehrende frei | `user.trusted_author` |
 | Veröffentlichte Seminare enthalten nur veröffentlichte Bausteine; Duplikate darin werden mit veröffentlicht und geprüft | `seminar_item` auf veröffentlichte `block_version`; [Duplikat](#ein-duplikat-entsteht) |
 | Material mit Datei oder ohne | `material.stored_file_id` optional |
-| Methoden und Themen legt an, wer einen Baustein erstellt; Admins führen zusammen und gruppieren; Moderierende prüfen sie mit dem Inhalt | ersetzt durch Listen und eigene Namen (#16, unten) |
+| Methoden und Themen legt an, wer einen Baustein erstellt; Admins führen zusammen und gruppieren; Moderierende prüfen sie mit dem Inhalt | ersetzt durch Methoden und Themen aus veröffentlichten Bausteinen (#16, unten) |
 | Direktlinks auf die neueste veröffentlichte Version; das Backend liefert jede Version | `block.id`, `seminar.id`; `block_version.id`, `seminar_version.id` |
-| Nichts wird gelöscht | `archived_at`; Listeneinträge mit `deleted_at` wiederherstellbar |
+| Nichts wird gelöscht | `archived_at` |
 | Eigene Anmeldung, freie Registrierung; Moderierende ernennt ein Admin | Better-Auth-Tabellen; `user.role` |
 | Better Auth als Identitätsframework | `user` mit «Better Auth»; die übrigen Tabellen unter [Konten und Rollen](#konten-und-rollen) |
 | Ratelimits, wo und wie entscheidet die erste Aufgabe | `rate_limit` von Better Auth, nur wenn sie in der Datenbank liegen |
-| Genau eine Methode, beliebig viele Themen | `method_id` oder `custom_method`; `block_version_topic` |
+| Genau eine Methode, beliebig viele Themen | `block_version.method_id`; `block_version_topic` |
 | Lernziel und Zielgruppe sind Freitext | `learning_objective`, `target_group` als `text` |
 | Dateien: PDF, PNG, JPEG, WebP, höchstens 20 MB, ohne Vorschaubilder | `stored_file.media_type`, `size_bytes` |
 | Lizenz später; schon jetzt ein Feld je Version | `license` in jeder Version, ohne Werteliste |
@@ -549,8 +567,8 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Seminar erst geprüft, wenn alle Bausteinversionen geprüft sind (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
 | Eine Rolle je Konto, gestuft (#16) | `user.role` |
 | Mitarbeitende bearbeiten, veröffentlichen und nehmen an (#16) | [Mitarbeit](#duplikate-änderungsvorschläge-und-mitarbeit) |
-| Methoden und Themen aus Listen, die Admins pflegen; fehlt eine, ein eigener Name nur für diesen Baustein, geprüft beim Veröffentlichen; Admins können eigene Namen in die Liste aufnehmen; keine Gruppen (#16) | `method`, `topic`; `custom_method`, `block_version_topic.custom_topic` |
-| Methodenfilter mit „Andere“; eigene Themen in der Suche und einzeln (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Methoden und Themen aus Listen, die Admins pflegen, mit eigenen Namen nur für einen Baustein (#16) | ersetzt durch Methoden und Themen aus veröffentlichten Bausteinen (#16, unten) |
+| Methodenfilter mit „Andere“; eigene Themen in der Suche und einzeln (#16) | ersetzt, wie die Zeile davor |
 | Ein gemeinsames gelöschtes Konto (#16) | `user.deleted_account` |
 | Voraussetzungen als Freitext (#16) | `block_version.prerequisites` |
 | Archiviertes nur aus Katalog und Suche (#16) | `archived_at` |
@@ -561,7 +579,7 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Methoden und Themen ohne eigenen Prüfverlauf (#16) | `moderation_entry` nur an Versionen |
 | Angemeldete sehen alle veröffentlichten Versionen, Gäste nur geprüfte (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
 | Zustand je Version: Entwurf, Vorschlag, veröffentlicht (#16) | `state` mit `VersionState` |
-| Admins löschen Listeneinträge wiederherstellbar (#16) | `method.deleted_at`, `topic.deleted_at` |
+| Admins löschen Listeneinträge wiederherstellbar (#16) | entfällt mit den Listen (#16, unten) |
 | Freigeschaltete Lehrende: Seminar nur sofort geprüft, wenn alle Bausteinversionen geprüft sind (#16) | [Prüfung und Sichtbarkeit](#prüfung-und-sichtbarkeit) |
 | Speicherung und Auslieferung der Dateien entscheidet die Aufgabe, die das Hochladen baut (#16) | [Materialien und Dateien](#materialien-und-dateien) |
 | Kontolöschung: Entwürfe von Inhalten, die bleiben, bleiben auch (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
@@ -574,3 +592,8 @@ Gegenstand ist hier gekürzt; es gilt der Wortlaut des Anforderungsdokuments.
 | Änderungen an Materialien, Themen und Seminarbausteinen erhöhen `updated_at` der Version (#16) | `updated_at` |
 | Offene Vorschläge ändert nur die vorschlagende Person (#16) | `author_id` der Version mit `proposal` |
 | Kontolöschung: nie veröffentlichte Bausteine in bleibenden Seminarentwürfen bleiben (#16) | [Konto löschen](#ein-konto-wird-gelöscht) |
+| Methoden und Themen gleich behandelt, ohne Listen der Admins: auswählbar ist, was eine veröffentlichte, nicht abgelehnte Version verwendet; neue Namen geben Lehrende ein (#16) | `method`, `topic`; [Methoden und Themen](#methoden-und-themen) |
+| Methoden und Themen als Tabellen mit Namen, auf die Versionen verweisen (#16) | `block_version.method_id`, `block_version_topic.topic_id` |
+| Namen gleich bis auf Groß- und Kleinschreibung und Leerzeichen am Rand; die Eingabe schlägt vorhandene vor (#16) | `method.name`, `topic.name` eindeutig |
+| Filter ohne „Andere“: sie bieten die Methoden und Themen der Versionen, die die Person sieht (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Methoden und Themen, die keine Version mehr verwendet, werden gelöscht (#16) | Notiz an `method`, `topic`; [Konto löschen](#ein-konto-wird-gelöscht) |
