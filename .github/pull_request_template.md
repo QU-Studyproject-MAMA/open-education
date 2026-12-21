@@ -1,5 +1,5 @@
 <!--
-PR-Titel: Issue-Nummer und Thema der Aufgabe, etwa "#42: Thema der Aufgabe".
+PR-Titel: Titel der Aufgabe oder des Fehlers ohne die Art davor, etwa "Kurs anlegen (Backend)".
 Agenten beginnen die Beschreibung mit der Zeile:
 Automatisch erstellt von <Modell> mit <Werkzeug>, im Auftrag von @<name>.
 Öffentlich: keine personenbezogenen Daten, keine Studiendaten, keine Zugangsdaten.

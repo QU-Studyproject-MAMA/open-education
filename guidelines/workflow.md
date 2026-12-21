@@ -237,8 +237,10 @@ Es gelten die Schritte oben, mit diesen Abweichungen:
   Commits eines Agenten tragen einen `Co-Authored-By`-Eintrag mit dem Modell.
 - **Git-Identität** im Repo: der GitHub-Name und die `noreply`-Adresse von GitHub, nicht der
   eigene Name und keine eigene E-Mail-Adresse ([summary.md](summary.md#öffentliches-repo)).
-- **PR-Titel:** Issue-Nummer und das Thema der Aufgabe in wenigen Wörtern, etwa
-  `#42: Thema der Aufgabe`. Was sich geändert hat, steht in der Beschreibung.
+- **PR-Titel:** der Titel der Aufgabe oder des Fehlers Wort für Wort, ohne die Art davor, etwa
+  `Kurs anlegen (Backend)` für die Aufgabe `Aufgabe: Kurs anlegen (Backend)`. Keine
+  Issue-Nummer: Das Issue verknüpft `Closes #n` in der Beschreibung, und beim Squash hängt GitHub
+  die PR-Nummer an. Was sich geändert hat, steht in der Beschreibung.
 - **PR-Beschreibung** nach Vorlage, kurz und ohne Erzählung: Aufgabe, berührte Spec-Kapitel und
   IDs, Nachweis (je Akzeptanzkriterium eine Zeile mit Befehl und Ergebnis oder Screenshot),
   Merge-Risiko (lässt es sich zurücknehmen, was ist betroffen), geprüfte veraltete Tests. Sonst

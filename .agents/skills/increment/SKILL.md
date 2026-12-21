@@ -60,6 +60,12 @@ Continue with `clarify` in the same session.
 2. Propose one task per area the increment touches: Gemeinsam for the contract (and for
    guidelines, glossary, skills, tools), Backend, Frontend. Fill the fields of
    `.github/ISSUE_TEMPLATE/aufgabe.yml`:
+   - **Title:** `Aufgabe: <increment name> (<Bereich>)`, in a Konzept increment
+     `Aufgabe: <concept>`. If the name exists already (a task split in two, or a task added after
+     a concept's acceptance), add what sets it apart inside the parentheses, e.g.
+     `Aufgabe: Kurs anlegen (Backend, Import)` or `Aufgabe: Datenmodell (Rollen)`. No other task
+     or bug may have the same name, because its pull request takes the name as its title
+     (`guidelines/tickets.md`).
    - **Bereich.**
    - **Auftrag:** what holds in this area afterwards. Behaviour, not approach. No file paths.
    - **Akzeptanzkriterien:** testable, as a checklist.
@@ -72,7 +78,8 @@ Continue with `clarify` in the same session.
    If not, split it now.
 5. Set the dependencies: the contract task blocks the backend and frontend tasks.
 6. Show the whole proposal. After the person confirms, create each task with
-   `gh issue create --type Aufgabe --parent <increment> …`, then the dependencies with
+   `gh issue create --type Aufgabe --parent <increment> --title "Aufgabe: …" …`, then the
+   dependencies with
    `gh issue edit <n> --add-blocked-by <contract task>`. Leave assignees empty: the author enters
    themself when they start. The proposal names each task's Ausführung (Agent or Mensch); the
    person decides it.
