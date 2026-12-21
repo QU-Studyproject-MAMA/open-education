@@ -336,21 +336,25 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
 - **Auswählen oder neu eingeben:** Lehrende wählen beim Bearbeiten aus den auswählbaren Methoden
   und Themen; beim Tippen schlägt die Eingabe sie vor. Fehlt eine, geben sie einen neuen Namen
   ein. Gibt es den Namen schon, verweist die Version auf diesen Eintrag, sonst entsteht ein
-  neuer.
+  neuer. Holen oder Anlegen ist ein Schritt: Legen zwei Personen denselben Namen gleichzeitig an,
+  landen beide beim selben Eintrag, und keines der beiden Speichern scheitert daran.
 - **Gleiche Namen:** Namen werden ohne Leerzeichen am Rand gespeichert. Zwei Namen, die sich nur
   in Groß- und Kleinschreibung unterscheiden, sind derselbe Eintrag; es bleibt die Schreibweise,
   mit der er entstand.
 - **Auswählbar** ist ein Eintrag, sobald ihn eine veröffentlichte Version (`published`) verwendet,
   deren neuester Prüfeintrag nicht `denied` ist; ältere Versionen und archivierte Bausteine
-  zählen mit. Bis dahin sieht ihn nur, wer den Entwurf oder Vorschlag sieht. Lehnen Moderierende
+  zählen mit. Bis dahin bieten Auswahl, Vorschläge beim Tippen und Filter ihn niemandem an; wer
+  denselben Namen eintippt, landet trotzdem beim selben Eintrag. Lehnen Moderierende
   die Version ab, ist er nicht mehr auswählbar, wenn keine andere solche Version ihn verwendet.
   Methoden und Themen haben keinen eigenen Prüfverlauf; Moderierende prüfen neue Namen mit der
   Version.
 - **Ungenutzte Einträge:** Verwendet keine Version einen Eintrag mehr, etwa weil ein Entwurf einen
-  anderen Namen bekam, wird er gelöscht.
+  anderen Namen bekam, wird er gelöscht, in derselben Transaktion, die den letzten Verweis
+  entfernt. Sie sperrt den Eintrag dabei, damit kein gleichzeitiges Speichern auf einen
+  gelöschten Eintrag verweist.
 - **Suche und Filter:** Die Suche findet Bausteine auch über die Namen ihrer Methode und Themen.
-  Die Filter bieten die Methoden und Themen der Versionen, die die Person in Katalog und Suche
-  sieht; Gästen also nur die geprüfter Versionen.
+  Die Filter bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen nur die geprüfter
+  Versionen.
 
 ### Prüfung und Sichtbarkeit
 
@@ -428,7 +432,8 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
 3. Eine Moderierende prüft die Version mitsamt dem neuen Namen und setzt `verified` mit
    Kommentar. Ab jetzt sehen Gäste den Baustein, auch über den Direktlink, und „Fishbowl“ im
    Methodenfilter. Mit `denied` bliebe der Baustein unsichtbar und „Fishbowl“ nicht mehr
-   auswählbar, solange keine andere veröffentlichte Version es verwendet; die Lehrende legt dann
+   auswählbar, solange keine andere veröffentlichte, nicht abgelehnte Version es verwendet; die
+   Lehrende legt dann
    eine neue Version an.
 4. Für ein Seminar gilt dasselbe mit `seminar` und `seminar_version`. Zusätzlich setzt die
    Moderierende `verified` erst, wenn jede enthaltene Bausteinversion geprüft ist.
@@ -491,7 +496,8 @@ In dieser Reihenfolge, in einer Transaktion:
 ## Anforderungen
 
 Wo das Modell die Nutzungsanforderungen vom Miro-Board des Teams trägt. Der Gegenstand ist hier
-gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15.
+gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15. Für Z8 gilt der neue
+Wortlaut in #15, bis das Board ihn übernommen hat.
 
 | Anforderung | Gegenstand | Stelle im Modell |
 |---|---|---|
@@ -518,11 +524,11 @@ gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15.
 | G3.9 | Pflichtfelder und Hinweise auf fehlende oder ungültige Eingaben verständlich | Pflichtfelder der Versionen; erlaubte `stored_file.media_type` und `size_bytes` |
 | G3.10 | Entwürfe zwischenspeichern und später weiterbearbeiten | Version mit `draft`; `updated_at` gegen gleichzeitiges Überschreiben |
 | G4.1 | Veröffentlichte Bausteine ohne Anmeldung suchen | `title`, `description`, `learning_objective`, Namen von Methode und Themen der neuesten geprüften Versionen; `archived_at` leer |
-| G4.2 | Nach Methode filtern | `block_version.method_id`; der Filter bietet die Methoden der Versionen, die die Person sieht |
+| G4.2 | Nach Methode filtern | `block_version.method_id`; der Filter bietet Angemeldeten die auswählbaren Methoden, Gästen die geprüfter Versionen |
 | G4.3 | Nach Dauer filtern | `block_version.duration_minutes` |
 | G4.4 | Methoden- und Dauerfilter gleichzeitig | `method_id` und `duration_minutes` an derselben Version |
 | G4.5 | Veröffentlichte Inhalte über öffentliche Direktlinks weitergeben | `block.id`, `seminar.id`; neueste geprüfte veröffentlichte Version |
-| Z1 | Änderungen an fremden Inhalten vorschlagen, begründet annehmen oder ablehnen | `change_proposal`: `reason`, `status`, `decided_by_id`, `decision_comment`; Version mit `proposal` |
+| Z1 | Änderungen an fremden Inhalten begründet vorschlagen, annehmen oder begründet ablehnen | `change_proposal`: `reason`, `status`, `decided_by_id`, `decision_comment`; Version mit `proposal` |
 | Z2 | Mitarbeit an Bausteinen und Seminaren mit ihren Rechten | `block_collaborator`, `seminar_collaborator`; [Mitarbeit](#duplikate-änderungsvorschläge-und-mitarbeit) |
 | Z3 | Bausteine duplizieren, Original bleibt; Seminare nicht | `block.forked_from_id`; kein solches Feld an `seminar` |
 | Z4 | Freie Registrierung mit eigenem Konto | `user` und `account` von Better Auth |
@@ -548,7 +554,7 @@ gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15.
 | Material mit Datei oder ohne | `material.stored_file_id` optional |
 | Methoden und Themen legt an, wer einen Baustein erstellt; Admins führen zusammen und gruppieren; Moderierende prüfen sie mit dem Inhalt | ersetzt durch Methoden und Themen aus veröffentlichten Bausteinen (#16, unten) |
 | Direktlinks auf die neueste veröffentlichte Version; das Backend liefert jede Version | `block.id`, `seminar.id`; `block_version.id`, `seminar_version.id` |
-| Nichts wird gelöscht | `archived_at` |
+| Nichts wird gelöscht | `archived_at`; Zusammenführen von Methoden und Themen ersetzt, ungenutzte werden gelöscht (#16, unten) |
 | Eigene Anmeldung, freie Registrierung; Moderierende ernennt ein Admin | Better-Auth-Tabellen; `user.role` |
 | Better Auth als Identitätsframework | `user` mit «Better Auth»; die übrigen Tabellen unter [Konten und Rollen](#konten-und-rollen) |
 | Ratelimits, wo und wie entscheidet die erste Aufgabe | `rate_limit` von Better Auth, nur wenn sie in der Datenbank liegen |
@@ -595,5 +601,7 @@ gekürzt; es gilt der Wortlaut auf dem Board, für Z1 bis Z9 auch in #15.
 | Methoden und Themen gleich behandelt, ohne Listen der Admins: auswählbar ist, was eine veröffentlichte, nicht abgelehnte Version verwendet; neue Namen geben Lehrende ein (#16) | `method`, `topic`; [Methoden und Themen](#methoden-und-themen) |
 | Methoden und Themen als Tabellen mit Namen, auf die Versionen verweisen (#16) | `block_version.method_id`, `block_version_topic.topic_id` |
 | Namen gleich bis auf Groß- und Kleinschreibung und Leerzeichen am Rand; die Eingabe schlägt vorhandene vor (#16) | `method.name`, `topic.name` eindeutig |
-| Filter ohne „Andere“: sie bieten die Methoden und Themen der Versionen, die die Person sieht (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Filter ohne „Andere“: sie bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen die geprüfter Versionen (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Holen oder Anlegen in einem Schritt; ungenutzte Einträge löscht die Transaktion, die den letzten Verweis entfernt (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Gleiche Namen aus fremden Entwürfen landen beim selben Eintrag; angeboten wird ein Eintrag erst, wenn er auswählbar ist (#16) | [Methoden und Themen](#methoden-und-themen) |
 | Methoden und Themen, die keine Version mehr verwendet, werden gelöscht (#16) | Notiz an `method`, `topic`; [Konto löschen](#ein-konto-wird-gelöscht) |
