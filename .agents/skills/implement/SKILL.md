@@ -116,11 +116,11 @@ needed, its ADR. Commit in small steps; every commit you make carries
 
 ## 10. Self-review
 
-Commit everything. A stacked task whose base has merged meanwhile first leaves its stack
-(*Afterwards*, *Stacked task*). Then run `review` in role author, in fresh context: sub-agents or
-new sessions that have not seen this implementation. Never review in this context. It reviews the
-local branch and returns a report for the author; then follow its section *Role author*, which
-runs here, with the author:
+Commit everything. Before each `review` run, a stacked task whose base has merged meanwhile
+leaves its stack (*Afterwards*, *Stacked task*). Then run `review` in role author, in fresh
+context: sub-agents or new sessions that have not seen this implementation. Never review in this
+context. It reviews the local branch and returns a report for the author; then follow its section
+*Role author*, which runs here, with the author:
 
 - Each finding is fixed in a new commit, or the author dismisses it. Only the author dismisses;
   the decision goes into a commit message as `Dismissed: <Befund> - <Grund>`. Then `review` runs
