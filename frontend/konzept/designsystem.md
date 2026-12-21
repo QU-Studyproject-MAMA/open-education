@@ -118,8 +118,8 @@ sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
   - *Fokus:* `focus-ring`.
   - *Aktiv (gedrückt):* leichte Abdunklung wie Hover.
   - *Deaktiviert (`disabled`):* Deckkraft `0.5`, kein Pointer-Cursor, nicht auslösbar.
-  - *Laden (`aria-busy="true"`):* nicht erneut auslösbar, volle Deckkraft (`1.0`, damit der Hinweistext Kontrast ≥ 4,5:1 behält) mit Hover-Farbe der jeweiligen Variante (`color-primary-hover`, `color-status-draft-bg` bzw. `color-status-denied-hover`), Lade-Indikator und Hinweistext (z. B. „Wird gespeichert …“).
-- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-status-draft-bg`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-1`, `space-2`, `space-3`, `space-4`, `control-height-md`, `control-height-sm`, `radius-md`, `border-width`, `focus-ring`.
+  - *Laden (`aria-busy="true"`):* nicht erneut auslösbar, volle Deckkraft (`1.0`, damit der Hinweistext Kontrast ≥ 4,5:1 behält) mit Hover-Farbe der jeweiligen Variante (`color-primary-hover`, `color-primary-light` bzw. `color-status-denied-hover`), Lade-Indikator und Hinweistext (z. B. „Wird gespeichert …“).
+- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-1`, `space-2`, `space-3`, `space-4`, `control-height-md`, `control-height-sm`, `radius-md`, `border-width`, `focus-ring`.
 - **Maße:** Innenabstand `space-2` vertikal / `space-4` horizontal (`8px 16px`), Mindesthöhe `control-height-md` (`40px`); kompakt in Listen/Karten: `space-1` vertikal / `space-3` horizontal (`4px 12px`), Mindesthöhe `control-height-sm` (`32px`).
 
 ### 2.3 Eingabefelder
@@ -139,7 +139,8 @@ Umfasst einzeiliges Textfeld, Zahlenfeld (mit Einheit, z. B. „Dauer (Min.)“)
   - *Fokus:* Rahmen `color-primary`, `focus-ring`.
   - *Fehler (`aria-invalid="true"`):* Rahmen `border-width` `color-status-denied-text`, Fehlermeldung darunter in `color-status-denied-text` (z. B. „Gib eine ganze Zahl größer als 0 ein.“).
   - *Deaktiviert / Schreibgeschützt:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`, Rahmen `color-border`.
-- **Verwendete Tokens:** `color-surface`, `color-text`, `color-text-secondary`, `color-border`, `color-border-strong`, `color-primary`, `color-status-draft-bg`, `color-status-denied-text`, `type-label`, `type-body`, `type-meta`, `space-1`, `space-2`, `space-3`, `radius-md`, `border-width`, `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-text`, `color-text-secondary`, `color-border`, `color-border-strong`, `color-primary`, `color-status-draft-bg`, `color-status-denied-text`, `type-label`, `type-body`, `type-meta`, `space-1`, `space-2`, `space-3`, `control-height-md`, `radius-md`, `border-width`, `focus-ring`.
+- **Maße:** Einzeilige Eingabe-, Zahlen-, Such- und Auswahlfelder nutzen die Mindesthöhe `control-height-md` (`40px`) mit Innenabstand `space-2` vertikal / `space-3` horizontal (`8px 12px`).
 
 ### 2.4 Datei-Upload & Material-Liste
 
