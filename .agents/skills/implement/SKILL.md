@@ -81,8 +81,10 @@ After approval, commit the spec change. Nothing is pushed before the self-review
 Start the pull request text now and keep it in the git directory, never committed, until step 10
 opens the pull request: `$(git rev-parse --git-dir)/pr-body.md`.
 
-- Title `#<n>: <Thema der Aufgabe>`, body from `.github/pull_request_template.md`, starting with
-  the label line from `AGENTS.md`, with `Closes #<n>`.
+- Title: the issue's title word for word without its type and without an issue number, e.g.
+  `Kurs anlegen (Backend)` for `Aufgabe: Kurs anlegen (Backend)`. Body from
+  `.github/pull_request_template.md`, starting with the label line from `AGENTS.md`, with
+  `Closes #<n>`.
 - Write the body for people, without an account of how you worked: one to three lines per
   section. Lists have one line per entry: per acceptance criterion, re-read test and remaining
   warning. Nothing from the self-review goes into it.

@@ -46,6 +46,12 @@ Thema         ein Meilenstein auf dem Weg zum fertigen Produkt, etwa Durchstich
   Verweis darauf geschlossen.
 - **Abhängigkeiten** zwischen Aufgaben als „blocked by“. Die Vertragsaufgabe blockiert Backend
   und Frontend.
+- **Titel:** die Art, dann der Name, etwa `Inkrement: Kurs anlegen`. Eine Aufgabe heißt nach
+  ihrem Inkrement und ihrem Bereich, etwa `Aufgabe: Kurs anlegen (Backend)`, eine Aufgabe eines
+  Konzept-Inkrements nach ihrem Konzept, etwa `Aufgabe: Datenmodell`. Den Namen einer Aufgabe
+  oder eines Fehlers übernimmt ihr PR als Titel
+  ([workflow.md](workflow.md#branches-commits-und-prs)), deshalb trägt ihn keine andere Aufgabe
+  und kein anderer Fehler.
 
 ## Zuständig
 
