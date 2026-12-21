@@ -36,7 +36,11 @@ Stop and ask whenever a decision is missing; never take one yourself.
 
 Then check:
 
-- **Blocked?** If a blocking issue is still open, stop and tell the author.
+- **Blocked?** If a blocking issue is still open, find its open pull request, whose branch
+  starts with `<blocker>-` (`gh pr list --json number,headRefName`). With one, this task is
+  stacked on that branch (`guidelines/workflow.md`, *Branches, Commits und PRs*). Without one, or
+  if more than one blocker is still open, stop and tell the author: a task stacks on one branch
+  only.
 - **Area:** the Bereich of the task or bug. You change only that area's spec, code and tests,
   plus the shared files its decisions call for (`toolchain.md`, ADR, glossary).
 - **Open questions?** If anything is open, set the task to *Klären*
@@ -49,7 +53,10 @@ Then check:
 
 Assign the author (`gh issue edit <n> --add-assignee @me` from their account), set the task to
 *In Arbeit*, and its increment too if it is still *Bereit*. Branch from current `main`:
-`git fetch origin && git switch --no-track -c <n>-kurzname origin/main`.
+`git fetch origin && git switch --no-track -c <n>-kurzname origin/main`. A stacked task branches
+from its blocker's branch instead and records it as its base, which `gh pr create` and `review`
+read: `git switch --no-track -c <n>-kurzname origin/<base>`, then
+`git config branch.<n>-kurzname.gh-merge-base <base>`.
 
 **Konzept task:** if the task's increment carries the label `konzept`, skip steps 5 to 8
 (`guidelines/workflow.md#konzept`). Write the concept with the author in the area's `konzept/`
@@ -109,10 +116,11 @@ needed, its ADR. Commit in small steps; every commit you make carries
 
 ## 10. Self-review
 
-Commit everything, then run `review` in role author, in fresh context: sub-agents or new
-sessions that have not seen this implementation. Never review in this context. It reviews the
-local branch and returns a report for the author; then follow its section *Role author*, which
-runs here, with the author:
+Commit everything. Before each `review` run, a stacked task whose base has merged meanwhile
+leaves its stack (*Afterwards*, *Stacked task*). Then run `review` in role author, in fresh
+context: sub-agents or new sessions that have not seen this implementation. Never review in this
+context. It reviews the local branch and returns a report for the author; then follow its section
+*Role author*, which runs here, with the author:
 
 - Each finding is fixed in a new commit, or the author dismisses it. Only the author dismisses;
   the decision goes into a commit message as `Dismissed: <Befund> - <Grund>`. Then `review` runs
@@ -139,11 +147,20 @@ approval (`review`, *Role author*, step 3), the reason is
 CHANGES_REQUESTED, and no `isResolved: false` in
 `gh api graphql -f query='{repository(owner:"QU-Studyproject-MAMA",name:"open-education"){pullRequest(number:<n>){reviewThreads(first:100){nodes{isResolved}}}}}'`.
 
+**Stacked task:** its pull request is merged only after its base. Merge changes to the base into
+the branch, never rebase. Once the base has merged (`gh pr view <base> --json state`), leave the
+stack: `git config --unset branch.<n>-kurzname.gh-merge-base`, merge `origin/main` into the
+branch, and run `review` as for any merge of `main`. GitHub has then retargeted an open pull
+request to `main`; one not yet opened, `review` opens against `main`. GitHub reads `Closes #<n>`
+only in pull requests that target `main`: if the task is still open after the merge, close it
+with `gh issue close <n>`.
+
 After the merge the project sets the task to *Fertig*. Then, with `tools/project/set-field.sh`,
 also when the author merged on GitHub and asks you afterwards:
 
 - If it was the last open task of its increment, set the increment to *Review*.
-- Set each issue this task blocked to *Bereit*, once none of its blockers is open.
+- Set each issue this task blocked to *Bereit* once it can start (`guidelines/tickets.md`): none
+  of its blockers is open, or only one, whose pull request is open. Not if it has already started.
 
 ## When the session gets long
 

@@ -15,10 +15,10 @@ author in the session and nowhere else: not to the pull request, not to the issu
 
 - **Fresh context.** Review only in a session or sub-agent that did not write the change. If you
   wrote it, do not review: start the reviewing contexts as described under *Two axes*.
-- **Rules from `main`.** Read guidelines, lenses and `toolchain.md` from the target branch, not
-  from the change: `git fetch origin && git show origin/main:<path>`. A change does not set the
-  rules it is judged by. A rule file that `main` does not have yet is judged by the rules `main`
-  has.
+- **Rules from `main`.** Read guidelines, lenses and `toolchain.md` from `main`, not from the
+  change or the branch it is stacked on: `git fetch origin && git show origin/main:<path>`. A
+  change does not set the rules it is judged by. A rule file that `main` does not have yet is
+  judged by the rules `main` has.
 - **Two axes, never mixed.** Each axis runs in its own fresh context: the calling session starts
   one sub-agent per axis, or, where sub-agents cannot be started, the author starts one session
   per axis. Only their results are merged.
@@ -34,7 +34,7 @@ author in the session and nowhere else: not to the pull request, not to the issu
 - **Closed stays closed.** A point already decided is not raised again, unless the code it refers
   to changed: a `Dismissed: <Befund> - <Grund>` line in a commit message of the change, a
   decision in the issue or its comments, or a resolved review thread. Commit messages: in role
-  author `git log origin/main..HEAD`, in role reviewer the `commits` of the pull request.
+  author `git log origin/<base>..HEAD`, in role reviewer the `commits` of the pull request.
 - **Re-runs converge.** A re-run checks whether the earlier findings are fixed and reviews only
   what changed since the earlier run. It does not reopen what an earlier run passed.
 - **Read only.** The reviewing contexts change nothing. Only the steps under *Role author* write.
@@ -45,13 +45,15 @@ author in the session and nowhere else: not to the pull request, not to the issu
 
 - Everything is committed: `git status --short` is empty. The report names the commit it
   reviewed, and only that commit can get the status.
-- The change: `git fetch origin && git diff origin/main...HEAD`. On a re-run, the caller names
+- The base: `main`, or for a stacked branch (`guidelines/workflow.md`) the branch in
+  `git config branch.<branch>.gh-merge-base`.
+- The change: `git fetch origin && git diff origin/<base>...HEAD`. On a re-run, the caller names
   the commit of the earlier run; review `git diff <earlier>..HEAD` and the earlier findings. Once
   the pull request is open, the earlier run is the pushed head: `git diff origin/<branch>..HEAD`.
-  A commit that only merges `main` is reviewed for its conflict resolutions
+  A commit that only merges `main` or the base is reviewed for its conflict resolutions
   (`git show --remerge-diff <commit>`, git 2.36 or newer) and for whether the change still fits
-  the new `main`, not for `main`'s own changes. If the commits since the earlier run mix both,
-  review the others with `git log --no-merges -p <earlier>..HEAD ^origin/main`.
+  what it merged, not for that branch's own changes. If the commits since the earlier run mix
+  both, review the others with `git log --no-merges -p <earlier>..HEAD ^origin/<base>`.
 - The pull request text, which `implement` keeps in `$(git rev-parse --git-dir)/pr-body.md` until
   the pull request exists, or the open pull request's body.
 
@@ -104,7 +106,7 @@ Check:
 Read `lenses.md` from `main` and apply every lens whose trigger matches the diff. Always check:
 
 - **Dependencies:** each new one is listed in `toolchain.md` on `main`, or this change adds its
-  row for a decision recorded in the task.
+  row for a decision recorded in the task. On a stacked branch, a row its base adds counts too.
 - **Public repository:** no personal data, study data or credentials in the diff, test data,
   pull request text or commit messages. Agent texts start with the label line.
 - **Comments** the diff adds or touches say why, not what, and are still true.
@@ -153,7 +155,7 @@ The reviewing contexts only return their results. These steps run in the session
      pull request is opened or marked ready: without it, the guard puts the pull request back to
      draft.
    - No pull request yet: `gh pr create --title … --body-file "$(git rev-parse --git-dir)/pr-body.md"`,
-     ready, not draft.
+     ready, not draft. For a stacked branch it targets the base from `gh-merge-base`.
      A draft pull request: `gh pr ready <n>`.
      An open pull request that others have reviewed: request their review again, since an
      approval counts only for the commit it saw (`guidelines/workflow.md`, step 11). Reviewers
@@ -169,6 +171,9 @@ The reviewing contexts only return their results. These steps run in the session
      author, who confirms it was an approval. `git log --no-merges <its commit.oid>..HEAD
      ^origin/main` is then empty.
    - Set the task to *Review*: `tools/project/set-field.sh <task> Status Review`.
+   - If this opened the pull request, set each task this one blocks to *Bereit* when this one is
+     its only open blocker (`gh issue view <task> --json blocking`, then `blockedBy` of each):
+     it can now start, stacked on this branch (`guidelines/workflow.md`).
 
 ## Role reviewer (step 11)
 
