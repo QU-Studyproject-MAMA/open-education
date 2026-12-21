@@ -1,0 +1,270 @@
+# Designsystem
+
+Dieses Konzept beschreibt die Design-Tokens und Grundkomponenten des Frontends
+für die Plattform **open-education** (Desktopansicht, Umfang M2). Alle Angaben
+für die Umsetzung in M2 stehen als Text in diesem Dokument; die Exportbilder aus
+Figma ergänzen es visuell.
+
+**Basis-Bibliothek (entschieden in #28):** Das Designsystem baut auf
+**Nuxt UI (`@nuxt/ui` v4)** auf (MIT-Lizenz, basiert auf Reka UI und Tailwind CSS;
+Entscheidung und Vergleich stehen im Kommentar zu #28, entschieden von `@Tasnim66-art`).
+Der Eintrag in `guidelines/toolchain.md` folgt mit der ersten M2-Aufgabe, die
+`@nuxt/ui` einbindet.
+
+---
+
+## 1. Design-Tokens
+
+### 1.1 Farben
+
+Alle Farben sind für klaren Textkontrast auf hellen Flächen ausgelegt (WCAG AA
+≥ 4,5:1 für Fließtext und Labels).
+
+| Token | Bezeichnung (Figma) | Wert | Verwendung |
+| --- | --- | --- | --- |
+| `color-primary` | Primär | `#1E40AF` | Primäraktionen (Buttons), aktive Links, Fokus-Ring, Marken-Icon |
+| `color-primary-hover` | Primär · Hover | `#1E3A8A` | Hover-Zustand für Primär-Buttons und primäre Links |
+| `color-primary-light` | Primär · Hell | `#EEF3FE` | Aktiver Navigationspunkt, Icon-Hintergrund auf Karten, Sekundär-Hover |
+| `color-secondary` | Sekundär | `#0F766E` | Sekundäre Akzente, Textfarbe in Themen-Tags |
+| `color-secondary-light` | Sekundär · Hell | `#E5F4F1` | Hintergrund für Themen-Tags (z. B. „Medienkompetenz“) |
+| `color-text` | Text | `#1E293B` | Haupttext, Überschriften, Formularlabels, Eingabewerte |
+| `color-text-secondary` | Sekundärtext | `#475569` | Untertitel, Beschreibungen, Metadaten, Platzhalter, Entwurfs-Badge-Text |
+| `color-bg` | Seitenhintergrund | `#F8FAFC` | Hintergrund der Seite außerhalb von Karten und Containern |
+| `color-surface` | Karte | `#FFFFFF` | Karten, Eingabefelder, Kopf- und Fußzeile, Abschnitts-Container |
+| `color-border` | Rahmen | `#E2E8F0` | Rahmen von Karten, Eingabefeldern, Sekundär-Buttons und Trennlinien |
+| `color-border-strong` | Rahmen · Aktiv | `#94A3B8` | Hover-Rahmen bei Eingabefeldern und Sekundär-Buttons |
+| `color-status-draft-bg` | Entwurf | `#F1F5F9` | Hintergrund für Status-Badges „Entwurf“ und „Entwurf vorhanden“ |
+| `color-status-review-bg` | Prüfung · Hintergrund | `#FEF3C7` | Hintergrund für Status-Badge „Zur Prüfung“ und Hinweis-Banner |
+| `color-status-review-text` | Prüfung · Text | `#92400E` | Textfarbe für Status-Badge „Zur Prüfung“ und Warnhinweise |
+| `color-status-published-bg` | Veröffentlicht · Hintergrund | `#DCFCE7` | Hintergrund für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
+| `color-status-published-text` | Veröffentlicht · Text | `#166534` | Textfarbe für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
+| `color-status-denied-bg` | Abgelehnt · Hintergrund | `#FEE2E2` | Hintergrund für Status-Badge „Abgelehnt“ und Fehler-Banner |
+| `color-status-denied-text` | Abgelehnt · Text | `#991B1B` | Textfarbe für Status-Badge „Abgelehnt“, Destructive-Button, Fehlerrahmen und Feld-Fehlermeldungen |
+| `color-status-denied-hover` | Abgelehnt · Hover | `#7F1D1D` | Hover-Zustand für Destructive-Buttons |
+| `color-on-dark` | Text auf dunklem Grund | `#FFFFFF` | Textfarbe auf `color-primary` und `color-status-denied-text` |
+
+### 1.2 Typografie
+
+- **Schriftfamilie (`font-family-base`):** `Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
+
+| Token | Bezeichnung (Figma) | Größe | Schnitt | Zeilenhöhe | Verwendung |
+| --- | --- | --- | --- | --- | --- |
+| `type-h1` | H1 | `28px` | `700` (Bold) | `1.25` (`35px`) | Seitentitel (einmal pro Seite) |
+| `type-h2` | H2 | `20px` | `600` (SemiBold) | `1.35` (`27px`) | Abschnittstitel in Containern und Detailansichten |
+| `type-h3` | Kartentitel / H3 | `16px` | `600` (SemiBold) | `1.4` (`22px`) | Titel auf Baustein- und Seminar-Karten, Unterabschnitte |
+| `type-body` | Body | `15px` | `400` (Regular) | `1.55` (`23px`) | Fließtext, Beschreibungen, Formulareingaben, Einleitungen |
+| `type-label` | Button & Badge | `13px` | `500` (Medium) | `1.3` (`17px`) | Buttons, Badges, Tags, Formularlabels, Navigationslinks |
+| `type-meta` | Metadaten / Hinweis | `13px` | `400` (Regular) | `1.45` (`19px`) | Karten-Metadaten (Dauer, Methode), Feldfehler, Fußzeilen-Hinweise |
+
+### 1.3 Abstände, Radien, Rahmen & Layout
+
+Alle Abstände basieren auf einem **4-px-Raster**.
+
+| Kategorie | Token | Wert | Verwendung |
+| --- | --- | --- | --- |
+| Abstand | `space-1` | `4px` | Enger Abstand zwischen Icon und Text oder Label und Feld |
+| Abstand | `space-2` | `8px` | Abstand zwischen Badges, Buttons in einer Gruppe, Fehlermeldung unter Feld |
+| Abstand | `space-3` | `12px` | Innenabstand vertikale Listenpunkte, kleinere Abstände in Karten |
+| Abstand | `space-4` | `16px` | Standard-Abstand zwischen Formularfeldern und Raster-Spalten (`gap`) |
+| Abstand | `space-5` | `20px` | Innenabstand einzelner Inhalts-Karten |
+| Abstand | `space-6` | `24px` | Innenabstand großer Abschnitts-Container, Abstand zwischen Abschnitten |
+| Abstand | `space-8` | `32px` | Abstand zwischen Seitenkopf und Hauptinhalt |
+| Abstand | `space-12` | `48px` | Oberer/unterer Seitenabstand auf Desktop |
+| Radius | `radius-sm` | `6px` | Navigationspunkte, Icon-Badges |
+| Radius | `radius-md` | `8px` | Buttons, Eingabefelder, Auswahlfelder, Hinweis-Banner |
+| Radius | `radius-lg` | `12px` | Abschnitts-Container, Baustein- und Seminar-Karten |
+| Radius | `radius-full` | `9999px` | Status-Badges und Themen-Tags (Pill-Form) |
+| Rahmen | `border-width` | `1px` | Standard-Rahmenstärke (`solid`) |
+| Fokus | `focus-ring` | `2px solid #1E40AF`, `outline-offset: 2px` | Tastaturfokus (`:focus-visible`) auf allen interaktiven Elementen |
+| Layout | `layout-max-width` | `1200px` | Maximale Inhaltsbreite auf Desktop, zentriert mit `space-6` Seitenrand |
+| Layout | `header-height` | `64px` | Höhe der oberen Hauptnavigation |
+
+---
+
+## 2. Grundkomponenten
+
+Jede Grundkomponente nennt ihre Varianten, Zustände, die verwendeten Tokens
+sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
+
+### 2.1 Navigation (Kopf- und Fußzeile)
+
+- **Varianten:**
+  - *Kopfzeile (Gast):* Marken-Icon + Titel „open-education“, Navigationslinks (`Startseite`, `Bausteinkatalog`, `Seminarkatalog`), Sekundär-Button `Anmelden / Registrieren`.
+  - *Kopfzeile (Angemeldet):* zusätzlich Zugänge zum persönlichen Bereich (`Meine Bausteine`, `Meine Seminare`) sowie Konto-Menü / `Abmelden`.
+  - *Fußzeile:* Plattform-Kennung links (`open-education · MAMA`), Informations- und Rechtslinks rechts (`Über MAMA`, `Hilfe / Anleitung`, `Impressum`, `Datenschutz`).
+- **Zustände (Navigationslinks):**
+  - *Standard:* Text `color-text-secondary`, Hintergrund transparent.
+  - *Hover:* Text `color-text`, Hintergrund `color-status-draft-bg`.
+  - *Aktiv (`aria-current="page"`):* Text `color-primary`, Hintergrund `color-primary-light`, Radius `radius-sm`.
+  - *Fokus:* `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-status-draft-bg`, `type-label`, `type-meta`, `header-height`, `layout-max-width`, `space-2`, `space-4`, `space-6`, `radius-sm`, `border-width`, `focus-ring`.
+
+### 2.2 Button
+
+- **Varianten:**
+  - *Primary:* Hauptaktion der Ansicht (z. B. „Veröffentlichen“, „Speichern“, „Anmelden“, „Hinzufügen“). Hintergrund `color-primary`, Text `color-on-dark`, kein Rahmen.
+  - *Secondary:* Nebenaktion (z. B. „Abbrechen“, „Vorschau“, „Anmelden / Registrieren“, „Zurück“). Hintergrund `color-surface`, Text `color-primary`, Rahmen `border-width` `color-border`.
+  - *Destructive:* Lösch- oder Entfernaktion (z. B. „Entfernen“, „Material löschen“). Hintergrund `color-status-denied-text`, Text `color-on-dark`, kein Rahmen.
+  - *Text-Link / Inline-Aktion:* Weiterführende Aktion in Karten oder Listen (z. B. „Details ansehen →“). Hintergrund transparent, Text `color-primary`.
+- **Zustände:**
+  - *Standard:* wie in der Variante beschrieben.
+  - *Hover:* Primary → `color-primary-hover`; Secondary → Hintergrund `color-primary-light`, Rahmen `color-border-strong`; Destructive → `color-status-denied-hover`; Text-Link → Unterstreichung.
+  - *Fokus:* `focus-ring`.
+  - *Aktiv (gedrückt):* leichte Abdunklung wie Hover.
+  - *Deaktiviert (`disabled`):* Deckkraft `0.5`, kein Pointer-Cursor, nicht auslösbar.
+  - *Laden (`aria-busy="true"`):* wie Deaktiviert, zusätzlich Lade-Indikator und Hinweis-Text (z. B. „Wird gespeichert …“).
+- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
+- **Maße:** Innenabstand `10px 16px` (kompakt in Listen/Karten: `6px 12px`), Mindesthöhe `38px`.
+
+### 2.3 Eingabefelder
+
+Umfasst einzeiliges Textfeld, Zahlenfeld (mit Einheit, z. B. „Dauer (Min.)“), Passwortfeld, Suchfeld, mehrzeiliges Textfeld (Textarea) sowie Auswahlfeld (Select / Mehrfachauswahl für Methode und Themen).
+
+- **Varianten:**
+  - *Text- & Passwortfeld:* Titel, E-Mail, Passwort, Zielgruppe.
+  - *Zahlenfeld:* Dauer in Minuten (`type="number"`, Schrittweite `1`, ganzzahlig > 0).
+  - *Mehrzeiliges Textfeld (Textarea):* Beschreibung, Lernziel, Ablauf.
+  - *Suchfeld:* Suche im Bausteinkatalog, im Seminarkatalog und in der Bausteinsuche beim Erstellen eines Seminars (mit Such-Icon links und optionalem Zurücksetzen-Button rechts).
+  - *Auswahlfeld (Select / Mehrfachauswahl):* Methode (Einzelauswahl), Themen (Mehrfachauswahl mit ausgewählten Themen-Tags).
+- **Aufbau:** Eindeutig verknüpftes Label (`<label for="...">`, `type-label`, `color-text`) direkt über dem Feld (`space-1` Abstand), Pflichtfeld-Kennzeichnung falls erforderlich, optionaler Hilfetext (`type-meta`, `color-text-secondary`) und Fehlermeldung (`type-meta`, `color-status-denied-text`, per `aria-describedby` verbunden) direkt unter dem Feld (`space-2`).
+- **Zustände:**
+  - *Standard:* Hintergrund `color-surface`, Text `color-text`, Platzhalter `color-text-secondary`, Rahmen `border-width` `color-border`.
+  - *Hover:* Rahmen `color-border-strong`.
+  - *Fokus:* Rahmen `color-primary`, `focus-ring`.
+  - *Fehler (`aria-invalid="true"`):* Rahmen `border-width` `color-status-denied-text`, Fehlermeldung darunter in `color-status-denied-text` (z. B. „Gib eine ganze Zahl größer als 0 ein.“).
+  - *Deaktiviert / Schreibgeschützt:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`, Rahmen `color-border`.
+- **Verwendete Tokens:** `color-surface`, `color-text`, `color-text-secondary`, `color-border`, `color-border-strong`, `color-primary`, `color-status-draft-bg`, `color-status-denied-text`, `type-label`, `type-body`, `type-meta`, `space-1`, `space-2`, `space-3`, `radius-md`, `border-width`, `focus-ring`.
+
+### 2.4 Datei-Upload & Material-Liste
+
+Für Materialien an einem Baustein (`G1.1`, `G3.1`) sowie deren Anzeige in Detailansicht und Vorschau (`G2.2`).
+
+- **Varianten:**
+  - *Upload-Bereich (Formular):* Datei-Auswahl per Button (`Secondary`), Anzeige zulässiger Dateitypen/Größe, darunter Liste der angehängten Dateien mit Dateiname, Größe und Entfernen-Aktion (`Destructive` kompakt oder Icon-Button mit Label).
+  - *Material-Liste (Detailansicht / Vorschau):* Liste der angehängten Materialien mit Datei-Icon, Dateiname und Download-/Öffnen-Link (`Text-Link`).
+- **Zustände:**
+  - *Leer:* Hinweis „Noch keine Materialien angehängt.“ (`color-text-secondary`, `type-meta`).
+  - *Auswahl / Drag-Hover:* Rahmen gestrichelt `color-primary`, Hintergrund `color-primary-light`.
+  - *Hochladen:* Fortschritts- oder Ladehinweis an der Datei.
+  - *Fehler:* Fehlermeldung direkt am Upload-Bereich in `color-status-denied-text` (z. B. unzulässiger Dateityp oder Dateigröße überschritten).
+  - *Angehängt:* Datei-Zeile in `color-surface` mit `color-border` und `radius-md`.
+- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-status-denied-text`, `type-label`, `type-meta`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
+
+### 2.5 Status-Badges & Themen-Tags
+
+Kompakte Pill-Elemente (`radius-full`, Innenabstand `4px 10px`, `type-label`).
+
+- **Varianten:**
+  - *Status „Entwurf“ / „Entwurf vorhanden“:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`.
+  - *Status „Zur Prüfung“:* Hintergrund `color-status-review-bg`, Text `color-status-review-text`.
+  - *Status „Veröffentlicht“:* Hintergrund `color-status-published-bg`, Text `color-status-published-text`.
+  - *Status „Abgelehnt“:* Hintergrund `color-status-denied-bg`, Text `color-status-denied-text`.
+  - *Kombination (veröffentlichte Fassung mit separatem Entwurf):* zwei Badges nebeneinander (`space-2`): `Veröffentlicht` + `Entwurf vorhanden`.
+  - *Themen-Tag:* Hintergrund `color-secondary-light`, Text `color-secondary` (z. B. „Medienkompetenz“).
+- **Zustände:**
+  - *Statisch (Anzeige):* nicht interaktiv, eindeutig über Text und Farbe lesbar (nicht allein über Farbe).
+  - *Entfernbar (aktiver Filter oder ausgewähltes Thema):* trägt zusätzlich ein Schließen-Icon (`×`) mit `focus-ring` und Hover-Hintergrund.
+- **Verwendete Tokens:** `color-status-draft-bg`, `color-text-secondary`, `color-status-review-bg`, `color-status-review-text`, `color-status-published-bg`, `color-status-published-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-secondary-light`, `color-secondary`, `type-label`, `space-1`, `space-2`, `radius-full`, `focus-ring`.
+
+### 2.6 Karte (Baustein- & Seminar-Karte)
+
+Zeigt einen Baustein oder ein Seminar kompakt in Katalogen, persönlichen Übersichten und der Bausteinsuche im Seminar-Formular.
+
+- **Varianten:**
+  - *Katalog-Karte (öffentlich):* oben optionales Icon-Badge (`color-primary-light`, Icon `color-primary`, `radius-sm`) neben Themen-Tag(s), darunter Titel (`type-h3`), Kurzbeschreibung (`type-body`, `color-text-secondary`, max. 3 Zeilen), Metadaten-Zeile (`type-meta`, `color-text-secondary`, z. B. Dauer `30 Min.` und Methode `Gruppenarbeit` bzw. bei Seminaren Gesamtdauer & Zielgruppe), Trennlinie (`color-border`) und Fußzeile mit `Details ansehen →` (`Text-Link`).
+  - *Eigene-Inhalte-Karte (persönlicher Bereich):* wie Katalog-Karte, zusätzlich mit Status-Badge(s) im Kopfbereich und Aktionen in der Fußzeile (z. B. „Bearbeiten“ / „Ansehen“).
+  - *Auswahl-Karte (Bausteinsuche in „Seminar erstellen“):* kompakt mit Titel, Thema, Dauer, Methode und Button `Hinzufügen` (`Primary` kompakt) bzw. Kennzeichnung `Hinzugefügt` (`Status-Badge` oder deaktivierter Button).
+- **Zustände:**
+  - *Standard:* Hintergrund `color-surface`, Rahmen `border-width` `color-border`, Radius `radius-lg`, Innenabstand `space-5`.
+  - *Hover (bei verlinkten Karten):* Rahmen `color-border-strong`.
+  - *Fokus (auf Aktionslink/Button):* `focus-ring`.
+  - *Bereits im Seminar enthalten (Auswahl-Karte):* dezenter Hintergrund `color-bg`, Button deaktiviert oder als Hinweis „Bereits hinzugefügt“.
+- **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-border-strong`, `color-primary`, `color-primary-light`, `color-secondary`, `color-secondary-light`, `color-text`, `color-text-secondary`, `type-h3`, `type-body`, `type-meta`, `type-label`, `space-2`, `space-3`, `space-4`, `space-5`, `radius-sm`, `radius-lg`, `border-width`, `focus-ring`.
+
+### 2.7 Bausteinfolge / Schritt-Liste
+
+Stellt die geordnete Reihenfolge der Bausteine eines Seminars dar (`G1.2`, `G3.4`, `G4.6`).
+
+- **Varianten:**
+  - *Planungsliste (`Seminar erstellen`):* geordnete Einträge mit Positionsnummer, Baustein-Titel, Methode, Dauer in Minuten sowie Aktionen zum Umsortieren (per Klick/Tastatur: „Nach oben“ / „Nach unten“) und „Entfernen“. Darunter Summenzeile mit berechneter **Gesamtdauer**.
+  - *Durchgeh-Ansicht (`Seminar-Detailansicht` / `Seminar-Vorschau`):* geordnete Schritt-Übersicht (z. B. nummerierte Liste oder Schritt-Leiste) plus Detailbereich für den aktuell gewählten Baustein mit Navigation `Vorheriger Baustein` / `Nächster Baustein` (`Secondary` / `Primary`).
+- **Zustände:**
+  - *Standard:* Eintrag in `color-surface`, Rahmen `color-border`, Radius `radius-md`.
+  - *Aktiv (aktueller Schritt beim Durchgehen):* Rahmen `color-primary`, Hintergrund `color-primary-light` für den Schritt-Indikator.
+  - *Leer (noch kein Baustein im Seminar):* Leerzustand mit Hinweis und Aktion zum Hinzufügen eines Bausteins.
+  - *Fokus:* `focus-ring` auf allen Sortier-, Navigations- und Entfern-Buttons.
+- **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `type-h3`, `type-body`, `type-label`, `type-meta`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
+
+### 2.8 Hinweis-Banner (Alert) & Leerzustand (Empty State)
+
+Für Systemrückmeldungen (Speichern, Veröffentlichen, Validierungs- oder Speicherfehler) sowie leere Such- oder Übersichtslisten.
+
+- **Varianten:**
+  - *Erfolg:* Hintergrund `color-status-published-bg`, Text `color-status-published-text` (z. B. nach Veröffentlichen oder Registrierung).
+  - *Hinweis / Warnung:* Hintergrund `color-status-review-bg`, Text `color-status-review-text`.
+  - *Fehler:* Hintergrund `color-status-denied-bg`, Text `color-status-denied-text` (z. B. fehlgeschlagene Anmeldung oder Speicherfehler).
+  - *Leerzustand:* zentrierter Block auf `color-surface` oder `color-bg` mit kurzer Erklärung (`type-body`, `color-text-secondary`) und optionalem Aktions-Button (z. B. „Ersten Baustein erstellen“ oder „Suche zurücksetzen“).
+- **Zustände:**
+  - *Sichtbar:* `role="status"` (Erfolg/Hinweis) bzw. `role="alert"` (Fehler) für Screenreader.
+  - *Schließbar (optional):* Schließen-Button mit `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-status-published-bg`, `color-status-published-text`, `color-status-review-bg`, `color-status-review-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-text-secondary`, `type-body`, `type-label`, `space-3`, `space-4`, `space-6`, `radius-md`, `radius-lg`, `border-width`, `focus-ring`.
+
+### 2.9 Abschnitts-Container & Metadaten-Block
+
+Strukturiert Seitenbereiche auf dem Seitenhintergrund (`color-bg`), z. B. Formulargruppen, Detailansichten (`Baustein-Detailansicht`, `Seminar-Detailansicht`) und Vorschauseiten.
+
+- **Varianten:**
+  - *Abschnitts-Container:* weiße Fläche (`color-surface`), Rahmen `color-border`, Radius `radius-lg`, Innenabstand `space-6`, Überschrift `type-h2`.
+  - *Metadaten-Block:* kompakte Schlüssel-Wert-Darstellung (`type-label` für Feldname in `color-text-secondary`, `type-body` oder Tag für Wert in `color-text`), z. B. für Zielgruppe, Gesamtdauer, Methode, Themen.
+- **Zustände:** statischer Layout-Container (kein eigener Interaktionszustand).
+- **Verwendete Tokens:** `color-bg`, `color-surface`, `color-border`, `color-text`, `color-text-secondary`, `type-h2`, `type-label`, `type-body`, `space-2`, `space-4`, `space-6`, `radius-lg`, `border-width`.
+
+### 2.10 Komponenten-Mapping auf Nuxt UI v4 (`@nuxt/ui`)
+
+Die folgende Zuordnung zeigt, auf welchen Komponenten von Nuxt UI v4 die
+Grundkomponenten in M2 aufbauen (mit unseren Design-Tokens aus Abschnitt 1 als
+Theming):
+
+| Grundkomponente | Nuxt UI v4 Komponenten | Hinweise zur Umsetzung |
+| --- | --- | --- |
+| Navigation (Kopf- & Fußzeile) | `UHeader`, `UNavigationMenu`, `UFooter` | Aktiver Link mit `color-primary-light` / `color-primary`; Gast- und Angemeldet-Varianten |
+| Button | `UButton` | Varianten `solid` (Primary/Destructive), `outline` (Secondary), `link` (Text-Link); `loading` für Ladezustand |
+| Eingabefelder | `UFormField`, `UInput`, `UTextarea`, `USelectMenu` | `UFormField` verbindet Label, Hilfetext und Validierungsfehler (`aria-invalid`, `aria-describedby`); `USelectMenu` für Methode & Themen (Mehrfachauswahl) |
+| Datei-Upload & Material-Liste | `UFileUpload` (+ `UButton` / Listen-Zeilen) | Upload-Bereich mit Typ-/Größenprüfung; angehängte Materialien als Liste mit Entfernen-/Öffnen-Aktion |
+| Status-Badges & Themen-Tags | `UBadge` | Pill-Form (`radius-full`), Status- und Themen-Farbtokens; aktive Filter mit Schließen-Aktion |
+| Karte (Baustein & Seminar) | `UCard` (+ `UBadge`, `UButton`) | Header (Icon-Badge + Themen-Tag/Status), Body (Titel, Kurzbeschreibung, Metadaten), Footer (`Details ansehen →` oder `Hinzufügen`) |
+| Bausteinfolge / Schritt-Liste | `UStepper` (Durchgeh-Ansicht) & geordnete Liste auf `UCard` + `UButton` (Planungsliste) | Tastaturbedienbares Umsortieren/Entfernen und Gesamtdauer-Zeile im Seminar-Formular; Schritt-Navigation in der Seminar-Detailansicht |
+| Hinweis-Banner & Leerzustand | `UAlert`, `UEmpty` | Semantische Farb-Tokens für Erfolg/Hinweis/Fehler; `UEmpty` für leere Suchergebnisse und Übersichten |
+| Abschnitts-Container & Metadaten-Block | `UCard` (+ semantische `<dl>`-Struktur) | Einheitlicher Container (`color-surface`, `color-border`, `radius-lg`, `space-6`) für Formulare, Detailansichten und Vorschau |
+
+---
+
+## 3. Abdeckung der M2-Seiten
+
+Die folgende Übersicht zeigt, dass die definierten Grundkomponenten alle Seiten
+der Seitenstruktur (#11) abdecken, die der Durchstich M2 (#19 / #27) benötigt:
+
+| Seite (Seitenstruktur #11) | M2-Anforderungen | Verwendete Grundkomponenten |
+| --- | --- | --- |
+| Startseite | G2.2, G4.1 | Navigation, Abschnitts-Container, Suchfeld (Eingabefelder), Button, Karte |
+| Bausteinkatalog | G2.2, G4.1 | Navigation, Suchfeld (Eingabefelder), Karte, Themen-Tags, Hinweis/Leerzustand |
+| Baustein-Detailansicht | G1.1, G2.2 | Navigation, Abschnitts-Container & Metadaten-Block, Themen-Tags, Material-Liste, Button |
+| Seminarkatalog | G2.2 | Navigation, Suchfeld (Eingabefelder), Karte, Hinweis/Leerzustand |
+| Seminar-Detailansicht (inkl. Online-Durchgehen) | G1.2, G1.4, G2.2, G4.6 | Navigation, Abschnitts-Container & Metadaten-Block, Bausteinfolge (Durchgeh-Ansicht), Material-Liste, Button |
+| Anmelden & Registrieren | Z4 | Navigation, Abschnitts-Container, Eingabefelder (Text, Passwort), Button, Hinweis-Banner |
+| Übersicht (eigene Bausteine) | G2.1 | Navigation, Button, Karte (Eigene Inhalte), Status-Badges, Leerzustand |
+| Baustein erstellen | G1.1, G3.1 | Navigation, Abschnitts-Container, Eingabefelder (Text, Textarea, Zahl, Select/Mehrfachauswahl), Datei-Upload, Button, Hinweis-Banner |
+| Baustein-Vorschau | G1.1, G2.1 | Navigation, Abschnitts-Container & Metadaten-Block, Themen-Tags, Material-Liste, Button (Veröffentlichen / Zurück), Hinweis-Banner |
+| Übersicht (eigene Seminare) | G2.1 | Navigation, Button, Karte (Eigene Inhalte), Status-Badges, Leerzustand |
+| Seminar erstellen | G1.2, G1.4, G3.4 | Navigation, Abschnitts-Container, Eingabefelder (Text, Textarea, Suchfeld), Auswahl-Karten, Bausteinfolge (Planungsliste), Button, Hinweis-Banner |
+| Seminar-Vorschau | G1.2, G2.1, G4.6 | Navigation, Abschnitts-Container & Metadaten-Block, Bausteinfolge (Durchgeh-Ansicht), Button (Veröffentlichen / Zurück), Hinweis-Banner |
+
+---
+
+## 4. Grafik und Quelle
+
+[Designsystem in Figma (Design-MAMA)](https://www.figma.com/design/WQwmqoZAXi8lzYHCf7wASP/Design-MAMA?node-id=0-1)
+
+![Designsystem: Navigation, Farben, Typografie und Buttons](designsystem-farben.png)
+
+![Designsystem: Typografie, Eingabefelder, Status-Badges, Karten und Fußzeile](designsystem-komponenten.png)
