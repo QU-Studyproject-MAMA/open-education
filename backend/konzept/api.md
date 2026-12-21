@@ -59,7 +59,8 @@ im Datenmodell:
 - **Was eine Person nicht sehen darf, gibt es für sie nicht:** Das Backend antwortet mit 404,
   wie bei einer unbekannten ID. Ein Gast erfährt so nicht, dass es einen Entwurf oder eine
   ungeprüfte Version gibt. 403 gibt es nur, wenn die Person den Inhalt sieht, ihn aber nicht so
-  ändern darf.
+  ändern darf, wenn ihrer Rolle eine Operation nicht offensteht, etwa Lehrenden die Prüfung, oder
+  wenn die Anfrage nicht von der eigenen Herkunft kommt. Nichts davon verrät einen Inhalt.
 - **Katalog und Suche** zeigen je Baustein und Seminar nur die neueste veröffentlichte Version,
   die die Person sehen darf, nie einen Entwurf, und nichts Archiviertes. Direktlinks und Seminare zeigen Archiviertes weiter.
 - **Der Prüfverlauf** steht in einer Version nur für Autor:in, Beteiligte und Moderierende. Alle
@@ -89,7 +90,8 @@ Veröffentlichte Versionen ändern sich nicht; sie brauchen keinen Stand.
 Der Stand dient nur `If-Match`, nicht dem Zwischenspeichern: Eine Antwort enthält auch Teile, die
 sich ohne neues `updated_at` ändern, etwa `allowed_actions` oder `newer_version`. Antworten mit
 `ETag` tragen deshalb `Cache-Control: no-store`, und das Backend beantwortet `If-None-Match` nicht
-mit 304.
+mit 304. Auch alle übrigen Antworten hängen von der Person ab und tragen `no-store`; ob Antworten
+an Gäste zwischengespeichert werden dürfen, entscheidet die Aufgabe, die das Deployment baut.
 
 Jede Operation, die mehrere Daten schreibt, etwa ein Seminar samt seinen Duplikaten
 veröffentlichen, tut das ganz oder gar nicht.
@@ -107,8 +109,9 @@ veröffentlichen, tut das ganz oder gar nicht.
 - **Methoden und Themen** kommen als Namen. Das Backend holt den Eintrag mit diesem Namen oder legt
   ihn an ([Methoden und Themen](datenmodell.md#methoden-und-themen)).
 - **Materialien mit Datei** verweisen auf eine zuvor hochgeladene Datei
-  ([`uploadFile`](#uploadfile)). Erlaubt ist eine Datei, die die Person selbst hochgeladen hat
-  oder die schon an einem Material desselben Bausteins hängt; sonst gilt sie als unbekannt. Wer
+  ([`uploadFile`](#uploadfile)). Erlaubt ist eine Datei, die die Person selbst hochgeladen hat,
+  auch wenn andere dieselbe Datei schon vorher hochgeladen haben, oder die schon an einem Material
+  desselben Bausteins hängt; sonst gilt sie als unbekannt. Wer
   eine fremde Datei-ID kennt, kommt so nicht an die Datei.
 
 ### Fehler
@@ -146,9 +149,9 @@ erste Aufgabe, die sie braucht (#15). Die Operationen unten nennen die übrigen 
 
 Listen kommen seitenweise: `limit` (bis 100, ohne Angabe 20) und `offset` in der Anfrage,
 `items`, `total`, `limit` und `offset` in der Antwort. Ohne Treffer ist `items` leer und `total`
-0 (G4.11). Ungültige Angaben in der Anfrage, etwa `limit` über 100 oder ein unbekannter Status,
-meldet jede Liste mit `validation_failed`. Ausgenommen sind nur die Mitarbeitenden eines Inhalts;
-es sind wenige, sie kommen auf einmal.
+0 (G4.11). Nicht seitenweise kommen nur die Mitarbeitenden eines Inhalts; es sind wenige, sie
+kommen auf einmal. Ungültige Angaben in der Anfrage, etwa `limit` über 100 oder ein unbekannter
+Status, meldet jede Liste mit `validation_failed`.
 
 ## Darstellungen
 
@@ -163,11 +166,11 @@ Was die Operationen zurückgeben. Die Felder nennt das Datenmodell; hier steht, 
   `duration_minutes` oder keine, die geltende Dauer `effective_duration_minutes`, die ganze
   Bausteinversion, ob ihr Baustein archiviert ist, und für Beteiligte `newer_version`: die
   neueste veröffentlichte Version des Bausteins, wenn sie neuer ist als die verwendete.
-- **Baustein, Seminar:** ID, `archived_at`, beim Baustein das Original eines Duplikats (Baustein,
-  Version mit `number` und Titel), aber nur, wenn die Person diese Version sieht; sonst nur, dass
-  es ein Duplikat ist, die Liste der veröffentlichten Versionen, die die Person sieht,
-  je mit `number`, `published_at` und Prüfstatus, für Beteiligte die ID des Entwurfs und die Zahl
-  offener Vorschläge, dazu `allowed_actions`.
+- **Baustein, Seminar:** ID, `archived_at`, die Liste der veröffentlichten Versionen, die die
+  Person sieht, je mit `number`, `published_at` und Prüfstatus, für Beteiligte die ID des Entwurfs
+  und die Zahl offener Vorschläge, dazu `allowed_actions`. Beim Duplikat kommt das Original dazu
+  (Baustein, Version mit `number` und Titel), wenn die Person diese Version sieht; sonst steht
+  dort nur, dass es ein Duplikat ist.
 - **Treffer** in Katalog und Suche: ID von Baustein oder Seminar und Version, `number`, Titel,
   Beschreibung oder Lernziel, beim Baustein Dauer, Methode und Themen, beim Seminar geplante Dauer
   und Gesamtdauer, für Angemeldete der Prüfstatus.
@@ -223,7 +226,7 @@ Eine bestimmte Version: ältere Versionen, Vorschau eines Entwurfs, Vergleich be
 
 Lädt die Datei eines Materials herunter (G1.3).
 
-- Aus: die Datei mit ihrem Medientyp und `X-Content-Type-Options: nosniff`, als Anhang
+- Aus: die Datei mit ihrem Medientyp und `X-Content-Type-Options: nosniff`, zum Herunterladen
   (`Content-Disposition: attachment`) unter `file_name`, bereinigt um Pfade und Steuerzeichen.
 - Fehler: `not_found`, auch für ein Material ohne Datei.
 
@@ -414,8 +417,9 @@ Dauer je Seminar anpassen, eine neue Bausteinversion übernehmen (G1.6, G3.4 bis
 `POST /api/seminars/{seminarId}/draft/publish` · Wer: Beteiligte · `If-Match`
 
 Veröffentlicht den Seminarentwurf und stellt den Prüfantrag. Entwürfe von Duplikaten darin werden
-mit veröffentlicht und beantragt. Bei freigeschalteten Lehrenden gilt die Seminarversion sofort als
-geprüft, wenn jede ihrer Bausteinversionen geprüft ist (G2.1, G2.5).
+mit veröffentlicht und beantragt; dafür muss die Person an jedem dieser Duplikate beteiligt sein,
+sonst `forbidden`. Bei freigeschalteten Lehrenden gilt die Seminarversion sofort als geprüft, wenn
+jede ihrer Bausteinversionen geprüft ist (G2.1, G2.5).
 
 - Aus: die veröffentlichte Seminarversion mit `number`, `published_at` und Prüfstatus.
 - Fehler: `not_found`; `forbidden`; `incomplete`, auch für fehlende Pflichtangaben der Duplikate
@@ -625,8 +629,7 @@ Löscht das eigene Konto wie im Datenmodell
 
 - Ein: das Passwort, zur Bestätigung.
 - Aus: 204.
-- Fehler: `validation_failed`, auch für ein falsches Passwort; `forbidden` für das letzte
-  Admin-Konto, damit jemand Moderierende ernennen kann.
+- Fehler: `validation_failed`, auch für ein falsches Passwort.
 
 #### `listUsers`
 
@@ -794,7 +797,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    actor V as Vorschlagende
+    actor V as vorschlagende Person
     actor E as Eigentümerin
     participant B as Backend
     V->>B: POST /api/blocks/{bid}/proposals (Begründung, Inhalt)
@@ -840,7 +843,7 @@ sequenceDiagram
 | Keine Versionsnummer im Pfad | [Stil](#stil) |
 | Fehlerform nach RFC 9457 mit Kennung je Fehlerfall, Gründe je Feld | [Fehler](#fehler) |
 | Gleichzeitiges Bearbeiten mit `ETag`, `If-Match`, 412 und 428 | [Gleichzeitiges Bearbeiten](#gleichzeitiges-bearbeiten); [Ablauf](#eine-gleichzeitige-änderung-wird-abgelehnt) |
-| Nicht Sichtbares als 404, 403 nur bei sichtbar, aber nicht erlaubt | [Sichtbarkeit](#sichtbarkeit) |
+| Nicht Sichtbares als 404; 403 bei sichtbar, aber nicht erlaubt, bei fehlender Rolle und fremder Herkunft | [Sichtbarkeit](#sichtbarkeit); [Anmeldung](#anmeldung-und-personenkreise) |
 | Entwürfe und Vorschläge als Ganzes speichern; Übernehmen einer neuen Version im Seminarentwurf | [Entwürfe](#entwürfe-speichern-und-veröffentlichen); `updateSeminarDraft` |
 | Entwürfe unvollständig, Pflichtfelder beim Veröffentlichen, `missing_for_publish` | [Entwürfe](#entwürfe-speichern-und-veröffentlichen); [Hinweise](#hinweise-an-andere-konzepte) |
 | Listen mit `limit`, `offset`, `total` | [Listen](#listen) |
@@ -863,7 +866,10 @@ Was beim Entwurf aufgefallen ist und in den anderen Konzepten nachgezogen werden
   zwischenspeichern (G3.10). Die Pflicht gilt erst für veröffentlichte Versionen.
 - **Datenmodell (#16):** `stored_file` hält nicht fest, wer eine Datei hochgeladen hat. Das
   braucht die Regel unter [Entwürfe](#entwürfe-speichern-und-veröffentlichen), welche Dateien ein
-  Material verwenden darf.
+  Material verwenden darf. Weil gleiche Dateien nur einmal gespeichert werden, sind es je Datei
+  mehrere Personen.
+- **Datenmodell (#16):** Verlangt das letzte Admin-Konto seine Löschung, kann danach niemand mehr
+  Moderierende ernennen (Z5). Ob das Modell das verhindert, ist eine Produktfrage.
 - **Datenmodell (#16):** Mitarbeitende werden ohne ihre Zustimmung eingetragen; eine Einladung,
   die sie annehmen, kennt das Modell nicht. Ob es eine braucht, ist eine Produktfrage.
 - **Datenmodell (#16):** Hochgeladene Dateien, die kein Material verwendet, etwa nach einem
