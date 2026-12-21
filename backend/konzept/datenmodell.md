@@ -337,9 +337,7 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
   und Themen; beim Tippen schlägt die Eingabe sie vor. Fehlt eine, geben sie einen neuen Namen
   ein. Gibt es den Namen schon, verweist die Version auf diesen Eintrag, sonst entsteht ein
   neuer. Holen oder Anlegen ist ein Schritt: Legen zwei Personen denselben Namen gleichzeitig an,
-  landen beide beim selben Eintrag, und keines der beiden Speichern scheitert daran. Der geholte
-  Eintrag bleibt bis zum Ende der speichernden Transaktion gesperrt, damit ihn niemand
-  zwischendurch löscht.
+  landen beide beim selben Eintrag.
 - **Gleiche Namen:** Namen werden ohne Leerzeichen am Rand gespeichert. Zwei Namen, die sich nur
   in Groß- und Kleinschreibung unterscheiden, sind derselbe Eintrag; es bleibt die Schreibweise,
   mit der er entstand.
@@ -351,11 +349,10 @@ zur Auswahl steht, ergibt sich aus den veröffentlichten Bausteinen.
   Methoden und Themen haben keinen eigenen Prüfverlauf; Moderierende prüfen neue Namen mit der
   Version.
 - **Ungenutzte Einträge:** Verwendet keine Version einen Eintrag mehr, etwa weil ein Entwurf einen
-  anderen Namen bekam, wird er gelöscht, in derselben Transaktion, die den letzten Verweis
-  entfernt. Sie sperrt den Eintrag dabei. Hält eine speichernde Transaktion ihn gerade, wartet
-  die Löschung und findet danach deren Verweis; läuft die Löschung schon, wartet das Holen und
-  legt danach neu an. So verweist nichts auf einen gelöschten Eintrag, und kein Speichern
-  scheitert.
+  anderen Namen bekam, wird er gelöscht.
+- **Gleichzeitiges Holen und Löschen:** Nichts verweist auf einen gelöschten Eintrag, und kein
+  Speichern scheitert daran, dass andere gleichzeitig denselben Eintrag holen, anlegen oder
+  löschen. Wie das Backend das sichert, entscheidet die Aufgabe, die es baut.
 - **Suche und Filter:** Die Suche findet Bausteine auch über die Namen ihrer Methode und Themen.
   Die Filter bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen nur die der
   Versionen, die sie in Katalog und Suche sehen: der neuesten geprüften Versionen nicht
@@ -607,6 +604,6 @@ Wortlaut in #15, bis das Board ihn übernommen hat.
 | Methoden und Themen als Tabellen mit Namen, auf die Versionen verweisen (#16) | `block_version.method_id`, `block_version_topic.topic_id` |
 | Namen gleich bis auf Groß- und Kleinschreibung und Leerzeichen am Rand; die Eingabe schlägt vorhandene vor (#16) | `method.name`, `topic.name` eindeutig |
 | Filter ohne „Andere“: sie bieten Angemeldeten die auswählbaren Methoden und Themen, Gästen die der Versionen, die sie in Katalog und Suche sehen (#16) | [Methoden und Themen](#methoden-und-themen) |
-| Holen oder Anlegen in einem Schritt, der geholte Eintrag gesperrt bis zum Ende der Transaktion; ungenutzte Einträge löscht die Transaktion, die den letzten Verweis entfernt (#16) | [Methoden und Themen](#methoden-und-themen) |
+| Holen oder Anlegen in einem Schritt; gleichzeitiges Holen und Löschen lässt kein Speichern scheitern, wie, entscheidet die Aufgabe, die es baut (#16) | [Methoden und Themen](#methoden-und-themen) |
 | Gleiche Namen aus fremden Entwürfen landen beim selben Eintrag; angeboten wird ein Eintrag erst, wenn er auswählbar ist (#16) | [Methoden und Themen](#methoden-und-themen) |
 | Methoden und Themen, die keine Version mehr verwendet, werden gelöscht (#16) | Notiz an `method`, `topic`; [Konto löschen](#ein-konto-wird-gelöscht) |
