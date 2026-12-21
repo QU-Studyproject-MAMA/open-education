@@ -5,3 +5,5 @@ mit dem Bezeichner aus der zweiten Spalte. Ein Begriff kommt hinzu, sobald er en
 
 | Begriff | Bezeichner | Bedeutung | Vermeiden |
 |---|---|---|---|
+| Angemeldete | `signed_in` | Person mit Konto und Sitzung, gleich welcher Rolle; Gegenstück zu Gast | |
+| Beteiligte | `participant` | Eigentümer:in und Mitarbeitende eines Bausteins oder Seminars | |
