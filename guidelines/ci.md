@@ -23,19 +23,21 @@ Im Regelfall dazu (Ruleset `main-freigabe`):
   eine Freigabe, die zweite ist Absprache.
 - Die Freigabe gilt für den letzten Commit. Ein neuer Commit verwirft sie, auch einer, der nur
   `main` einarbeitet. Die Autor:in fordert das Review dann erneut an
-  ([Peer-Review](workflow.md#11-peer-review)). Nach dem Einarbeiten von `main` gibt sie selbst
-  frei ([Ausnahme](#ausnahme-ohne-freigabe-mergen)).
+  ([Peer-Review](workflow.md#11-peer-review)), außer im festen Fall der
+  [Ausnahme](#ausnahme-ohne-freigabe-mergen).
 
 ## Ausnahme: ohne Freigabe mergen
 
 In Ausnahmefällen darf die Autor:in ihren PR selbst freigeben: Mitglieder beider Teams dürfen
 `main-freigabe` beim Merge eines PRs übergehen. Das entscheidet die Autor:in, nie ein Agent.
-Ein fester Fall: Kamen seit der letzten Freigabe nur Commits dazu, die `main` einarbeiten, auch
-mit gelösten Konflikten, gibt die Autor:in selbst frei, statt das Review erneut anzufordern.
+Ein fester Fall: Hatte der PR eine Freigabe und kamen seither nur Merges von `main` dazu, auch mit
+gelösten Konflikten, gibt die Autor:in selbst frei, statt das Review erneut anzufordern. Nach einem
+Rebase auf `main` gilt der feste Fall nicht.
 
 - Der PR nennt den Grund in einer Zeile `Ohne Freigabe: <Grund>`, im festen Fall
   `Ohne Freigabe: main eingearbeitet nach Freigabe an <kurzer SHA>`.
-- Das Selbstreview läuft trotzdem.
+- Die Ausnahme erspart nur die Freigabe: Das Selbstreview läuft trotzdem, `selbstreview` ist am
+  letzten Commit grün, und alle Review-Threads sind gelöst. `--admin` übergeht beides mit.
 - `main` gilt weiter: Auch in der Ausnahme geht nichts ohne PR und ohne grünes `verify`.
 
 ## selbstreview
