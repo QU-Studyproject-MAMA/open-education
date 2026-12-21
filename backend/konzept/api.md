@@ -29,7 +29,8 @@ die bauen; sie leiten ihre Operationen von hier ab. Felder heißen wie im Datenm
   Passwort, die Abmeldung und die Abfrage der Sitzung bereit. Welche Endpunkte genau, legt die
   Aufgabe fest, die Better Auth einrichtet; das Konzept beschreibt sie nicht.
 - **Angemeldet wird per Sitzungs-Cookie.** Jede Operation hier liest die Sitzung aus dem Cookie.
-  Ändernde Anfragen nimmt das Backend nur von der eigenen Herkunft an (Kopfzeile `Origin`).
+  Ändernde Anfragen nimmt das Backend nur von der eigenen Herkunft an: Fehlt die Kopfzeile
+  `Origin`, ist sie `null` oder eine fremde Herkunft, antwortet es mit 403 `forbidden`.
 - **Personenkreise,** in der Spalte *Wer* der Operationen:
   - **Gäste:** ohne Anmeldung.
   - **Angemeldete:** jedes Konto. Die Rollen sind gestuft: Moderierende dürfen alles, was
@@ -51,25 +52,32 @@ im Datenmodell:
 | Gäste | veröffentlichte Versionen, deren neuester Prüfeintrag `verified` ist |
 | Angemeldete | alle veröffentlichten Versionen |
 | Beteiligte | dazu Entwürfe und Vorschläge ihrer Bausteine und Seminare |
-| Vorschlagende | dazu ihre eigenen Vorschläge |
+| Die vorschlagende Person | dazu ihre eigenen Vorschläge |
+| Beteiligte eines Seminars | dazu die Entwürfe von Duplikaten, die ihr Seminarentwurf enthält |
+| Moderierende | dazu den Prüfverlauf jeder veröffentlichten Version, die Prüfanträge ([`listModerationRequests`](#listmoderationrequests)) und die Konten ([`listUsers`](#listusers)) |
 
 - **Was eine Person nicht sehen darf, gibt es für sie nicht:** Das Backend antwortet mit 404,
   wie bei einer unbekannten ID. Ein Gast erfährt so nicht, dass es einen Entwurf oder eine
   ungeprüfte Version gibt. 403 gibt es nur, wenn die Person den Inhalt sieht, ihn aber nicht so
   ändern darf.
-- **Katalog und Suche** zeigen je Baustein und Seminar nur die neueste Version, die die Person
-  sehen darf, und nichts Archiviertes. Direktlinks und Seminare zeigen Archiviertes weiter.
+- **Katalog und Suche** zeigen je Baustein und Seminar nur die neueste veröffentlichte Version,
+  die die Person sehen darf, nie einen Entwurf, und nichts Archiviertes. Direktlinks und Seminare zeigen Archiviertes weiter.
 - **Der Prüfverlauf** steht in einer Version nur für Autor:in, Beteiligte und Moderierende. Alle
   anderen, die die Version sehen, bekommen nur ihren aktuellen Prüfstatus.
 - **Namen von Personen** stehen nur im Prüfverlauf, bei Mitarbeitenden und bei
-  Änderungsvorschlägen, und nur für die, die diese sehen. Was Gäste sehen, nennt keine Namen.
+  Änderungsvorschlägen, und nur für die, die diese sehen. Dazu kommen das eigene Konto
+  ([`getMe`](#getme)) und für Moderierende und Admins die Konten, denen sie Rollen geben oder die
+  sie freischalten ([`listUsers`](#listusers), Z5); nur dort stehen auch E-Mail-Adressen.
+- **Gäste bekommen keine Angaben zu Personen,** weder Namen noch IDs wie `owner_id` oder
+  `author_id`. So lassen sich Inhalte nicht über eine ID einer Person zuordnen.
 
 ### Gleichzeitiges Bearbeiten
 
 Entwürfe und Vorschläge sind die einzigen Versionen, die sich ändern. Wer sie liest, bekommt
 ihren Stand als `ETag`, gebildet aus `updated_at` der Version; beim Vorschlag auch aus seinem
-Status. Wer sie ändert, veröffentlicht oder über einen Vorschlag entscheidet, schickt diesen Stand
-als `If-Match` mit:
+Status, beim Seminarentwurf auch aus `updated_at` der Entwürfe von Duplikaten darin. Wer sie
+ändert, veröffentlicht oder über einen Vorschlag entscheidet, schickt diesen Stand als `If-Match`
+mit:
 
 - Passt er, führt das Backend die Operation aus und liefert den neuen Stand.
 - Hat inzwischen jemand anderes gespeichert oder entschieden, antwortet es mit 412
@@ -77,6 +85,14 @@ als `If-Match` mit:
 - Fehlt `If-Match`, antwortet es mit 428 `precondition_required`.
 
 Veröffentlichte Versionen ändern sich nicht; sie brauchen keinen Stand.
+
+Der Stand dient nur `If-Match`, nicht dem Zwischenspeichern: Eine Antwort enthält auch Teile, die
+sich ohne neues `updated_at` ändern, etwa `allowed_actions` oder `newer_version`. Antworten mit
+`ETag` tragen deshalb `Cache-Control: no-store`, und das Backend beantwortet `If-None-Match` nicht
+mit 304.
+
+Jede Operation, die mehrere Daten schreibt, etwa ein Seminar samt seinen Duplikaten
+veröffentlichen, tut das ganz oder gar nicht.
 
 ### Entwürfe speichern und veröffentlichen
 
@@ -91,7 +107,9 @@ Veröffentlichte Versionen ändern sich nicht; sie brauchen keinen Stand.
 - **Methoden und Themen** kommen als Namen. Das Backend holt den Eintrag mit diesem Namen oder legt
   ihn an ([Methoden und Themen](datenmodell.md#methoden-und-themen)).
 - **Materialien mit Datei** verweisen auf eine zuvor hochgeladene Datei
-  ([`uploadFile`](#uploadfile)).
+  ([`uploadFile`](#uploadfile)). Erlaubt ist eine Datei, die die Person selbst hochgeladen hat
+  oder die schon an einem Material desselben Bausteins hängt; sonst gilt sie als unbekannt. Wer
+  eine fremde Datei-ID kennt, kommt so nicht an die Datei.
 
 ### Fehler
 
@@ -105,7 +123,7 @@ Pfad (etwa `materials[2].title`) und der Grund.
 | `validation_failed` | 422 | Eine Angabe ist ungültig; `errors` nennt welche. |
 | `incomplete` | 422 | Beim Veröffentlichen fehlen Pflichtangaben; `errors` nennt welche. |
 | `unauthenticated` | 401 | Die Operation verlangt eine Anmeldung. |
-| `forbidden` | 403 | Die Person sieht den Inhalt, darf diese Operation aber nicht ausführen. |
+| `forbidden` | 403 | Die Person sieht den Inhalt, darf diese Operation aber nicht ausführen, oder die Anfrage kommt nicht von der eigenen Herkunft. |
 | `not_found` | 404 | Es gibt den Inhalt nicht, oder die Person darf ihn nicht sehen. |
 | `draft_exists` | 409 | Es gibt schon einen Entwurf; die Antwort nennt seine ID. |
 | `not_published` | 409 | Die Operation braucht eine veröffentlichte Version. |
@@ -128,7 +146,9 @@ erste Aufgabe, die sie braucht (#15). Die Operationen unten nennen die übrigen 
 
 Listen kommen seitenweise: `limit` (bis 100, ohne Angabe 20) und `offset` in der Anfrage,
 `items`, `total`, `limit` und `offset` in der Antwort. Ohne Treffer ist `items` leer und `total`
-0 (G4.11).
+0 (G4.11). Ungültige Angaben in der Anfrage, etwa `limit` über 100 oder ein unbekannter Status,
+meldet jede Liste mit `validation_failed`. Ausgenommen sind nur die Mitarbeitenden eines Inhalts;
+es sind wenige, sie kommen auf einmal.
 
 ## Darstellungen
 
@@ -144,7 +164,8 @@ Was die Operationen zurückgeben. Die Felder nennt das Datenmodell; hier steht, 
   Bausteinversion, ob ihr Baustein archiviert ist, und für Beteiligte `newer_version`: die
   neueste veröffentlichte Version des Bausteins, wenn sie neuer ist als die verwendete.
 - **Baustein, Seminar:** ID, `archived_at`, beim Baustein das Original eines Duplikats (Baustein,
-  Version mit `number` und Titel), die Liste der veröffentlichten Versionen, die die Person sieht,
+  Version mit `number` und Titel), aber nur, wenn die Person diese Version sieht; sonst nur, dass
+  es ein Duplikat ist, die Liste der veröffentlichten Versionen, die die Person sieht,
   je mit `number`, `published_at` und Prüfstatus, für Beteiligte die ID des Entwurfs und die Zahl
   offener Vorschläge, dazu `allowed_actions`.
 - **Treffer** in Katalog und Suche: ID von Baustein oder Seminar und Version, `number`, Titel,
@@ -202,7 +223,8 @@ Eine bestimmte Version: ältere Versionen, Vorschau eines Entwurfs, Vergleich be
 
 Lädt die Datei eines Materials herunter (G1.3).
 
-- Aus: die Datei mit ihrem Medientyp, angeboten unter `file_name`.
+- Aus: die Datei mit ihrem Medientyp und `X-Content-Type-Options: nosniff`, als Anhang
+  (`Content-Disposition: attachment`) unter `file_name`, bereinigt um Pfade und Steuerzeichen.
 - Fehler: `not_found`, auch für ein Material ohne Datei.
 
 #### `listMyBlocks`
@@ -212,6 +234,7 @@ Lädt die Datei eines Materials herunter (G1.3).
 Übersicht der eigenen Bausteine (G2.3, G3.3).
 
 - Ein: `archived` (ohne Angabe nur nicht archivierte); `limit`, `offset`.
+- Fehler: `validation_failed`.
 - Aus: Bausteine, an denen die Person beteiligt ist, je mit ihrer Rolle (Eigentümer:in oder
   Mitarbeitende), dem Titel des Entwurfs oder der neuesten Version, der neuesten veröffentlichten
   `number` mit Prüfstatus, dem Entwurf mit `updated_at`, wenn es einen gibt, und der Zahl offener
@@ -333,6 +356,7 @@ Eine bestimmte Seminarversion: ältere Versionen und die Vorschau (G1.7, G3.11).
 Übersicht der eigenen Seminare (G2.3).
 
 - Ein: `archived`; `block_id` für die Seminare, die diesen Baustein enthalten; `limit`, `offset`.
+- Fehler: `validation_failed`.
 - Aus: wie bei `listMyBlocks`, dazu je Seminar die Zahl der Seminarbausteine, für die es eine
   neuere Bausteinversion gibt.
 
@@ -394,7 +418,9 @@ mit veröffentlicht und beantragt. Bei freigeschalteten Lehrenden gilt die Semin
 geprüft, wenn jede ihrer Bausteinversionen geprüft ist (G2.1, G2.5).
 
 - Aus: die veröffentlichte Seminarversion mit `number`, `published_at` und Prüfstatus.
-- Fehler: `not_found`; `forbidden`; `incomplete`; `archived`; `version_mismatch`;
+- Fehler: `not_found`; `forbidden`; `incomplete`, auch für fehlende Pflichtangaben der Duplikate
+  darin (Pfad etwa `items[2].block_version.duration_minutes`; ebenso in `missing_for_publish`);
+  `archived`; `version_mismatch`;
   `precondition_required`.
 
 #### `archiveSeminar`
@@ -414,7 +440,7 @@ Archiviert das Seminar (Z9).
 
 Die Methoden für Auswahl, Vorschläge beim Tippen und Filter (G4.2, Z8).
 
-- Ein: `q`, Teil des Namens, ohne Unterschied der Groß- und Kleinschreibung.
+- Ein: `q`, Teil des Namens, ohne Unterschied der Groß- und Kleinschreibung; `limit`, `offset`.
 - Aus: Methoden mit ID und Name, nach Name. Angemeldete bekommen die auswählbaren, Gäste die der
   Versionen, die sie in Katalog und Suche sehen
   ([Methoden und Themen](datenmodell.md#methoden-und-themen)).
@@ -447,6 +473,9 @@ Für Bausteine und Seminare gleich; die Pfade beginnen mit `/api/blocks/{blockId
 
 `GET …/collaborators` · Wer: Beteiligte
 
+Zeigt, wer an einem Baustein oder Seminar mitarbeitet, damit die Eigentümer:in einladen und
+entfernen kann (Z2).
+
 - Aus: Mitarbeitende mit Name, wer sie eingeladen hat und wann.
 - Fehler: `not_found`.
 
@@ -456,7 +485,8 @@ Für Bausteine und Seminare gleich; die Pfade beginnen mit `/api/blocks/{blockId
 
 Lädt eine Person zur Mitarbeit ein (Z2).
 
-- Ein: E-Mail-Adresse eines bestehenden Kontos.
+- Ein: E-Mail-Adresse eines bestehenden Kontos. Die Antwort verrät, ob es zu einer Adresse ein
+  Konto gibt; dafür braucht diese Operation ein enges Ratelimit je Person.
 - Aus: 201 mit der Person.
 - Fehler: `not_found`, auch wenn es kein solches Konto gibt; `forbidden`;
   `already_collaborator`; `validation_failed`.
@@ -482,9 +512,12 @@ Angemeldete, die nicht beteiligt sind
 Schlägt eine Änderung an einem fremden Baustein oder Seminar vor, auf Grundlage seiner neuesten
 veröffentlichten Version (Z1). Beteiligte bearbeiten stattdessen den Entwurf.
 
-- Ein: Begründung `reason` und der vollständige Inhalt wie bei einem Entwurf.
+- Ein: Begründung `reason` und der vollständige Inhalt wie bei einem Entwurf. Seminarbausteine in
+  einem Vorschlag verwenden nur veröffentlichte Bausteinversionen, keine Entwürfe von Duplikaten:
+  Ein angenommener Vorschlag wird veröffentlicht, ein Entwurf darin bliebe änderbar.
 - Aus: 201 mit dem Änderungsvorschlag und `ETag`.
-- Fehler: `not_found`; `forbidden` für Beteiligte; `not_published`; `archived`;
+- Fehler: `not_found`, auch wenn die Person keine veröffentlichte Version sieht; `forbidden` für
+  Beteiligte; `archived`;
   `validation_failed`.
 
 #### `listBlockProposals`, `listSeminarProposals`
@@ -492,9 +525,11 @@ veröffentlichten Version (Z1). Beteiligte bearbeiten stattdessen den Entwurf.
 `GET /api/blocks/{blockId}/proposals`, `GET /api/seminars/{seminarId}/proposals` · Wer:
 Angemeldete
 
+Die Vorschläge zu einem Baustein oder Seminar, über die Beteiligte entscheiden (Z1).
+
 - Ein: `status`; `limit`, `offset`.
-- Aus: Beteiligte bekommen alle Vorschläge des Inhalts, andere nur ihre eigenen.
-- Fehler: `not_found`.
+- Aus: Beteiligte bekommen alle Vorschläge des Inhalts, andere nur ihre eigenen; neueste zuerst.
+- Fehler: `not_found`; `validation_failed`.
 
 #### `listMyProposals`
 
@@ -503,17 +538,21 @@ Angemeldete
 Die eigenen Vorschläge mit ihrem Status und der Entscheidung mit Kommentar (Z1).
 
 - Ein: `status`; `limit`, `offset`.
+- Fehler: `validation_failed`.
 
 #### `getProposal`
 
-`GET /api/proposals/{proposalId}` · Wer: Vorschlagende und Beteiligte
+`GET /api/proposals/{proposalId}` · Wer: die vorschlagende Person und Beteiligte
+
+Öffnet einen Vorschlag zum Lesen, Ändern oder Entscheiden, mit der Version, auf der er beruht, zum
+Vergleich (Z1).
 
 - Aus: Änderungsvorschlag mit `ETag`.
 - Fehler: `not_found`.
 
 #### `updateProposal`
 
-`PUT /api/proposals/{proposalId}` · Wer: Vorschlagende · `If-Match`
+`PUT /api/proposals/{proposalId}` · Wer: die vorschlagende Person · `If-Match`
 
 Ändert einen offenen Vorschlag.
 
@@ -532,8 +571,8 @@ die entscheidende Person freigeschaltet, gilt er sofort als geprüft.
 
 - Ein: `accepted` oder `rejected`, Kommentar, beim Ablehnen Pflicht.
 - Aus: Änderungsvorschlag mit Entscheidung.
-- Fehler: `not_found`; `forbidden`; `proposal_decided`; `incomplete`; `validation_failed`;
-  `version_mismatch`; `precondition_required`.
+- Fehler: `not_found`; `forbidden`; `proposal_decided`; `archived`; `incomplete`;
+  `validation_failed`; `version_mismatch`; `precondition_required`.
 
 ### Prüfung
 
@@ -548,6 +587,7 @@ Was auf Prüfung wartet (Z7).
 - Ein: `type` (`block` oder `seminar`); `limit`, `offset`.
 - Aus: Versionen, deren neuester Prüfeintrag `requested` ist, die älteste zuerst, je mit Titel,
   `number`, Zeitpunkt des Antrags und bei Seminarversionen, ob jede Bausteinversion geprüft ist.
+- Fehler: `forbidden` für Lehrende; `validation_failed`.
 
 #### `moderateBlockVersion`, `moderateSeminarVersion`
 
@@ -578,14 +618,15 @@ Das eigene Konto für Profil und Menü.
 
 #### `requestAccountDeletion`
 
-`POST /api/me/deletion` · Wer: Angemeldete · ohne Seite
+`POST /api/me/deletion` · Wer: Angemeldete
 
 Löscht das eigene Konto wie im Datenmodell
 ([Ein Konto wird gelöscht](datenmodell.md#ein-konto-wird-gelöscht)) und beendet die Sitzung (Z6).
 
 - Ein: das Passwort, zur Bestätigung.
 - Aus: 204.
-- Fehler: `validation_failed`, auch für ein falsches Passwort.
+- Fehler: `validation_failed`, auch für ein falsches Passwort; `forbidden` für das letzte
+  Admin-Konto, damit jemand Moderierende ernennen kann.
 
 #### `listUsers`
 
@@ -595,6 +636,7 @@ Findet Konten, um Rollen zu vergeben und Lehrende freizuschalten (Z5).
 
 - Ein: `q` über Name und E-Mail-Adresse; `role`; `limit`, `offset`.
 - Aus: Personen mit E-Mail-Adresse, Rolle und `trusted_author`, ohne das gelöschte Konto.
+- Fehler: `forbidden` für Lehrende; `validation_failed`.
 
 #### `setUserRole`
 
@@ -626,12 +668,14 @@ und ihre Operationen. Startseite, Informationsseiten und Abmelden lesen keine Da
 |---|---|---|
 | Bausteinkatalog | Suchen, nach Methode, Dauer und Thema filtern, Filter entfernen, Treffer öffnen ([Suche](../../frontend/konzept/nutzerfluss-suche.md)) | `listBlocks`, `listMethods`, `listTopics` |
 | Baustein-Detailansicht | Direktlink öffnen, Angaben und Materialien ansehen, ältere Version ansehen ([Suche](../../frontend/konzept/nutzerfluss-suche.md), [Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getBlock`, `getBlockVersion`, `getMaterialFile` |
-| Druckansicht (Karteikarte), Export | Baustein drucken oder bearbeitbar ausgeben ([Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getBlock` oder `getBlockVersion` |
+| Druckansicht (Karteikarte), Export | Baustein drucken oder bearbeitbar ausgeben ([Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getBlock` oder `getBlockVersion`; aus der Baustein-Vorschau `getBlockDraft` |
 | Seminarkatalog | Per Suchbegriff suchen, Treffer öffnen ([Suche](../../frontend/konzept/nutzerfluss-suche.md)) | `listSeminars` |
 | Seminar-Detailansicht | Direktlink öffnen, ansehen, online in Reihenfolge durchgehen ([Suche](../../frontend/konzept/nutzerfluss-suche.md), [Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getSeminar`, `getSeminarVersion`, `getMaterialFile` |
-| Druckansicht/Handout, Export | Seminar drucken oder bearbeitbar ausgeben ([Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getSeminar` |
+| Druckansicht/Handout, Export | Seminar drucken oder bearbeitbar ausgeben ([Ausgabe](../../frontend/konzept/nutzerfluss-ausgabe.md)) | `getSeminar` oder `getSeminarVersion`; aus der Seminar-Vorschau `getSeminarDraft` |
 | Anmelden, Registrieren | Anmelden und zurückkehren | Better Auth, dann `getMe` |
 | Profil | Eigenes Konto ansehen | `getMe` |
+| Einstellungen | Löschung des eigenen Kontos verlangen | `requestAccountDeletion` |
+| Anderes Konto verwenden | Abmelden und anders anmelden | Better Auth, dann `getMe` |
 | Übersicht (eigene Bausteine) | Entwurf und veröffentlichte Version unterscheiden, neuen Status sehen ([Baustein](../../frontend/konzept/nutzerfluss-baustein.md)) | `listMyBlocks` |
 | Baustein erstellen | Angaben eintragen, Material hochladen und entfernen, als Entwurf speichern ([Baustein](../../frontend/konzept/nutzerfluss-baustein.md)) | `createBlock`, `updateBlockDraft`, `uploadFile`, `listMethods`, `listTopics` |
 | Baustein bearbeiten | Angaben ändern, Material hochladen und entfernen, als Entwurf speichern ([Baustein](../../frontend/konzept/nutzerfluss-baustein.md)) | `startBlockDraft`, `getBlockDraft`, `updateBlockDraft`, `uploadFile`, `listMethods`, `listTopics` |
@@ -644,7 +688,7 @@ und ihre Operationen. Startseite, Informationsseiten und Abmelden lesen keine Da
 
 **Ohne Seite** in der Seitenstruktur, für Z1 bis Z9: `forkBlock`, `archiveBlock`,
 `archiveSeminar`, die Operationen zu [Mitarbeit](#mitarbeit),
-[Änderungsvorschlägen](#änderungsvorschläge) und [Prüfung](#prüfung), `requestAccountDeletion`,
+[Änderungsvorschlägen](#änderungsvorschläge) und [Prüfung](#prüfung),
 `listUsers`, `setUserRole`, `setTrustedAuthor`.
 
 ## Anforderungen
@@ -808,6 +852,7 @@ sequenceDiagram
 | G1 bis G4 und Z1 bis Z9, Operationen ohne Seite gekennzeichnet | [Anforderungen](#anforderungen); [Seiten](#seiten-und-operationen) |
 | Bereich Backend, Frontend-Team prüft mit | dieses Dokument in `backend/konzept/` |
 | Stände der PRs #13, #14, #17 | Einleitung |
+| Das Inkrement wird nicht geteilt | betrifft den Umfang, nicht den Inhalt: ein Dokument |
 
 ## Hinweise an andere Konzepte
 
@@ -816,6 +861,11 @@ Was beim Entwurf aufgefallen ist und in den anderen Konzepten nachgezogen werden
 - **Datenmodell (#16):** Entwürfe brauchen leere Pflichtfelder, etwa `title`,
   `duration_minutes` und `method_id`, sonst lässt sich ein halb ausgefülltes Formular nicht
   zwischenspeichern (G3.10). Die Pflicht gilt erst für veröffentlichte Versionen.
+- **Datenmodell (#16):** `stored_file` hält nicht fest, wer eine Datei hochgeladen hat. Das
+  braucht die Regel unter [Entwürfe](#entwürfe-speichern-und-veröffentlichen), welche Dateien ein
+  Material verwenden darf.
+- **Datenmodell (#16):** Mitarbeitende werden ohne ihre Zustimmung eingetragen; eine Einladung,
+  die sie annehmen, kennt das Modell nicht. Ob es eine braucht, ist eine Produktfrage.
 - **Datenmodell (#16):** Hochgeladene Dateien, die kein Material verwendet, etwa nach einem
   abgebrochenen Formular, räumt bisher nur die Kontolöschung weg. Das Modell sollte sagen, wann sie
   sonst gelöscht werden.
