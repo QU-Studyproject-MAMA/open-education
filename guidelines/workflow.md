@@ -182,7 +182,9 @@ außerhalb der Bereiche gibt je eine Person aus beiden Teams frei. Es darf
 oder einer Begründung. Jede Korrektur geht vor dem Push durch einen neuen Selbstreview-Lauf.
 Nach dem Push fordert die Autor:in das Review bei allen erneut an, die den PR schon geprüft haben.
 Eine Freigabe gilt nur für den Stand, den die Reviewer:in geprüft hat: Kommt danach ein Commit
-dazu, braucht der PR eine neue Freigabe ([ci.md](ci.md#pflicht-für-den-merge)).
+dazu, braucht der PR eine neue Freigabe ([ci.md](ci.md#pflicht-für-den-merge)). Kamen seit der
+Freigabe nur Merges von `main` dazu, auch mit gelösten Konflikten, gibt die Autor:in selbst frei
+([ci.md](ci.md#ausnahme-ohne-freigabe-mergen)).
 
 ### 12. Merge
 
