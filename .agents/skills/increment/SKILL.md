@@ -61,8 +61,11 @@ Continue with `clarify` in the same session.
    guidelines, glossary, skills, tools), Backend, Frontend. Fill the fields of
    `.github/ISSUE_TEMPLATE/aufgabe.yml`:
    - **Title:** `Aufgabe: <increment name> (<Bereich>)`, in a Konzept increment
-     `Aufgabe: <concept>`. No other task or bug may have the same name, because its pull request
-     takes the name as its title (`guidelines/tickets.md`).
+     `Aufgabe: <concept>`. If the name exists already (a task split in two, or a task added after
+     a concept's acceptance), add what sets it apart inside the parentheses, e.g.
+     `Aufgabe: Kurs anlegen (Backend, Import)` or `Aufgabe: Datenmodell (Rollen)`. No other task
+     or bug may have the same name, because its pull request takes the name as its title
+     (`guidelines/tickets.md`).
    - **Bereich.**
    - **Auftrag:** what holds in this area afterwards. Behaviour, not approach. No file paths.
    - **Akzeptanzkriterien:** testable, as a checklist.
