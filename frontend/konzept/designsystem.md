@@ -31,17 +31,17 @@ Alle Farben sind für klaren Textkontrast auf hellen Flächen ausgelegt (WCAG AA
 | `color-text-secondary` | Sekundärtext (Figma) | `#475569` | Untertitel, Beschreibungen, Metadaten, Platzhalter, Entwurfs-Badge-Text |
 | `color-bg` | Seitenhintergrund (Figma) | `#F8FAFC` | Hintergrund der Seite außerhalb von Karten und Containern |
 | `color-surface` | Karte (Figma) | `#FFFFFF` | Karten, Eingabefelder, Kopf- und Fußzeile, Abschnitts-Container |
-| `color-border` | Rahmen (Figma) | `#E2E8F0` | Rahmen von Karten, Containern, Eingabefeldern, Sekundär-Buttons und Trennlinien |
-| `color-border-strong` | Rahmen · Aktiv *(Ergänzung)* | `#64748B` | Hover-Rahmen bei Eingabefeldern und Sekundär-Buttons (Kontrast ≥ 3:1 auf `color-surface` nach WCAG 2.1 AA 1.4.11) |
-| `color-status-draft-bg` | Entwurf (Figma) | `#F1F5F9` | Hintergrund für Status-Badges „Entwurf“ und „Entwurf vorhanden“ |
-| `color-status-review-bg` | Prüfung · Hintergrund (Figma) | `#FEF3C7` | Hintergrund für Status-Badge „Zur Prüfung“ und Hinweis-Banner |
-| `color-status-review-text` | Prüfung · Text (Figma) | `#92400E` | Textfarbe für Status-Badge „Zur Prüfung“ und Warnhinweise |
+| `color-border` | Rahmen (Figma) | `#E2E8F0` | Rahmen von Karten, Containern, Sekundär-Buttons, deaktivierten Eingabefeldern und Trennlinien |
+| `color-border-strong` | Rahmen · Stark *(Ergänzung)* | `#64748B` | Standard-Rahmen von Eingabefeldern (Kontrast 4,76:1 auf `color-surface`, ≥ 3:1 nach WCAG 2.1 AA 1.4.11) sowie Hover-Rahmen bei Karten und Sekundär-Buttons |
+| `color-status-draft-bg` | Entwurf (Figma) | `#F1F5F9` | Hintergrund für Status-Badges „Entwurf“ und „Entwurf vorhanden“ sowie deaktivierte Eingabefelder |
+| `color-warning-bg` | Warnung · Hintergrund *(Figma: Prüfung · Hintergrund)* | `#FEF3C7` | Hintergrund für Hinweis- und Warn-Banner |
+| `color-warning-text` | Warnung · Text *(Figma: Prüfung · Text)* | `#92400E` | Textfarbe für Warnhinweise |
 | `color-status-published-bg` | Veröffentlicht · Hintergrund (Figma) | `#DCFCE7` | Hintergrund für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
 | `color-status-published-text` | Veröffentlicht · Text (Figma) | `#166534` | Textfarbe für Status-Badge „Veröffentlicht“ und Erfolgsmeldungen |
-| `color-status-denied-bg` | Abgelehnt · Hintergrund (Figma) | `#FEE2E2` | Hintergrund für Status-Badge „Abgelehnt“ und Fehler-Banner |
-| `color-status-denied-text` | Abgelehnt · Text (Figma) | `#991B1B` | Textfarbe für Status-Badge „Abgelehnt“, Destructive-Button, Fehlerrahmen und Feld-Fehlermeldungen |
-| `color-status-denied-hover` | Abgelehnt · Hover *(Ergänzung)* | `#7F1D1D` | Hover- und Lade-Zustand für Destructive-Buttons |
-| `color-on-dark` | Text auf dunklem Grund *(Ergänzung)* | `#FFFFFF` | Textfarbe auf `color-primary`, `color-primary-hover`, `color-status-denied-text` und `color-status-denied-hover` |
+| `color-error-bg` | Fehler · Hintergrund *(Figma: Abgelehnt · Hintergrund)* | `#FEE2E2` | Hintergrund für Fehler-Banner |
+| `color-error-text` | Fehler · Text *(Figma: Abgelehnt · Text)* | `#991B1B` | Textfarbe für Fehler-Banner, Destructive-Button, Fehlerrahmen und Feld-Fehlermeldungen |
+| `color-error-hover` | Fehler · Hover *(Ergänzung)* | `#7F1D1D` | Hover- und Lade-Zustand für Destructive-Buttons |
+| `color-on-dark` | Text auf dunklem Grund *(Ergänzung)* | `#FFFFFF` | Textfarbe auf `color-primary`, `color-primary-hover`, `color-error-text` und `color-error-hover` |
 
 ### 1.2 Typografie
 
@@ -90,10 +90,13 @@ sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
 
 ### 2.1 Navigation (Kopf- und Fußzeile)
 
+Die Navigation folgt einheitlich den Bezeichnungen der Seitenstruktur (#11):
+
 - **Varianten:**
   - *Kopfzeile (Gast):* Marken-Icon + Titel „open-education“, Navigationslinks (`Startseite`, `Bausteinkatalog`, `Seminarkatalog`), Sekundär-Button `Anmelden / Registrieren`.
-  - *Kopfzeile (Angemeldet):* zusätzlich Zugänge zum persönlichen Bereich (`Meine Bausteine`, `Meine Seminare`) sowie Konto-Menü / `Abmelden`.
+  - *Kopfzeile (Angemeldet):* dieselben öffentlichen Einträge, ergänzt um die persönlichen Bereiche gemäß Seitenstruktur (`Meine Bausteine`, `Meine Seminare`) sowie Konto-Menü / `Abmelden`.
   - *Fußzeile:* Plattform-Kennung links (`open-education · MAMA`), Informations- und Rechtslinks rechts (`Über MAMA`, `Hilfe / Anleitung`, `Impressum`, `Datenschutz`).
+- **Hinweis zum Figma-Export (`designsystem-farben.png`):** Die im Exportbild gezeigten Navigationspunkte „Mein Bereich“, „Prüfungs-Queue“ und „Design-System“ dienen ausschließlich der Prototyp- bzw. Designsystem-Dokumentation und sind nicht Teil der M2-Plattformnavigation. Für M2 gelten verbindlich die oben genannten Bezeichnungen der Seitenstruktur (#11).
 - **Zustände (Kopfzeilen-Links):**
   - *Standard:* Text `color-text-secondary`, Hintergrund transparent.
   - *Hover:* Text `color-text`, Hintergrund `color-status-draft-bg`.
@@ -110,36 +113,36 @@ sowie kurze Hinweise zu Bedienung und Barrierefreiheit.
 - **Varianten:**
   - *Primary:* Hauptaktion der Ansicht (z. B. „Veröffentlichen“, „Speichern“, „Anmelden“, „Hinzufügen“). Hintergrund `color-primary`, Text `color-on-dark`, kein Rahmen.
   - *Secondary:* Nebenaktion (z. B. „Abbrechen“, „Vorschau“, „Anmelden / Registrieren“, „Zurück“). Hintergrund `color-surface`, Text `color-primary`, Rahmen `border-width` `color-border`.
-  - *Destructive:* Lösch- oder Entfernaktion (z. B. „Entfernen“, „Material löschen“). Hintergrund `color-status-denied-text`, Text `color-on-dark`, kein Rahmen.
+  - *Destructive:* Lösch- oder Entfernaktion (z. B. „Entfernen“, „Material löschen“). Hintergrund `color-error-text`, Text `color-on-dark`, kein Rahmen.
   - *Text-Link / Inline-Aktion:* Weiterführende Aktion in Karten oder Listen (z. B. „Details ansehen →“). Hintergrund transparent, Text `color-primary`.
 - **Zustände:**
   - *Standard:* wie in der Variante beschrieben.
-  - *Hover:* Primary → `color-primary-hover`; Secondary → Hintergrund `color-primary-light`, Rahmen `color-border-strong`; Destructive → `color-status-denied-hover`; Text-Link → Unterstreichung.
+  - *Hover:* Primary → `color-primary-hover`; Secondary → Hintergrund `color-primary-light`, Rahmen `color-border-strong`; Destructive → `color-error-hover`; Text-Link → Unterstreichung.
   - *Fokus:* `focus-ring`.
   - *Aktiv (gedrückt):* leichte Abdunklung wie Hover.
   - *Deaktiviert (`disabled`):* Deckkraft `0.5`, kein Pointer-Cursor, nicht auslösbar.
-  - *Laden (`aria-busy="true"`):* nicht erneut auslösbar, volle Deckkraft (`1.0`, damit der Hinweistext Kontrast ≥ 4,5:1 behält) mit Hover-Farbe der jeweiligen Variante (`color-primary-hover`, `color-primary-light` bzw. `color-status-denied-hover`), Lade-Indikator und Hinweistext (z. B. „Wird gespeichert …“).
-- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-border`, `color-border-strong`, `color-status-denied-text`, `color-status-denied-hover`, `color-on-dark`, `type-label`, `space-1`, `space-2`, `space-3`, `space-4`, `control-height-md`, `control-height-sm`, `radius-md`, `border-width`, `focus-ring`.
+  - *Laden (`aria-busy="true"`):* nicht erneut auslösbar, volle Deckkraft (`1.0`, damit der Hinweistext Kontrast ≥ 4,5:1 behält) mit Hover-Farbe der jeweiligen Variante (`color-primary-hover`, `color-primary-light` bzw. `color-error-hover`), Lade-Indikator und Hinweistext (z. B. „Wird gespeichert …“).
+- **Verwendete Tokens:** `color-primary`, `color-primary-hover`, `color-primary-light`, `color-surface`, `color-border`, `color-border-strong`, `color-error-text`, `color-error-hover`, `color-on-dark`, `type-label`, `space-1`, `space-2`, `space-3`, `space-4`, `control-height-md`, `control-height-sm`, `radius-md`, `border-width`, `focus-ring`.
 - **Maße:** Innenabstand `space-2` vertikal / `space-4` horizontal (`8px 16px`), Mindesthöhe `control-height-md` (`40px`); kompakt in Listen/Karten: `space-1` vertikal / `space-3` horizontal (`4px 12px`), Mindesthöhe `control-height-sm` (`32px`).
 
 ### 2.3 Eingabefelder
 
-Umfasst einzeiliges Textfeld, Zahlenfeld (mit Einheit, z. B. „Dauer (Min.)“), Passwortfeld, Suchfeld, mehrzeiliges Textfeld (Textarea) sowie Auswahlfeld (Select / Mehrfachauswahl für Methode und Themen).
+Umfasst einzeiliges Textfeld, Zahlenfeld (mit Einheit, z. B. „Dauer (Min.)“), Passwortfeld, Suchfeld, mehrzeiliges Textfeld (Textarea) sowie Auswahlfeld (Einzelauswahl für Methode, Mehrfachauswahl für Themen).
 
 - **Varianten:**
   - *Text- & Passwortfeld:* Titel, E-Mail, Passwort, Zielgruppe.
   - *Zahlenfeld:* Dauer in Minuten (`type="number"`, Schrittweite `1`, ganzzahlig > 0).
   - *Mehrzeiliges Textfeld (Textarea):* Beschreibung, Lernziel, Ablauf.
   - *Suchfeld:* Suche im Bausteinkatalog, im Seminarkatalog und in der Bausteinsuche beim Erstellen eines Seminars (mit Such-Icon links und optionalem Zurücksetzen-Button rechts).
-  - *Auswahlfeld (Select / Mehrfachauswahl):* Methode (Einzelauswahl), Themen (Mehrfachauswahl mit ausgewählten Themen-Tags).
-- **Aufbau:** Eindeutig verknüpftes Label (`<label for="...">`, `type-label`, `color-text`) direkt über dem Feld (`space-1` Abstand), Pflichtfeld-Kennzeichnung falls erforderlich, optionaler Hilfetext (`type-meta`, `color-text-secondary`) und Fehlermeldung (`type-meta`, `color-status-denied-text`, per `aria-describedby` verbunden) direkt unter dem Feld (`space-2`).
+  - *Auswahlfeld:* **Methode** als Einzelauswahl (Select), **Themen** als Mehrfachauswahl (Multi-Select mit ausgewählten Themen-Tags).
+- **Aufbau:** Eindeutig verknüpftes Label (`<label for="...">`, `type-label`, `color-text`) direkt über dem Feld (`space-1` Abstand), Pflichtfeld-Kennzeichnung falls erforderlich, optionaler Hilfetext (`type-meta`, `color-text-secondary`) und Fehlermeldung (`type-meta`, `color-error-text`, per `aria-describedby` verbunden) direkt unter dem Feld (`space-2`).
 - **Zustände:**
-  - *Standard:* Hintergrund `color-surface`, Text `color-text`, Platzhalter `color-text-secondary`, Rahmen `border-width` `color-border`.
-  - *Hover:* Rahmen `color-border-strong`.
+  - *Standard:* Hintergrund `color-surface`, Text `color-text`, Platzhalter `color-text-secondary`, Rahmen `border-width` `color-border-strong` (`#64748B`, Kontrast 4,76:1 auf `color-surface`, damit auch leere Eingabefelder klar abgrenzbar sind; weicht zugunsten von WCAG 2.1 AA 1.4.11 vom helleren `#E2E8F0`-Rahmen im Figma-Export ab).
+  - *Hover:* Rahmen `color-text-secondary` (`#475569`).
   - *Fokus:* Rahmen `color-primary`, `focus-ring`.
-  - *Fehler (`aria-invalid="true"`):* Rahmen `border-width` `color-status-denied-text`, Fehlermeldung darunter in `color-status-denied-text` (z. B. „Gib eine ganze Zahl größer als 0 ein.“).
+  - *Fehler (`aria-invalid="true"`):* Rahmen `border-width` `color-error-text`, Fehlermeldung darunter in `color-error-text` (z. B. „Gib eine ganze Zahl größer als 0 ein.“).
   - *Deaktiviert / Schreibgeschützt:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`, Rahmen `color-border`.
-- **Verwendete Tokens:** `color-surface`, `color-text`, `color-text-secondary`, `color-border`, `color-border-strong`, `color-primary`, `color-status-draft-bg`, `color-status-denied-text`, `type-label`, `type-body`, `type-meta`, `space-1`, `space-2`, `space-3`, `control-height-md`, `radius-md`, `border-width`, `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-text`, `color-text-secondary`, `color-border`, `color-border-strong`, `color-primary`, `color-status-draft-bg`, `color-error-text`, `type-label`, `type-body`, `type-meta`, `space-1`, `space-2`, `space-3`, `control-height-md`, `radius-md`, `border-width`, `focus-ring`.
 - **Maße:** Einzeilige Eingabe-, Zahlen-, Such- und Auswahlfelder nutzen die Mindesthöhe `control-height-md` (`40px`) mit Innenabstand `space-2` vertikal / `space-3` horizontal (`8px 12px`).
 
 ### 2.4 Datei-Upload & Material-Liste
@@ -153,39 +156,38 @@ Für Materialien an einem Baustein (`G1.1`, `G3.1`) sowie deren Anzeige in Detai
   - *Leer:* Hinweis „Noch keine Materialien angehängt.“ (`color-text-secondary`, `type-meta`).
   - *Auswahl / Drag-Hover:* Rahmen gestrichelt `color-primary`, Hintergrund `color-primary-light`.
   - *Hochladen:* Fortschritts- oder Ladehinweis an der Datei.
-  - *Fehler:* Fehlermeldung direkt am Upload-Bereich in `color-status-denied-text` (z. B. unzulässiger Dateityp oder Dateigröße überschritten).
+  - *Fehler:* Fehlermeldung direkt am Upload-Bereich in `color-error-text` (z. B. unzulässiger Dateityp oder Dateigröße überschritten).
   - *Angehängt:* Datei-Zeile in `color-surface` mit `color-border` und `radius-md`.
-- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-status-denied-text`, `type-label`, `type-meta`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `color-error-text`, `type-label`, `type-meta`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
 
 ### 2.5 Status-Badges & Themen-Tags
 
-Kompakte Pill-Elemente (`radius-full`, Innenabstand `space-1` vertikal / `space-3` horizontal, `type-label`).
+Kompakte Pill-Elemente (`radius-full`, Innenabstand `space-1` vertikal / `space-3` horizontal, `type-label`). Da Lehrende eigene Inhalte in der Erstversion selbst veröffentlichen (`G2.1`) und keine Moderations- oder Freigabe-Queue vorgesehen ist, decken die Status-Badges den M2-Umfang ab.
 
 - **Varianten:**
   - *Status „Entwurf“ / „Entwurf vorhanden“:* Hintergrund `color-status-draft-bg`, Text `color-text-secondary`.
-  - *Status „Zur Prüfung“:* Hintergrund `color-status-review-bg`, Text `color-status-review-text`.
   - *Status „Veröffentlicht“:* Hintergrund `color-status-published-bg`, Text `color-status-published-text`.
-  - *Status „Abgelehnt“:* Hintergrund `color-status-denied-bg`, Text `color-status-denied-text`.
   - *Kombination (veröffentlichte Fassung mit separatem Entwurf):* zwei Badges nebeneinander (`space-2`): `Veröffentlicht` + `Entwurf vorhanden`.
   - *Themen-Tag:* Hintergrund `color-secondary-light`, Text `color-secondary` (z. B. „Medienkompetenz“).
+- **Hinweis zum Figma-Export (`designsystem-komponenten.png`):** Die im Exportbild zusätzlich dargestellten Status-Badges „Zur Prüfung“ und „Abgelehnt“ entfallen für M2; ihre Farbtokens werden als `color-warning-*` und `color-error-*` für Warn- und Fehlermeldungen (Abschnitt 2.2, 2.3, 2.4, 2.8) verwendet.
 - **Zustände:**
   - *Statisch (Anzeige):* nicht interaktiv, eindeutig über Text und Farbe lesbar (nicht allein über Farbe).
   - *Entfernbar (aktiver Filter oder ausgewähltes Thema):* trägt zusätzlich ein Schließen-Icon (`×`) mit `focus-ring`; im Hover-Zustand erhält die Pill einen Rahmen `border-width` `color-border-strong` (Status-Badges) bzw. `border-width` `color-secondary` (Themen-Tag).
-- **Verwendete Tokens:** `color-status-draft-bg`, `color-text-secondary`, `color-status-review-bg`, `color-status-review-text`, `color-status-published-bg`, `color-status-published-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-secondary-light`, `color-secondary`, `color-border-strong`, `border-width`, `type-label`, `space-1`, `space-2`, `space-3`, `radius-full`, `focus-ring`.
+- **Verwendete Tokens:** `color-status-draft-bg`, `color-text-secondary`, `color-status-published-bg`, `color-status-published-text`, `color-secondary-light`, `color-secondary`, `color-border-strong`, `border-width`, `type-label`, `space-1`, `space-2`, `space-3`, `radius-full`, `focus-ring`.
 
 ### 2.6 Karte (Baustein- & Seminar-Karte)
 
 Zeigt einen Baustein oder ein Seminar kompakt in Katalogen, persönlichen Übersichten und der Bausteinsuche im Seminar-Formular.
 
 - **Varianten:**
-  - *Katalog-Karte (öffentlich):* oben optionales Icon-Badge (`color-primary-light`, Icon `color-primary`, `radius-sm`) neben Themen-Tag(s), darunter Titel (`type-h3`), Kurzbeschreibung (`type-body`, `color-text-secondary`, max. 3 Zeilen), Metadaten-Zeile (`type-meta`, `color-text-secondary`, z. B. Dauer `30 Min.` und Methode `Gruppenarbeit` bzw. bei Seminaren Gesamtdauer & Zielgruppe), Trennlinie (`color-border`) und Fußzeile mit `Details ansehen →` (`Text-Link`).
+  - *Katalog-Karte (öffentlich):* oben optionales Icon-Badge (`color-primary-light`, Icon `color-primary`, `radius-sm`) neben Themen-Tag(s), darunter Titel (`type-h3`), Kurzbeschreibung (`type-body`, `color-text-secondary`, max. 3 Zeilen; bei Bausteinen die Beschreibung, bei Seminaren das Lernziel, da Seminare kein separates Beschreibungsfeld haben), Metadaten-Zeile (`type-meta`, `color-text-secondary`, z. B. Dauer `30 Min.` und Methode `Gruppenarbeit` bzw. bei Seminaren Gesamtdauer & Zielgruppe), Trennlinie (`color-border`) und Fußzeile mit `Details ansehen →` (`Text-Link`).
   - *Eigene-Inhalte-Karte (persönlicher Bereich):* wie Katalog-Karte, zusätzlich mit Status-Badge(s) im Kopfbereich und Aktionen in der Fußzeile (z. B. „Bearbeiten“ / „Ansehen“).
-  - *Auswahl-Karte (Bausteinsuche in „Seminar erstellen“):* kompakt mit Titel, Thema, Dauer, Methode und Button `Hinzufügen` (`Primary` kompakt) bzw. Kennzeichnung `Hinzugefügt` (`Status-Badge` oder deaktivierter Button).
+  - *Auswahl-Karte (Bausteinsuche in „Seminar erstellen“):* kompakt mit Titel, Thema, Dauer, Methode und Button `Hinzufügen` (`Primary` kompakt) sowie Kennzeichnung, falls der Baustein bereits im Seminar enthalten ist (siehe Abschnitt *Offene fachliche Frage*).
 - **Zustände:**
   - *Standard:* Hintergrund `color-surface`, Rahmen `border-width` `color-border`, Radius `radius-lg`, Innenabstand `space-5`.
   - *Hover (bei verlinkten Karten):* Rahmen `color-border-strong`.
   - *Fokus (auf Aktionslink/Button):* `focus-ring`.
-  - *Bereits im Seminar enthalten (Auswahl-Karte):* dezenter Hintergrund `color-bg`, Button deaktiviert oder als Hinweis „Bereits hinzugefügt“.
+  - *Bereits im Seminar enthalten (Auswahl-Karte):* dezenter Hintergrund `color-bg`; je nach Klärung der offenen Frage (Abschnitt 5) bleibt `Hinzufügen` mit Zähler-Hinweis (z. B. „Bereits im Seminar (1×)“) aktiv oder wird deaktiviert bzw. durch den Hinweis „Bereits hinzugefügt“ ersetzt.
 - **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-border-strong`, `color-primary`, `color-primary-light`, `color-secondary`, `color-secondary-light`, `color-text`, `color-text-secondary`, `type-h3`, `type-body`, `type-meta`, `type-label`, `space-2`, `space-3`, `space-4`, `space-5`, `radius-sm`, `radius-lg`, `border-width`, `focus-ring`.
 
 ### 2.7 Bausteinfolge / Schritt-Liste
@@ -194,10 +196,10 @@ Stellt die geordnete Reihenfolge der Bausteine eines Seminars dar (`G1.2`, `G3.4
 
 - **Varianten:**
   - *Planungsliste (`Seminar erstellen`):* geordnete Einträge mit Positionsnummer, Baustein-Titel, Methode, Dauer in Minuten sowie Aktionen zum Umsortieren (per Klick/Tastatur: „Nach oben“ / „Nach unten“) und „Entfernen“. Darunter Summenzeile mit berechneter **Gesamtdauer**.
-  - *Durchgeh-Ansicht (`Seminar-Detailansicht` / `Seminar-Vorschau`):* geordnete Schritt-Übersicht (z. B. nummerierte Liste oder Schritt-Leiste) plus Detailbereich für den aktuell gewählten Baustein mit Navigation `Vorheriger Baustein` / `Nächster Baustein` (`Secondary` / `Primary`).
+  - *Durchgeh-Ansicht (`Seminar-Detailansicht` / `Seminar-Vorschau`):* geordnete Schritt-Übersicht (z. B. nummerierte Liste oder Schritt-Leiste) mit textlicher Positionsanzeige (z. B. „Aktueller Baustein – 3 von 7“) plus Detailbereich für den aktuell gewählten Baustein mit Navigation `Vorheriger Baustein` / `Nächster Baustein` (`Secondary` / `Primary`).
 - **Zustände:**
   - *Standard:* Eintrag in `color-surface`, Rahmen `color-border`, Radius `radius-md`.
-  - *Aktiv (aktueller Schritt beim Durchgehen):* Rahmen `color-primary`, Hintergrund `color-primary-light` für den Schritt-Indikator.
+  - *Aktiv (aktueller Schritt beim Durchgehen, `aria-current="step"`):* Rahmen `color-primary`, Hintergrund `color-primary-light` für den Schritt-Indikator, Schriftschnitt `600` (SemiBold) sowie explizite textliche Kennzeichnung (z. B. „Aktueller Baustein – 3 von 7“), damit der Fortschritt nicht allein über Farbe vermittelt wird.
   - *Leer (noch kein Baustein im Seminar):* Leerzustand mit Hinweis und Aktion zum Hinzufügen eines Bausteins.
   - *Fokus:* `focus-ring` auf allen Sortier-, Navigations- und Entfern-Buttons.
 - **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-primary`, `color-primary-light`, `color-text`, `color-text-secondary`, `type-h3`, `type-body`, `type-label`, `type-meta`, `space-2`, `space-3`, `space-4`, `radius-md`, `border-width`, `focus-ring`.
@@ -208,13 +210,13 @@ Für Systemrückmeldungen (Speichern, Veröffentlichen, Validierungs- oder Speic
 
 - **Varianten:**
   - *Erfolg:* Hintergrund `color-status-published-bg`, Text `color-status-published-text` (z. B. nach Veröffentlichen oder Registrierung).
-  - *Hinweis / Warnung:* Hintergrund `color-status-review-bg`, Text `color-status-review-text`.
-  - *Fehler:* Hintergrund `color-status-denied-bg`, Text `color-status-denied-text` (z. B. fehlgeschlagene Anmeldung oder Speicherfehler).
+  - *Hinweis / Warnung:* Hintergrund `color-warning-bg`, Text `color-warning-text`.
+  - *Fehler:* Hintergrund `color-error-bg`, Text `color-error-text` (z. B. fehlgeschlagene Anmeldung oder Speicherfehler).
   - *Leerzustand:* zentrierter Block auf `color-surface` oder `color-bg` mit kurzer Erklärung (`type-body`, `color-text-secondary`) und optionalem Aktions-Button (z. B. „Ersten Baustein erstellen“ oder „Suche zurücksetzen“).
 - **Zustände:**
   - *Sichtbar:* `role="status"` (Erfolg/Hinweis) bzw. `role="alert"` (Fehler) für Screenreader.
   - *Schließbar (optional):* Schließen-Button mit `focus-ring`.
-- **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-status-published-bg`, `color-status-published-text`, `color-status-review-bg`, `color-status-review-text`, `color-status-denied-bg`, `color-status-denied-text`, `color-text-secondary`, `type-body`, `type-label`, `space-3`, `space-4`, `space-6`, `radius-md`, `radius-lg`, `border-width`, `focus-ring`.
+- **Verwendete Tokens:** `color-surface`, `color-bg`, `color-border`, `color-status-published-bg`, `color-status-published-text`, `color-warning-bg`, `color-warning-text`, `color-error-bg`, `color-error-text`, `color-text-secondary`, `type-body`, `type-label`, `space-3`, `space-4`, `space-6`, `radius-md`, `radius-lg`, `border-width`, `focus-ring`.
 
 ### 2.9 Abschnitts-Container & Metadaten-Block
 
@@ -236,7 +238,7 @@ Theming):
 | --- | --- | --- |
 | Navigation (Kopf- & Fußzeile) | `UHeader`, `UNavigationMenu`, `UFooter` | Aktiver Link mit `color-primary-light` / `color-primary`; Gast- und Angemeldet-Varianten |
 | Button | `UButton` | Varianten `solid` (Primary/Destructive), `outline` (Secondary), `link` (Text-Link); `loading` für Ladezustand |
-| Eingabefelder | `UFormField`, `UInput`, `UTextarea`, `USelectMenu` | `UFormField` verbindet Label, Hilfetext und Validierungsfehler (`aria-invalid`, `aria-describedby`); `USelectMenu` für Methode & Themen (Mehrfachauswahl) |
+| Eingabefelder | `UFormField`, `UInput`, `UTextarea`, `USelectMenu` | `UFormField` verbindet Label, Hilfetext und Validierungsfehler (`aria-invalid`, `aria-describedby`); `USelectMenu` als Einzelauswahl für Methode (ohne `multiple`) und als Mehrfachauswahl für Themen (mit `multiple`) |
 | Datei-Upload & Material-Liste | `UFileUpload` (+ `UButton` / Listen-Zeilen) | Upload-Bereich mit Typ-/Größenprüfung; angehängte Materialien als Liste mit Entfernen-/Öffnen-Aktion |
 | Status-Badges & Themen-Tags | `UBadge` | Pill-Form (`radius-full`), Status- und Themen-Farbtokens; aktive Filter mit Schließen-Aktion |
 | Karte (Baustein & Seminar) | `UCard` (+ `UBadge`, `UButton`) | Header (Icon-Badge + Themen-Tag/Status), Body (Titel, Kurzbeschreibung, Metadaten), Footer (`Details ansehen →` oder `Hinzufügen`) |
@@ -264,7 +266,7 @@ der Seitenstruktur (#11) abdecken, die der Durchstich M2 (#19 / #27) benötigt:
 | Baustein-Vorschau | G1.1, G2.1 | Navigation, Abschnitts-Container & Metadaten-Block, Themen-Tags, Material-Liste, Button (Veröffentlichen / Zurück), Hinweis-Banner |
 | Übersicht (eigene Seminare) | G2.1 | Navigation, Button, Karte (Eigene Inhalte), Status-Badges, Leerzustand |
 | Seminar erstellen | G1.2, G1.4, G3.4 | Navigation, Abschnitts-Container, Eingabefelder (Text, Textarea, Suchfeld), Auswahl-Karten, Bausteinfolge (Planungsliste), Button, Hinweis-Banner |
-| Seminar-Vorschau | G1.2, G2.1, G4.6 | Navigation, Abschnitts-Container & Metadaten-Block, Bausteinfolge (Durchgeh-Ansicht), Button (Veröffentlichen / Zurück), Hinweis-Banner |
+| Seminar-Vorschau | G1.2, G2.1, G4.6 | Navigation, Abschnitts-Container & Metadaten-Block, Bausteinfolge (Durchgeh-Ansicht), Material-Liste, Button (Veröffentlichen / Zurück), Hinweis-Banner |
 
 ---
 
@@ -275,3 +277,9 @@ der Seitenstruktur (#11) abdecken, die der Durchstich M2 (#19 / #27) benötigt:
 ![Designsystem: Navigation, Farben, Typografie und Buttons](designsystem-farben.png)
 
 ![Designsystem: Typografie, Eingabefelder, Status-Badges, Karten und Fußzeile](designsystem-komponenten.png)
+
+---
+
+## 5. Offene fachliche Frage
+
+- **Mehrfachverwendung eines Bausteins innerhalb desselben Seminars (Abschnitt 2.6):** `G1.4` deckt die Wiederverwendung eines Bausteins in mehreren Seminaren ab. Noch fachlich zu klären (für Mockups `#29` bzw. M2) ist, ob derselbe Baustein auch mehrfach innerhalb desselben Seminars eingesetzt werden darf (z. B. eine Reflexionsübung zu Beginn und am Ende). Falls ja, bleibt der Button `Hinzufügen` auf der Auswahl-Karte aktiv (mit Zähler-Hinweis wie „Bereits im Seminar (1×)“); falls nein, wird er deaktiviert bzw. durch „Bereits hinzugefügt“ ersetzt.
