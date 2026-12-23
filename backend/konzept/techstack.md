@@ -50,23 +50,21 @@ es das Backend über REST mit JSON unter `/api` auf, immer durch Nginx.
 
 ## Technik je Teil
 
-Festgelegt sind nur die Versionen von Prisma und Nuxt UI. Bei „später“ entscheidet die erste Aufgabe
-in M2, die die Technik einbindet ([Versionen](#versionen)), bei OpenAPI die erste Vertragsaufgabe
-(#24).
+Welche Versionen schon feststehen, steht unter [Versionen](#versionen).
 
-| Teil | Technik | Version | Grund | Entschieden |
-|---|---|---|---|---|
-| Sprache | TypeScript | später | eine Sprache in Frontend und Backend | #33 |
-| Frontend | Vue mit Nuxt | später | Nuxt bringt Routing und Projektstruktur mit und passt zu Nuxt UI | #33, #34 |
-| Komponenten | Nuxt UI | 4 | barrierefreie Komponenten mit Typen, Grundlage des Designsystems | #28 |
-| Laufzeit des Backends | Node.js | später | Laufzeit für NestJS und Better Auth | #33 |
-| Backend | NestJS | später | modularer Aufbau für eine REST-API in TypeScript | #33 |
-| Schnittstelle | REST mit JSON, Vertrag in OpenAPI | später | passt zu den Ressourcen des Datenmodells, Vertrag maschinell prüfbar | #24 |
-| Anmeldung | Better Auth | später | eigene Konten in der eigenen Datenbank, in TypeScript | #15 |
-| Datenbank | PostgreSQL | später | relationales Modell mit Beziehungen und eindeutigen Regeln (#16) | #33 |
-| Datenbankzugriff (ORM) | Prisma | 7 | siehe [Prisma](#prisma-als-orm) | #34 |
-| Dateien | Dateisystem des Servers | | Dateien liegen außerhalb der Datenbank (#16), kein weiterer Dienst nötig | #33 |
-| Reverse Proxy | Nginx | später | beendet TLS, liefert unter `/` die fertigen Dateien des Frontends aus und leitet `/api` ans Backend | #33 |
+| Teil | Technik | Grund | Entschieden |
+|---|---|---|---|
+| Sprache | TypeScript | eine Sprache in Frontend und Backend | #33 |
+| Frontend | Vue mit Nuxt | Nuxt bringt Routing und Projektstruktur mit und passt zu Nuxt UI | #33, #34 |
+| Komponenten | Nuxt UI 4 | barrierefreie Komponenten mit Typen, Grundlage des Designsystems | #28 |
+| Laufzeit des Backends | Node.js | Laufzeit für NestJS und Better Auth | #33 |
+| Backend | NestJS | modularer Aufbau für eine REST-API in TypeScript | #33 |
+| Schnittstelle | REST mit JSON, Vertrag in OpenAPI | passt zu den Ressourcen des Datenmodells, Vertrag maschinell prüfbar | #24 |
+| Anmeldung | Better Auth | eigene Konten in der eigenen Datenbank, in TypeScript | #15 |
+| Datenbank | PostgreSQL | relationales Modell mit Beziehungen und eindeutigen Regeln (#16) | #33 |
+| Datenbankzugriff (ORM) | Prisma 7 | siehe [Prisma](#prisma-als-orm) | #34 |
+| Dateien | Dateisystem des Servers | Dateien liegen außerhalb der Datenbank (#16), kein weiterer Dienst nötig | #33 |
+| Reverse Proxy | Nginx | beendet TLS, liefert unter `/` die fertigen Dateien des Frontends aus und leitet `/api` ans Backend | #33 |
 
 ## Dateien, Druck und Export
 
@@ -90,8 +88,7 @@ liefert nur fertige Dateien aus.
   mit der Erweiterung E4 (OER-Austausch), ist die Wahl neu zu prüfen. Ein späterer Wechsel kostet
   Arbeit, weil der Code des Frontends dann auch auf dem Server laufen muss.
 
-Quelle: [Nuxt: Rendering](https://nuxt.com/docs/4.x/guide/concepts/rendering), geprüft am
-23.12.2026.
+Quelle: [Nuxt: Rendering](https://nuxt.com/docs/guide/concepts/rendering), geprüft am 23.12.2026.
 
 ## Prisma als ORM
 
@@ -111,18 +108,9 @@ Auth und NestJS beschreiben beide die Einbindung. Alternative: Drizzle, näher a
 
 ## Versionen
 
-Prisma 7 ist festgelegt, Nuxt UI 4 kommt aus #28. Die Version von OpenAPI entscheidet die erste
-Vertragsaufgabe (#24), alle anderen die erste Aufgabe in M2, die die Technik einbindet. Empfehlungen
-dafür, geprüft am 23.12.2026:
-
-- **Node.js 24 (LTS).** Wird bis 30.04.2028 gepflegt. Node.js 26 ist die neuere LTS-Version, Prisma
-  7 nennt in seinen
-  [Voraussetzungen](https://www.prisma.io/docs/orm/v7/reference/system-requirements) aber nur 20, 22
-  und 24. Quelle: [Node.js: Zeitplan](https://github.com/nodejs/Release).
-- **PostgreSQL 18.** Wird bis 14.11.2030 gepflegt und ist die neueste Version, die Prisma 7
-  [aufführt](https://www.prisma.io/docs/orm/v7/reference/supported-databases). PostgreSQL 19 ist
-  erst seit November 2026 da. Quelle:
-  [PostgreSQL: Versionen](https://www.postgresql.org/support/versioning/).
+Festgelegt ist nur Prisma 7, wegen Better Auth ([Prisma](#prisma-als-orm)). Nuxt UI 4 ist in #28
+entschieden. Alle anderen Versionen legen die Aufgaben fest, die sie zuerst brauchen, die von
+OpenAPI die erste Vertragsaufgabe (#24).
 
 ## Hinweise an andere Konzepte
 
@@ -139,7 +127,7 @@ dafür, geprüft am 23.12.2026:
 
 | Was | Wer entscheidet |
 |---|---|
-| Versionen außer Prisma, Nuxt UI und OpenAPI | die erste Aufgabe in M2, die die Technik einbindet |
+| Versionen außer Prisma, Nuxt UI und OpenAPI | die erste Aufgabe in M2, die die jeweilige Technik einbindet |
 | Version von OpenAPI und Werkzeuge für den Vertrag | die erste Vertragsaufgabe (#24) |
 | Auslieferung hochgeladener Dateien nach der Prüfung | die Aufgabe, die das Hochladen baut (#16) |
 | Einbindung von Better Auth in NestJS, etwa über `@thallesp/nestjs-better-auth` | die Aufgabe in M2, die die Anmeldung einrichtet |
