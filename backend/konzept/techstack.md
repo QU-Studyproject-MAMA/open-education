@@ -23,7 +23,7 @@ flowchart TB
 
     subgraph server["«device» Linux-Server"]
         nginx["«component»<br/><b>Nginx</b><br/>Reverse Proxy, TLS"]
-        dist["«artifact»<br/><b>Gebautes Frontend</b><br/>fertige Dateien"]
+        dist["«Dateien»<br/><b>Gebautes Frontend</b><br/>HTML, CSS, JavaScript"]
 
         subgraph be["«component» Backend, TypeScript auf Node.js"]
             nest["<b>NestJS</b><br/>REST-API: Bausteine, Seminare,<br/>Prüfung, Hochladen"]
@@ -32,7 +32,7 @@ flowchart TB
         end
 
         db[("«database»<br/><b>PostgreSQL</b><br/>Bausteine, Seminare,<br/>Versionen, Konten")]
-        files["«artifact»<br/><b>Dateisystem</b><br/>Bilder und PDFs"]
+        files["«Dateispeicher»<br/><b>Dateisystem</b><br/>Bilder und PDFs"]
     end
 
     nuxt -->|HTTPS| nginx
