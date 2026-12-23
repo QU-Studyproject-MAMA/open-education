@@ -16,16 +16,14 @@ Verteilungsdiagramm im Stil von UML: welche Teile wo laufen.
 ```mermaid
 flowchart TB
     subgraph client["«device» Gerät der Nutzenden"]
-        browser["«execution environment»<br/><b>Browser</b><br/>Gäste, Lehrende,<br/>Moderierende, Admins"]
+        subgraph browser["«execution environment» Browser"]
+            nuxt["«component»<br/><b>Frontend: Vue mit Nuxt, als SPA</b><br/>TypeScript, Nuxt UI v4<br/>Routing, Baukasten-Editor,<br/>Visualisierung, Druck und Export"]
+        end
     end
 
     subgraph server["«device» Linux-Server"]
         nginx["«component»<br/><b>Nginx</b><br/>Reverse Proxy, TLS"]
-
-        subgraph fe["«component» Frontend, TypeScript"]
-            nuxt["<b>Vue mit Nuxt, als SPA</b><br/>Routing, Baukasten-Editor,<br/>Visualisierung"]
-            nuxtui["<b>Nuxt UI v4</b><br/>Grundkomponenten"]
-        end
+        dist["«artifact»<br/><b>Gebautes Frontend</b><br/>fertige Dateien"]
 
         subgraph be["«component» Backend, TypeScript auf Node.js"]
             nest["<b>NestJS</b><br/>REST-API: Bausteine, Seminare,<br/>Prüfung, Hochladen"]
@@ -37,10 +35,9 @@ flowchart TB
         files["«artifact»<br/><b>Dateisystem</b><br/>Bilder und PDFs"]
     end
 
-    browser -->|HTTPS| nginx
-    nginx -->|"/"| nuxt
+    nuxt -->|HTTPS| nginx
+    nginx -->|"/"| dist
     nginx -->|"/api, REST mit JSON,<br/>Vertrag in OpenAPI"| nest
-    nuxt -->|verwendet| nuxtui
     nest -->|"/api/auth"| auth
     nest --> prisma
     auth --> prisma
@@ -48,13 +45,14 @@ flowchart TB
     nest -->|liest und schreibt| files
 ```
 
-Nginx liefert das Frontend als fertige Dateien aus. Im Browser ruft das Frontend das Backend über
-REST mit JSON unter `/api` auf, immer durch Nginx.
+Nginx liefert das gebaute Frontend als fertige Dateien aus, es läuft dann im Browser. Von dort ruft
+es das Backend über REST mit JSON unter `/api` auf, immer durch Nginx.
 
 ## Technik je Teil
 
 Festgelegt sind nur die Versionen von Prisma und Nuxt UI. Bei „später“ entscheidet die erste Aufgabe
-in M2, die die Technik einbindet ([Versionen](#versionen)).
+in M2, die die Technik einbindet ([Versionen](#versionen)), bei OpenAPI die erste Vertragsaufgabe
+(#24).
 
 | Teil | Technik | Version | Grund | Entschieden |
 |---|---|---|---|---|
@@ -63,17 +61,19 @@ in M2, die die Technik einbindet ([Versionen](#versionen)).
 | Komponenten | Nuxt UI | 4 | barrierefreie Komponenten mit Typen, Grundlage des Designsystems | #28 |
 | Laufzeit des Backends | Node.js | später | Laufzeit für NestJS und Better Auth | #33 |
 | Backend | NestJS | später | modularer Aufbau für eine REST-API in TypeScript | #33 |
-| Schnittstelle | REST mit JSON, Vertrag in OpenAPI | | passt zu den Ressourcen des Datenmodells, Vertrag maschinell prüfbar | #24 |
+| Schnittstelle | REST mit JSON, Vertrag in OpenAPI | später | passt zu den Ressourcen des Datenmodells, Vertrag maschinell prüfbar | #24 |
 | Anmeldung | Better Auth | später | eigene Konten in der eigenen Datenbank, in TypeScript | #15 |
 | Datenbank | PostgreSQL | später | relationales Modell mit Beziehungen und eindeutigen Regeln (#16) | #33 |
 | Datenbankzugriff (ORM) | Prisma | 7 | siehe [Prisma](#prisma-als-orm) | #34 |
 | Dateien | Dateisystem des Servers | | Dateien liegen außerhalb der Datenbank (#16), kein weiterer Dienst nötig | #33 |
-| Reverse Proxy | Nginx | später | beendet TLS, leitet `/` ans Frontend und `/api` ans Backend | #33 |
+| Reverse Proxy | Nginx | später | beendet TLS, liefert unter `/` die fertigen Dateien des Frontends aus und leitet `/api` ans Backend | #33 |
 
 ## Dateien, Druck und Export
 
-- **Hochgeladene Materialien** liefert das Backend aus. Es prüft vorher, ob die Person die Version
-  sehen darf (#16, #24). Nginx liefert sie nicht direkt aus.
+- **Hochgeladene Materialien** liegen im Dateisystem des Servers (#33). Das Backend prüft vor jeder
+  Auslieferung, ob die Person die Version sehen darf (#16, #24). Ohne diese Prüfung gibt Nginx sie
+  nicht heraus. Wer die Datei danach überträgt, das Backend selbst oder Nginx in seinem Auftrag,
+  entscheidet die Aufgabe, die das Hochladen baut (#16).
 - **Druck und Export** erzeugt das Frontend aus den Daten des Backends (#15).
 
 ## Nuxt als SPA
@@ -106,13 +106,14 @@ Auth und NestJS beschreiben beide die Einbindung. Alternative: Drizzle, näher a
 - **Methoden- und Themennamen ohne Unterschied der Groß- und Kleinschreibung** und Regeln wie „genau
   eines von beiden Feldern“ kommen als SQL von Hand in die Migration.
   [Prisma: Migrationen ergänzen](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features)
-- **Modulformat:** Prisma 7 erzeugt standardmäßig ES-Module. Das muss zum Backend passen.
-  [NestJS: Prisma](https://docs.nestjs.com/recipes/prisma)
+- **Modulformat:** Prisma 7 erzeugt seinen Code als ES-Module oder als CommonJS. Das Format muss zu
+  dem des Backends passen. [NestJS: Prisma](https://docs.nestjs.com/recipes/prisma)
 
 ## Versionen
 
-Prisma 7 ist festgelegt, Nuxt UI 4 kommt aus #28. Alle anderen Versionen entscheidet die erste
-Aufgabe in M2, die die Technik einbindet. Empfehlungen dafür, geprüft am 23.12.2026:
+Prisma 7 ist festgelegt, Nuxt UI 4 kommt aus #28. Die Version von OpenAPI entscheidet die erste
+Vertragsaufgabe (#24), alle anderen die erste Aufgabe in M2, die die Technik einbindet. Empfehlungen
+dafür, geprüft am 23.12.2026:
 
 - **Node.js 24 (LTS).** Wird bis 30.04.2028 gepflegt. Node.js 26 ist die neuere LTS-Version, Prisma
   7 nennt in seinen
@@ -126,7 +127,8 @@ Aufgabe in M2, die die Technik einbindet. Empfehlungen dafür, geprüft am 23.12
 ## Hinweise an andere Konzepte
 
 - **Datenmodell (#16):** Die Regeln, die das Schema von Prisma nicht abdeckt, stehen unter
-  [Prisma](#prisma-als-orm). Am Modell ändert sich dadurch nichts.
+  [Prisma](#prisma-als-orm). Am Modell ändert sich dadurch nichts. Dateien liegen im Dateisystem des
+  Servers (#33); offen bleibt für die Aufgabe, die das Hochladen baut, wie sie ausgeliefert werden.
 - **API-Konzept (#25):** Dateien dürfen bis zu 20 MB groß sein. Nginx begrenzt Anfragen ohne
   Einstellung auf 1 MB (`client_max_body_size`), das muss die Aufgabe anpassen, die das Hochladen
   baut.
@@ -137,8 +139,11 @@ Aufgabe in M2, die die Technik einbindet. Empfehlungen dafür, geprüft am 23.12
 
 | Was | Wer entscheidet |
 |---|---|
-| Versionen außer Prisma und Nuxt UI | die erste Aufgabe in M2, die die Technik einbindet |
+| Versionen außer Prisma, Nuxt UI und OpenAPI | die erste Aufgabe in M2, die die Technik einbindet |
+| Version von OpenAPI und Werkzeuge für den Vertrag | die erste Vertragsaufgabe (#24) |
+| Auslieferung hochgeladener Dateien nach der Prüfung | die Aufgabe, die das Hochladen baut (#16) |
 | Einbindung von Better Auth in NestJS, etwa über `@thallesp/nestjs-better-auth` | die Aufgabe in M2, die die Anmeldung einrichtet |
+| E-Mail-Versand, falls die Anmeldung ihn braucht, etwa für ein vergessenes Passwort | die Aufgabe in M2, die die Anmeldung einrichtet |
 | Linting, Formatierung, Paketverwaltung | die erste Aufgabe in M2, die sie braucht |
 | Test-Werkzeuge | die erste Aufgabe, die Tests schreibt |
 | Ratelimits | die erste Aufgabe, die sie braucht (#15) |
